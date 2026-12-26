@@ -1,0 +1,104 @@
+<mujoco model="g1 arms rack scene">
+  <include file="g1_23dof_slam.xml"/>
+
+  <statistic center="0 0 0.8" extent="3"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.2 0.2 0.2"/>
+    <global azimuth="-130" elevation="-30"/>
+  </visual>
+
+  <asset>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.35 0.4 0.45" rgb2="0.25 0.3 0.35" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="12 12" reflectance="0.1"/>
+    <texture name="tex_tag_10" type="2d" file="tags/tag36h11_10.png"/>
+    <material name="mat_tag_10" texture="tex_tag_10" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_11" type="2d" file="tags/tag36h11_11.png"/>
+    <material name="mat_tag_11" texture="tex_tag_11" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_12" type="2d" file="tags/tag36h11_12.png"/>
+    <material name="mat_tag_12" texture="tex_tag_12" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_13" type="2d" file="tags/tag36h11_13.png"/>
+    <material name="mat_tag_13" texture="tex_tag_13" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_30" type="2d" file="tags/tag36h11_30.png"/>
+    <material name="mat_tag_30" texture="tex_tag_30" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_31" type="2d" file="tags/tag36h11_31.png"/>
+    <material name="mat_tag_31" texture="tex_tag_31" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_32" type="2d" file="tags/tag36h11_32.png"/>
+    <material name="mat_tag_32" texture="tex_tag_32" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_33" type="2d" file="tags/tag36h11_33.png"/>
+    <material name="mat_tag_33" texture="tex_tag_33" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_34" type="2d" file="tags/tag36h11_34.png"/>
+    <material name="mat_tag_34" texture="tex_tag_34" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_35" type="2d" file="tags/tag36h11_35.png"/>
+    <material name="mat_tag_35" texture="tex_tag_35" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_36" type="2d" file="tags/tag36h11_36.png"/>
+    <material name="mat_tag_36" texture="tex_tag_36" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+    <texture name="tex_tag_37" type="2d" file="tags/tag36h11_37.png"/>
+    <material name="mat_tag_37" texture="tex_tag_37" texrepeat="1 1" reflectance="0.0" specular="0.0"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    <body name="carry_tote" pos="3 3 0.1" gravcomp="1">
+      <freejoint name="carry_tote_free"/>
+      <geom name="carry_tote_geom" type="box" size="0.15 0.2 0.1" mass="3.0" friction="1.2 0.01 0.001" contype="3" conaffinity="3" rgba="0.95 0.6 0.1 1"/>
+    </body>
+    <geom name="rack_post_0" type="box" pos="0.58 -1.2 1.05" size="0.03 0.03 1.05" rgba="0.2 0.3 0.7 1" contype="3" conaffinity="3"/>
+    <geom name="rack_post_2" type="box" pos="0.58 1.2 1.05" size="0.03 0.03 1.05" rgba="0.2 0.3 0.7 1" contype="3" conaffinity="3"/>
+    <geom name="rack_beam_1" type="box" pos="0.55 0 0.655" size="0.02 1.17 0.025" rgba="0.9 0.5 0.1 1" contype="3" conaffinity="3"/>
+    <geom name="rack_board_1" type="box" pos="0.8 0 0.69" size="0.25 1.17 0.01" rgba="0.6 0.6 0.6 1" contype="3" conaffinity="3"/>
+    <geom name="rack_beam_2" type="box" pos="0.55 0 1.45" size="0.02 1.17 0.025" rgba="0.9 0.5 0.1 1" contype="3" conaffinity="3"/>
+    <geom name="rack_board_2" type="box" pos="0.8 0 1.485" size="0.25 1.17 0.01" rgba="0.6 0.6 0.6 1" contype="3" conaffinity="3"/>
+    <geom name="rack_beam_3" type="box" pos="0.55 0 1.95" size="0.02 1.17 0.025" rgba="0.9 0.5 0.1 1" contype="3" conaffinity="3"/>
+    <geom name="rack_board_3" type="box" pos="0.8 0 1.985" size="0.25 1.17 0.01" rgba="0.6 0.6 0.6 1" contype="3" conaffinity="3"/>
+    <geom name="plain_panel" type="box" pos="0.55 0 1.05" size="0.02 5 1.05" rgba="0.6 0.6 0.7 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_0_0" type="box" pos="0.7 -0.9 0.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_0_1" type="box" pos="0.7 -0.3 0.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_0_2" type="box" pos="0.7 0.3 0.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_0_3" type="box" pos="0.7 0.9 0.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_1_0" type="box" pos="0.7 -0.9 1.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_1_1" type="box" pos="0.7 -0.3 1.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_1_2" type="box" pos="0.7 0.3 1.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_1_3" type="box" pos="0.7 0.9 1.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_2_0" type="box" pos="0.7 -0.9 1.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_2_1" type="box" pos="0.7 -0.3 1.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_2_2" type="box" pos="0.7 0.3 1.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_2_3" type="box" pos="0.7 0.9 1.595" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_3_0" type="box" pos="0.7 -0.9 2.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_3_1" type="box" pos="0.7 -0.3 2.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_3_2" type="box" pos="0.7 0.3 2.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="tote_3_3" type="box" pos="0.7 0.9 2.095" size="0.15 0.2 0.1" rgba="0.2 0.6 0.3 1" group="5" contype="0" conaffinity="0"/>
+    <geom name="rack_rail" type="box" pos="1.04 0 1" size="0.01 1.17 0.08" rgba="0.9 0.5 0.1 1" contype="3" conaffinity="3"/>
+    <geom name="rack_rail_foot_0" type="box" pos="1.04 -1.14 0.85" size="0.01 0.02 0.15" rgba="0.9 0.5 0.1 1" contype="3" conaffinity="3"/>
+    <geom name="rack_rail_foot_1" type="box" pos="1.04 1.14 0.85" size="0.01 0.02 0.15" rgba="0.9 0.5 0.1 1" contype="3" conaffinity="3"/>
+      <geom name="a_tag_0" type="box" pos="0.528 -0.9 0.655" xyaxes="0 -1 0 0 0 1" size="0.05 0.05 0.001" material="mat_tag_10" contype="0" conaffinity="0"/>
+      <geom name="a_tag_1" type="box" pos="0.528 -0.3 0.655" xyaxes="0 -1 0 0 0 1" size="0.05 0.05 0.001" material="mat_tag_11" contype="0" conaffinity="0"/>
+      <geom name="a_tag_2" type="box" pos="0.528 0.3 0.655" xyaxes="0 -1 0 0 0 1" size="0.05 0.05 0.001" material="mat_tag_12" contype="0" conaffinity="0"/>
+      <geom name="a_tag_3" type="box" pos="0.528 0.9 0.655" xyaxes="0 -1 0 0 0 1" size="0.05 0.05 0.001" material="mat_tag_13" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_0" type="box" pos="1.029 -1.05 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_30" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_1" type="box" pos="1.029 -0.75 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_31" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_2" type="box" pos="1.029 -0.45 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_32" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_3" type="box" pos="1.029 -0.15 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_33" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_4" type="box" pos="1.029 0.15 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_34" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_5" type="box" pos="1.029 0.45 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_35" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_6" type="box" pos="1.029 0.75 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_36" contype="0" conaffinity="0"/>
+      <geom name="a_rtag_7" type="box" pos="1.029 1.05 1" xyaxes="0 -1 0 0 0 1" size="0.075 0.075 0.001" material="mat_tag_37" contype="0" conaffinity="0"/>
+    <body name="pick_support_body" mocap="true" pos="5 5 -1">
+      <geom name="pick_support" type="box" size="0.15 0.20 0.005" contype="2" conaffinity="2" rgba="0.6 0.6 0.6 1"/>
+    </body>
+  </worldbody>
+  <option cone="elliptic" impratio="100"/>
+  <contact>
+    <exclude body1="carry_tote" body2="left_wrist_roll_rubber_hand"/>
+    <exclude body1="carry_tote" body2="right_wrist_roll_rubber_hand"/>
+    <pair name="grip_left_0" geom1="left_tip_0" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+    <pair name="grip_left_1" geom1="left_tip_1" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+    <pair name="grip_left_2" geom1="left_tip_2" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+    <pair name="grip_left_3" geom1="left_tip_3" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+    <pair name="grip_right_0" geom1="right_tip_0" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+    <pair name="grip_right_1" geom1="right_tip_1" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+    <pair name="grip_right_2" geom1="right_tip_2" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+    <pair name="grip_right_3" geom1="right_tip_3" geom2="carry_tote_geom" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" solref="0.02 1" solreffriction="0.005 1" solimp="0.9 0.9 0.001"/>
+  </contact>
+</mujoco>

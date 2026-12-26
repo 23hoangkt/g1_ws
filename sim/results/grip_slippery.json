@@ -1,0 +1,334 @@
+[
+ {
+  "idx": 0,
+  "scene": "warehouse",
+  "slot_a": 1,
+  "dy": -0.00366729361487686,
+  "shift_b": [
+   0.10757937597341474,
+   0.059210408717809165,
+   -4.058226521123505
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "dropped",
+  "why": "dropped the tote in phase back_out at t = 40.8",
+  "tries": 1,
+  "strict": null,
+  "mu": 0.3,
+  "min_grip_n": 0.0,
+  "max_arm_tau": 22.744590403938794,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "truth_b_occupied": [
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    35.1,
+    "touch"
+   ],
+   [
+    35.3,
+    "grasp"
+   ],
+   [
+    35.7,
+    "lift"
+   ],
+   [
+    40.0,
+    "back_out"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 7.558456659317017
+ },
+ {
+  "idx": 1,
+  "scene": "warehouse",
+  "slot_a": 2,
+  "dy": 0.028537341098205354,
+  "shift_b": [
+   0.07834191059710588,
+   0.08581929158308613,
+   -3.7188636732445413
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "dropped",
+  "why": "dropped the tote in phase back_out at t = 40.8",
+  "tries": 1,
+  "strict": null,
+  "mu": 0.3,
+  "min_grip_n": 0.0,
+  "max_arm_tau": 22.26883932686117,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "truth_b_occupied": [
+   0,
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.5,
+    "pick_raise"
+   ],
+   [
+    13.3,
+    "pick_adv"
+   ],
+   [
+    23.3,
+    "pick_ins"
+   ],
+   [
+    27.7,
+    "pick_cls"
+   ],
+   [
+    35.2,
+    "touch"
+   ],
+   [
+    35.3,
+    "grasp"
+   ],
+   [
+    35.7,
+    "lift"
+   ],
+   [
+    40.0,
+    "back_out"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 7.440038681030273
+ },
+ {
+  "idx": 2,
+  "scene": "warehouse",
+  "slot_a": 2,
+  "dy": -0.007752118546045125,
+  "shift_b": [
+   0.12802949665458055,
+   0.04315953602419936,
+   3.227616132708299
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "dropped",
+  "why": "dropped the tote in phase back_out at t = 40.9",
+  "tries": 1,
+  "strict": null,
+  "mu": 0.3,
+  "min_grip_n": 0.0,
+  "max_arm_tau": 22.24701658428176,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "truth_b_occupied": [
+   1,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    35.1,
+    "touch"
+   ],
+   [
+    35.3,
+    "grasp"
+   ],
+   [
+    35.7,
+    "lift"
+   ],
+   [
+    40.0,
+    "back_out"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 4.416502952575684
+ },
+ {
+  "idx": 3,
+  "scene": "warehouse",
+  "slot_a": 1,
+  "dy": -0.0033951480703601315,
+  "shift_b": [
+   -0.08182838346456693,
+   0.01637543610475045,
+   -4.3618274389582465
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "dropped",
+  "why": "dropped the tote in phase back_out at t = 40.5",
+  "tries": 1,
+  "strict": null,
+  "mu": 0.3,
+  "min_grip_n": 0.0,
+  "max_arm_tau": 22.68301180310212,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "truth_b_occupied": [
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    35.1,
+    "touch"
+   ],
+   [
+    35.3,
+    "grasp"
+   ],
+   [
+    35.7,
+    "lift"
+   ],
+   [
+    40.0,
+    "back_out"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 5.606955051422119
+ }
+]

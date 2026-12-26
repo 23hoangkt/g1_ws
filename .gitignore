@@ -1,0 +1,26 @@
+# build products, environments
+/build/
+/install/
+/install_local/
+/log/
+/venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+MUJOCO_LOG.TXT
+
+# code of others, cloned separately (versions in README.md)
+/src/
+/third_party/
+
+# raw data: 1.2 GB of bags, traces and logs of single trials
+/sim/bags/
+/sim/results/**/*_trials/
+/sim/results/**/runs/
+/sim/results/**/*.npy
+/sim/results/**/*.npz
+/sim/results/**/*.pkl
+/sim/results/**/*.log
+/sim/results/*.log
+/sim/results/*.started
+/sim/results/**/*.pcd

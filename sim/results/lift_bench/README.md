@@ -1,0 +1,12 @@
+# Ban thu "sua luc nhac" (2026-12-25)
+- `pick.py THU_MUC_SIM OUT SO_TIEN_TRINH [TEN=GIA_TRI ...] -- idx...`: lay thung o ke A, phat lai sai so dinh vi da ghi, ghi khe ho THAT tay - thung ben canh, vi tri than va thung (~25 s / 33 luot, 11 tien trinh). `pickC.py` = them nhat ky luc day ngang (chi voi ma o `experiment_grip/`).
+- `full.py` (cung cu phap): TRON chu trinh lay - di - dat, khong ROS, ghi do truot cua thung trong tay (~2 phut 50 / 66 luot). `bs.py GOC RUN...` so sanh luc dat; `side.py` goc thung luc cham van, do cao luc nha, ly do hong; `fs.py` do truot nghieng o cuoi moi pha.
+- `cmp.py RUN...` bang so sanh luc lay; `srg.py` cu lao toi truoc; `pre.py` khe nho nhat theo tung pha; `gr.py` trang thai luc kep; `tr2.py RUN idx [buoc]` dien bien mot luot; `why.py`, `pit.py`, `sdB.py`, `sdP.py`: tim nguyen nhan cu lao o ke B.
+- `full_cmp.py`: so cac lo tron nhiem vu (arms_post, arms_lift, arms_lift2).
+- Lay thung, bo CHUA dung luc chinh: fo/fn (544-599, cu / ban chua co phan ham), go/gn (600-655, cu / tay mo co dinh 4,5 cm); cB (600-655, mo theo khe, CHUA doi tam: #600 cham 146 N), cA (them doi tam kep), pA (them diem kep lui 10 mm).
+- Tron chu trinh, 66 kich ban dung luc chinh (56-79, 12 kich ban o 0/3, 600-629): Lo cu, L0 cu nhac moi, L1..L6 cac cach sua luc trao tai (khong giup), D0 + doi tam kep, D3/D5/D1/D4/D2 + diem kep lui 5 / 7,5 / 10 / 14 / 18 mm. 66 kich ban CHUA dung (700-765): Eo cu, E1 10 mm, E5 7,5 mm (ban chon).
+- Trong tam hang lech 1 cm (33 luot): G1/G2 10 mm, G3/G4 7,5 mm, Go/Gq cu (lech ra xa / ve phia robot).
+- `experiment/`: ma thu nghiem cua rieng cu nhac (MODE=1 UP_S=0 = cu, MODE=3 + `chosen2.txt` = ban chon); `experiment_handover/`: cac cong tac L1..L6; `experiment_grip/`: CEN_K, GRIP_DX. Chep vao mot ban sao cua `sim/` moi chay duoc.
+- Da thu va BO: r1/r2 nhac thang truoc bang vi tri; m1/m2 nhac ngay luc tay con duoi 42 cm (lao vao ke 20-25/33); q1/q2 tay dung yen luc siet; n1/n3 giu ngang 100%; v1/v2 cham nhe 6 / 3 N; z1/z2 them lenh lui; a1/a2 lui / bu muon hon; b2 nhac som hon nua.
+- `full2.py` = `full.py` nhung phat lai sai so da ghi cua lo cuoi `arms_lift2*`: No/N2 = 12 kich ban moi 83-94 (cu 10/12, moi 12/12). #89 dat hut 77 mm trong lo tron ven la do khoa AprilTag sai 73 mm, tren ban thu khoa chi sai 8 mm nen dat dung.
+- pF = lay thung 600-655 bang MA CHINH cuoi cung (kep lui 7,5 mm); `ser.py` ve do van ngang theo thoi gian.

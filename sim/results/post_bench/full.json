@@ -1,0 +1,6584 @@
+[
+ {
+  "idx": 80,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.02281598468993263,
+  "shift_b": [
+   -0.11486893022996685,
+   -0.12368729642676947,
+   1.5786328504052785
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_64_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "contact",
+  "why": "touched tote_1_0 (right_wrist_roll_rubber_hand, lift), tote_1_0 (right_wrist_roll_rubber_hand, pick_cls), tote_1_0 (right_wrist_roll_rubber_hand, pick_ins)",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5432937750564077,
+  "min_grip_n": 0.0,
+  "max_arm_tau": 27.957992795465948,
+  "tau_sat_s": 0.25999999999999995,
+  "load_at_release": 0.8003776338327467,
+  "z_at_release": 0.011660333248934007,
+  "min_obs_clear": 0.8308575396684053,
+  "min_rack_clear_b": 0.017836162216096296,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006730525691009494,
+  "slam_lat_ms": 0.0,
+  "t_total": 171.62,
+  "slot_b": 0.0,
+  "y_pick_err": -0.010892292657051994,
+  "max_in_b": 0.3391410501851573,
+  "err_b": [
+   0.008623696249217438,
+   0.048241743217658506,
+   -9.052429820588515e-05
+  ],
+  "err_aim": [
+   0.008623696249217438,
+   -0.006939422813276752
+  ],
+  "gaps_b": [
+   0.1182417432176584,
+   0.12433693417827957
+  ],
+  "tag_err_a": [
+   0.001026420845695951,
+   0.1228054585550615,
+   0.0016379164596626028
+  ],
+  "tag_err_b": [
+   0.0029903488261238615,
+   0.4449568645074604,
+   0.0007725712007539132
+  ],
+  "slip": [
+   0.003571223163532736,
+   0.00015998204790794023,
+   -0.01280152928149197,
+   -4.178502900772515
+  ],
+  "truth_b_occupied": [
+   1,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    30.3,
+    "pick_cls"
+   ],
+   [
+    33.3,
+    "touch"
+   ],
+   [
+    33.5,
+    "grasp"
+   ],
+   [
+    33.9,
+    "lift"
+   ],
+   [
+    38.2,
+    "back_out"
+   ],
+   [
+    46.6,
+    "carry_pose"
+   ],
+   [
+    55.6,
+    "turn_a"
+   ],
+   [
+    66.6,
+    "leave_a"
+   ],
+   [
+    70.2,
+    "travel"
+   ],
+   [
+    117.9,
+    "look_b"
+   ],
+   [
+    121.1,
+    "tag_lock_b"
+   ],
+   [
+    121.9,
+    "place_dock"
+   ],
+   [
+    134.4,
+    "place_raise"
+   ],
+   [
+    141.7,
+    "place_adv"
+   ],
+   [
+    156.4,
+    "place_low"
+   ],
+   [
+    159.6,
+    "lay_flat"
+   ],
+   [
+    160.6,
+    "release"
+   ],
+   [
+    161.0,
+    "open"
+   ],
+   [
+    162.0,
+    "retract"
+   ],
+   [
+    171.6,
+    "done"
+   ]
+  ],
+  "rack_touch": [
+   [
+    "place_low",
+    "right_wrist_roll_rubber_hand",
+    "b_rack_post_0",
+    10,
+    158.1,
+    50.0
+   ],
+   [
+    "lay_flat",
+    "right_wrist_roll_rubber_hand",
+    "b_rack_post_0",
+    8,
+    159.6,
+    45.8
+   ],
+   [
+    "retract",
+    "right_wrist_roll_rubber_hand",
+    "b_rack_post_0",
+    2,
+    167.9,
+    5.1
+   ]
+  ],
+  "hits": [
+   [
+    "pick_ins",
+    "right_wrist_roll_rubber_hand",
+    "tote_1_0",
+    105,
+    25.2,
+    22.4
+   ],
+   [
+    "pick_cls",
+    "right_wrist_roll_rubber_hand",
+    "tote_1_0",
+    45,
+    30.6,
+    22.8
+   ],
+   [
+    "lift",
+    "right_wrist_roll_rubber_hand",
+    "tote_1_0",
+    16,
+    35.6,
+    43.3
+   ]
+  ],
+  "wall_s": 29.769157886505127
+ },
+ {
+  "idx": 81,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": -0.004883501952577231,
+  "shift_b": [
+   0.08229642484255298,
+   0.05136942399257777,
+   -1.6636224167176183
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_65_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6405881434317731,
+  "min_grip_n": 43.761352078796435,
+  "max_arm_tau": 22.63097667977297,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.21110136559092818,
+  "z_at_release": -0.0004463516187555028,
+  "min_obs_clear": 0.8290924876800653,
+  "min_rack_clear_b": 0.023910540187710883,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.26,
+  "slot_b": 1.0,
+  "y_pick_err": -0.010715342754651913,
+  "max_in_b": 0.3528870765250497,
+  "err_b": [
+   0.010935888280130035,
+   0.0038650263180645683,
+   -0.00010775542021668194
+  ],
+  "err_aim": [
+   0.010935888280130035,
+   0.0038650263180645683
+  ],
+  "gaps_b": [
+   0.6738650263180646,
+   0.16102107797571824
+  ],
+  "tag_err_a": [
+   0.002016937066513197,
+   0.03211990380275906,
+   0.0019406148764636866
+  ],
+  "tag_err_b": [
+   0.0016460148435769372,
+   0.6210625976133121,
+   0.002059103787694583
+  ],
+  "slip": [
+   -0.0035917681279566097,
+   -0.00010666373129913584,
+   -0.007131579318945171,
+   0.8017322817593265
+  ],
+  "truth_b_occupied": [
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    111.4,
+    "look_b"
+   ],
+   [
+    114.6,
+    "tag_lock_b"
+   ],
+   [
+    115.4,
+    "place_dock"
+   ],
+   [
+    127.3,
+    "place_raise"
+   ],
+   [
+    134.6,
+    "place_adv"
+   ],
+   [
+    150.8,
+    "place_low"
+   ],
+   [
+    154.7,
+    "lay_flat"
+   ],
+   [
+    155.5,
+    "release"
+   ],
+   [
+    155.8,
+    "open"
+   ],
+   [
+    156.8,
+    "retract"
+   ],
+   [
+    166.3,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 20.670924186706543
+ },
+ {
+  "idx": 82,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.01575192882423914,
+  "shift_b": [
+   -0.06883951772694728,
+   -0.040742394668383794,
+   -1.8556001979573713
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_66_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6829089839953626,
+  "min_grip_n": 42.38460355119714,
+  "max_arm_tau": 23.27808719836326,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.17720422557428162,
+  "z_at_release": 0.006607175047637082,
+  "min_obs_clear": 0.8228071905440206,
+  "min_rack_clear_b": 0.02334791604206299,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0058277963731333,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.08,
+  "slot_b": 0.0,
+  "y_pick_err": -0.01085709405397317,
+  "max_in_b": 0.3367299464934664,
+  "err_b": [
+   -0.011748348390402508,
+   0.08488538756488706,
+   -8.977105323360046e-05
+  ],
+  "err_aim": [
+   -0.011748348390402508,
+   0.0007617564418801459
+  ],
+  "gaps_b": [
+   0.15488538756488696,
+   0.15716929125722323
+  ],
+  "tag_err_a": [
+   0.0007023786532703592,
+   0.05247932886607449,
+   0.00040416800006881637
+  ],
+  "tag_err_b": [
+   0.011461068510308552,
+   0.560653278631147,
+   0.0021427853235926886
+  ],
+  "slip": [
+   -0.004673512093791162,
+   -0.0001280177310125386,
+   -0.005422594329885319,
+   1.7556018125978985
+  ],
+  "truth_b_occupied": [
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    111.4,
+    "look_b"
+   ],
+   [
+    114.5,
+    "tag_lock_b"
+   ],
+   [
+    115.3,
+    "place_dock"
+   ],
+   [
+    127.6,
+    "place_raise"
+   ],
+   [
+    134.9,
+    "place_adv"
+   ],
+   [
+    150.7,
+    "place_low"
+   ],
+   [
+    154.8,
+    "lay_flat"
+   ],
+   [
+    155.3,
+    "release"
+   ],
+   [
+    155.6,
+    "open"
+   ],
+   [
+    156.6,
+    "retract"
+   ],
+   [
+    166.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 28.459217071533203
+ },
+ {
+  "idx": 83,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": -0.02054330108250002,
+  "shift_b": [
+   -0.1056649882373425,
+   0.1308382390127232,
+   -0.6209596280124678
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_67_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.8885714233282443,
+  "min_grip_n": 45.155097030876945,
+  "max_arm_tau": 21.136072177822733,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.15609682552541793,
+  "z_at_release": 0.01072999393786278,
+  "min_obs_clear": 0.8378314324011105,
+  "min_rack_clear_b": 0.030380696745979763,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.00593047504099863,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.98,
+  "slot_b": 1.0,
+  "y_pick_err": -0.008347523485699282,
+  "max_in_b": 0.33904794045656744,
+  "err_b": [
+   -0.006488459079153852,
+   -0.0026072363916852526,
+   -8.93789841711623e-05
+  ],
+  "err_aim": [
+   -0.006488459079153852,
+   -0.0026072363916852526
+  ],
+  "gaps_b": [
+   0.6673927636083148,
+   1.2726072363916852
+  ],
+  "tag_err_a": [
+   0.0014139610039723088,
+   0.015288962836589322,
+   0.0019127622405404887
+  ],
+  "tag_err_b": [
+   0.012166740442184196,
+   0.24059469774702555,
+   0.002596955366344189
+  ],
+  "slip": [
+   -0.014021207939295083,
+   -8.998021386414368e-05,
+   0.0064092029464927576,
+   1.1644202954523415
+  ],
+  "truth_b_occupied": [],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.7,
+    "touch"
+   ],
+   [
+    30.9,
+    "grasp"
+   ],
+   [
+    31.3,
+    "lift"
+   ],
+   [
+    35.6,
+    "back_out"
+   ],
+   [
+    44.0,
+    "carry_pose"
+   ],
+   [
+    53.0,
+    "turn_a"
+   ],
+   [
+    64.9,
+    "leave_a"
+   ],
+   [
+    68.2,
+    "travel"
+   ],
+   [
+    115.4,
+    "look_b"
+   ],
+   [
+    118.6,
+    "tag_lock_b"
+   ],
+   [
+    119.4,
+    "place_dock"
+   ],
+   [
+    130.4,
+    "place_raise"
+   ],
+   [
+    137.7,
+    "place_adv"
+   ],
+   [
+    151.5,
+    "place_low"
+   ],
+   [
+    155.5,
+    "lay_flat"
+   ],
+   [
+    156.1,
+    "release"
+   ],
+   [
+    156.5,
+    "open"
+   ],
+   [
+    157.5,
+    "retract"
+   ],
+   [
+    167.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 25.99021053314209
+ },
+ {
+  "idx": 84,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.013781142520642678,
+  "shift_b": [
+   0.015897919575869973,
+   0.13084199605153865,
+   2.803014939093922
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_68_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.846512828543023,
+  "min_grip_n": 43.58504914747573,
+  "max_arm_tau": 23.390739910382578,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.1837237742488356,
+  "z_at_release": 0.007546524949196387,
+  "min_obs_clear": 0.8382461539415389,
+  "min_rack_clear_b": 0.02879290608850482,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.011131551108536272,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.42000000000002,
+  "slot_b": 2.0,
+  "y_pick_err": -0.014084235208029705,
+  "max_in_b": 0.34253092382696376,
+  "err_b": [
+   -0.010329702305298283,
+   0.0047045111151305385,
+   -9.81144833775982e-05
+  ],
+  "err_aim": [
+   -0.010329702305298283,
+   0.0047045111151305385
+  ],
+  "gaps_b": [
+   0.24257550514962206,
+   0.6652954888848694
+  ],
+  "tag_err_a": [
+   0.0006077279682140453,
+   0.0056578308896337885,
+   0.0008072041353240911
+  ],
+  "tag_err_b": [
+   0.010332329632693073,
+   0.22816533117241364,
+   0.0018965093224539986
+  ],
+  "slip": [
+   -0.007497059040457958,
+   -0.0001593761686349391,
+   -0.0007723615197102129,
+   0.0003832926756695467
+  ],
+  "truth_b_occupied": [
+   0,
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    63.9,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    114.5,
+    "look_b"
+   ],
+   [
+    117.7,
+    "tag_lock_b"
+   ],
+   [
+    118.5,
+    "place_dock"
+   ],
+   [
+    130.6,
+    "place_raise"
+   ],
+   [
+    137.9,
+    "place_adv"
+   ],
+   [
+    151.3,
+    "place_low"
+   ],
+   [
+    155.5,
+    "lay_flat"
+   ],
+   [
+    156.0,
+    "release"
+   ],
+   [
+    156.3,
+    "open"
+   ],
+   [
+    157.3,
+    "retract"
+   ],
+   [
+    167.4,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 27.128262758255005
+ },
+ {
+  "idx": 85,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.0012378261525275783,
+  "shift_b": [
+   -0.03709215795575213,
+   0.1459894634772966,
+   2.1776023600364347
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_69_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.7421626430577711,
+  "min_grip_n": 41.674989412298544,
+  "max_arm_tau": 24.990062752892026,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.21248759762694155,
+  "z_at_release": 0.0015327564146261352,
+  "min_obs_clear": 0.8273795770495594,
+  "min_rack_clear_b": 0.02673650448958942,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.02,
+  "slot_b": 2.0,
+  "y_pick_err": -0.011577825009077558,
+  "max_in_b": 0.3360377808146593,
+  "err_b": [
+   0.011047256153032037,
+   -0.00260885300555197,
+   -0.00010775542021623785
+  ],
+  "err_aim": [
+   0.011047256153032037,
+   -0.00260885300555197
+  ],
+  "gaps_b": [
+   0.18449732854117812,
+   0.6726088530055518
+  ],
+  "tag_err_a": [
+   0.00018989945689112716,
+   0.025647237626555047,
+   0.00032983068898972956
+  ],
+  "tag_err_b": [
+   0.013243706516479794,
+   0.23389231005762615,
+   0.0030581070702199176
+  ],
+  "slip": [
+   -0.004056006735330739,
+   0.0004885390479023592,
+   0.00038320254771074917,
+   0.35465104286207466
+  ],
+  "truth_b_occupied": [
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    115.0,
+    "look_b"
+   ],
+   [
+    118.1,
+    "tag_lock_b"
+   ],
+   [
+    118.9,
+    "place_dock"
+   ],
+   [
+    128.5,
+    "place_raise"
+   ],
+   [
+    135.8,
+    "place_adv"
+   ],
+   [
+    150.0,
+    "place_low"
+   ],
+   [
+    154.1,
+    "lay_flat"
+   ],
+   [
+    154.8,
+    "release"
+   ],
+   [
+    155.1,
+    "open"
+   ],
+   [
+    156.1,
+    "retract"
+   ],
+   [
+    166.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 27.78819990158081
+ },
+ {
+  "idx": 86,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": -0.02289128536697752,
+  "shift_b": [
+   0.10516010375723475,
+   0.04112216519736228,
+   -3.7807832166488744
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_70_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5332078427425901,
+  "min_grip_n": 41.36932936251152,
+  "max_arm_tau": 24.0796436581885,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.22003241650640482,
+  "z_at_release": 0.002662938279914151,
+  "min_obs_clear": 0.8324693836300318,
+  "min_rack_clear_b": 0.013410231431548625,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006706880872779393,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.38,
+  "slot_b": 2.0,
+  "y_pick_err": -0.0016602014800010667,
+  "max_in_b": 0.33323029308365404,
+  "err_b": [
+   0.0034705908321379653,
+   0.003312356897529012,
+   -9.027601977729116e-05
+  ],
+  "err_aim": [
+   0.0034705908321379653,
+   0.003312356897529012
+  ],
+  "gaps_b": [
+   0.22747097901295488,
+   0.2273323261673204
+  ],
+  "tag_err_a": [
+   0.0016317229420464083,
+   0.010365632545323196,
+   0.0026248463790651266
+  ],
+  "tag_err_b": [
+   0.007009462652983966,
+   0.27105899392419674,
+   0.0017543017516894466
+  ],
+  "slip": [
+   0.0013771992922904106,
+   0.0005156246986167288,
+   -0.015248882171898433,
+   -0.9775500285631146
+  ],
+  "truth_b_occupied": [
+   1,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.4,
+    "lift"
+   ],
+   [
+    35.7,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    63.9,
+    "leave_a"
+   ],
+   [
+    67.3,
+    "travel"
+   ],
+   [
+    114.1,
+    "look_b"
+   ],
+   [
+    117.3,
+    "tag_lock_b"
+   ],
+   [
+    118.1,
+    "place_dock"
+   ],
+   [
+    130.5,
+    "place_raise"
+   ],
+   [
+    137.8,
+    "place_adv"
+   ],
+   [
+    152.1,
+    "place_low"
+   ],
+   [
+    156.1,
+    "lay_flat"
+   ],
+   [
+    156.3,
+    "release"
+   ],
+   [
+    156.6,
+    "open"
+   ],
+   [
+    157.6,
+    "retract"
+   ],
+   [
+    166.4,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 30.349839448928833
+ },
+ {
+  "idx": 87,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.005295479998153239,
+  "shift_b": [
+   0.055828909531634635,
+   -0.14630919423341915,
+   -0.4568203815825349
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_71_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "contact",
+  "why": "touched tote_1_1 (right_wrist_roll_rubber_hand, lift)",
+  "tries": 1,
+  "strict": null,
+  "mu": 0.6670988498906288,
+  "min_grip_n": 42.185478377146694,
+  "max_arm_tau": 23.0016445375871,
+  "tau_sat_s": 0.0,
+  "min_obs_clear": 0.8397992039010836,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "t_total": 118.52,
+  "tag_err_a": [
+   0.0006697596807066533,
+   0.06655723438005637,
+   0.00040514151210524485
+  ],
+  "tag_err_b": [
+   0.015703622725940513,
+   0.0069455130002199095,
+   0.00098780946029009
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    114.4,
+    "look_b"
+   ],
+   [
+    117.7,
+    "tag_lock_b"
+   ],
+   [
+    118.5,
+    "abort_b"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [
+   [
+    "lift",
+    "right_wrist_roll_rubber_hand",
+    "tote_1_1",
+    2,
+    33.5,
+    5.6
+   ]
+  ],
+  "wall_s": 22.126609802246094
+ },
+ {
+  "idx": 88,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": -0.012278458479354607,
+  "shift_b": [
+   -0.012435575460434667,
+   -0.017305761879632037,
+   -1.9807260855750841
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_72_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6176103235392247,
+  "min_grip_n": 43.74030496875339,
+  "max_arm_tau": 23.665420573398706,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.215553591098687,
+  "z_at_release": -0.0001036263520237668,
+  "min_obs_clear": 0.8298623068830934,
+  "min_rack_clear_b": 0.023647333909922352,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006903422118132498,
+  "slam_lat_ms": 0.0,
+  "t_total": 163.5,
+  "slot_b": 1.0,
+  "y_pick_err": -0.008400437386635262,
+  "max_in_b": 0.35410708909110783,
+  "err_b": [
+   0.005800289986831464,
+   -0.012297135052356412,
+   -9.094540997578449e-05
+  ],
+  "err_aim": [
+   0.005800289986831464,
+   -0.012297135052356412
+  ],
+  "gaps_b": [
+   0.23403799861182084,
+   0.8102769875056268
+  ],
+  "tag_err_a": [
+   0.0011123732152155802,
+   0.0620917491737722,
+   0.0008647953115249463
+  ],
+  "tag_err_b": [
+   0.006897142427241983,
+   0.23612937810082588,
+   0.0018322538882936668
+  ],
+  "slip": [
+   -0.0018042119021405485,
+   0.00038411816052935703,
+   -0.0033358400186689484,
+   1.9335527638848768
+  ],
+  "truth_b_occupied": [
+   0,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    63.8,
+    "leave_a"
+   ],
+   [
+    67.2,
+    "travel"
+   ],
+   [
+    114.3,
+    "look_b"
+   ],
+   [
+    117.5,
+    "tag_lock_b"
+   ],
+   [
+    118.3,
+    "place_dock"
+   ],
+   [
+    129.9,
+    "place_raise"
+   ],
+   [
+    137.2,
+    "place_adv"
+   ],
+   [
+    147.8,
+    "place_low"
+   ],
+   [
+    152.1,
+    "lay_flat"
+   ],
+   [
+    152.3,
+    "release"
+   ],
+   [
+    152.6,
+    "open"
+   ],
+   [
+    153.6,
+    "retract"
+   ],
+   [
+    163.5,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 28.91240382194519
+ },
+ {
+  "idx": 89,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.025106513730933255,
+  "shift_b": [
+   0.08438821062945476,
+   -0.11682347670116686,
+   4.970346578375731
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_73_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5407278895309569,
+  "min_grip_n": 43.34210810820179,
+  "max_arm_tau": 21.856053244880872,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.16819539794559582,
+  "z_at_release": 6.979846777110943e-05,
+  "min_obs_clear": 0.8308244864407819,
+  "min_rack_clear_b": 0.0151474501340636,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.005573189265816887,
+  "slam_lat_ms": 0.0,
+  "t_total": 169.70000000000002,
+  "slot_b": 1.0,
+  "y_pick_err": -0.011143997342977607,
+  "max_in_b": 0.3428628070370278,
+  "err_b": [
+   -0.008588832073878283,
+   0.0037050539189296128,
+   -8.901259413451879e-05
+  ],
+  "err_aim": [
+   -0.008588832073878283,
+   0.0037050539189296128
+  ],
+  "gaps_b": [
+   0.15724636809423664,
+   0.23172795009838193
+  ],
+  "tag_err_a": [
+   0.00010107860130966142,
+   0.045612857623491244,
+   0.00030608314746316534
+  ],
+  "tag_err_b": [
+   0.009503672126150157,
+   0.07890832431554046,
+   0.0025153167070476323
+  ],
+  "slip": [
+   -0.012082901809183382,
+   0.0005521259102464972,
+   -0.0011877331233691585,
+   3.580419557718402
+  ],
+  "truth_b_occupied": [
+   0,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.7,
+    "touch"
+   ],
+   [
+    30.9,
+    "grasp"
+   ],
+   [
+    31.3,
+    "lift"
+   ],
+   [
+    35.6,
+    "back_out"
+   ],
+   [
+    44.0,
+    "carry_pose"
+   ],
+   [
+    53.0,
+    "turn_a"
+   ],
+   [
+    64.9,
+    "leave_a"
+   ],
+   [
+    68.1,
+    "travel"
+   ],
+   [
+    115.0,
+    "look_b"
+   ],
+   [
+    118.0,
+    "tag_lock_b"
+   ],
+   [
+    118.8,
+    "place_dock"
+   ],
+   [
+    131.1,
+    "place_raise"
+   ],
+   [
+    138.4,
+    "place_adv"
+   ],
+   [
+    154.6,
+    "place_low"
+   ],
+   [
+    158.7,
+    "lay_flat"
+   ],
+   [
+    159.1,
+    "release"
+   ],
+   [
+    159.5,
+    "open"
+   ],
+   [
+    160.5,
+    "retract"
+   ],
+   [
+    169.7,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 30.78710627555847
+ },
+ {
+  "idx": 90,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.01296549372815766,
+  "shift_b": [
+   0.10106897389828148,
+   -0.11807414043858513,
+   4.991047304742386
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_74_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6996959013406008,
+  "min_grip_n": 41.895491796314325,
+  "max_arm_tau": 25.266257324565093,
+  "tau_sat_s": 0.02,
+  "load_at_release": 0.2153311134140324,
+  "z_at_release": 0.010228405039747313,
+  "min_obs_clear": 0.8234111946863527,
+  "min_rack_clear_b": 0.032535457709264026,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.007016541683654745,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.72,
+  "slot_b": 1.0,
+  "y_pick_err": -0.012469871995429094,
+  "max_in_b": 0.3479819140254591,
+  "err_b": [
+   0.004696281111942202,
+   -0.005244756019015917,
+   -9.135722164599347e-05
+  ],
+  "err_aim": [
+   0.004696281111942202,
+   -0.005244756019015917
+  ],
+  "gaps_b": [
+   0.18073873200836815,
+   0.8189426397028863
+  ],
+  "tag_err_a": [
+   0.001922542187005993,
+   0.07884205031049368,
+   0.0020091061930782583
+  ],
+  "tag_err_b": [
+   0.0024994954425861973,
+   0.14789565773302185,
+   0.001217649871581794
+  ],
+  "slip": [
+   0.0007563996995714504,
+   -0.00011305311062120832,
+   -0.0028557208395279363,
+   -4.747948298672166
+  ],
+  "truth_b_occupied": [
+   0,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.3,
+    "pick_raise"
+   ],
+   [
+    13.1,
+    "pick_adv"
+   ],
+   [
+    23.1,
+    "pick_ins"
+   ],
+   [
+    27.5,
+    "pick_cls"
+   ],
+   [
+    30.4,
+    "touch"
+   ],
+   [
+    30.6,
+    "grasp"
+   ],
+   [
+    31.0,
+    "lift"
+   ],
+   [
+    35.3,
+    "back_out"
+   ],
+   [
+    43.6,
+    "carry_pose"
+   ],
+   [
+    52.6,
+    "turn_a"
+   ],
+   [
+    64.8,
+    "leave_a"
+   ],
+   [
+    67.9,
+    "travel"
+   ],
+   [
+    115.6,
+    "look_b"
+   ],
+   [
+    118.7,
+    "tag_lock_b"
+   ],
+   [
+    119.5,
+    "place_dock"
+   ],
+   [
+    131.7,
+    "place_raise"
+   ],
+   [
+    139.0,
+    "place_adv"
+   ],
+   [
+    152.8,
+    "place_low"
+   ],
+   [
+    157.2,
+    "lay_flat"
+   ],
+   [
+    157.3,
+    "release"
+   ],
+   [
+    157.7,
+    "open"
+   ],
+   [
+    158.7,
+    "retract"
+   ],
+   [
+    167.7,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 28.579516887664795
+ },
+ {
+  "idx": 91,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.009941084166392215,
+  "shift_b": [
+   0.04503750466763909,
+   -0.12286778190476016,
+   3.970333988966253
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_75_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5696340467800748,
+  "min_grip_n": 45.25308984932945,
+  "max_arm_tau": 21.345761223545487,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.24935342397457982,
+  "z_at_release": 0.00201074337525442,
+  "min_obs_clear": 0.8321232308334895,
+  "min_rack_clear_b": 0.027656142820663976,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006337616067304068,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.16,
+  "slot_b": 1.0,
+  "y_pick_err": -0.006068149907601239,
+  "max_in_b": 0.33993798139491754,
+  "err_b": [
+   -0.0028155181164648546,
+   -0.0009022598883021149,
+   -8.971441448435424e-05
+  ],
+  "err_aim": [
+   -0.0028155181164648546,
+   -0.0009022598883021149
+  ],
+  "gaps_b": [
+   0.6690977401116978,
+   0.2294303860557081
+  ],
+  "tag_err_a": [
+   0.0020033206591982466,
+   0.04610752831346298,
+   0.0016741463300739001
+  ],
+  "tag_err_b": [
+   0.0010334469778452808,
+   0.49401583410491096,
+   0.0015394047291473756
+  ],
+  "slip": [
+   -0.009850925688534398,
+   0.0003417514844444103,
+   -0.0017497742916065492,
+   -2.097996558934699
+  ],
+  "truth_b_occupied": [
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.7,
+    "touch"
+   ],
+   [
+    30.9,
+    "grasp"
+   ],
+   [
+    31.3,
+    "lift"
+   ],
+   [
+    35.6,
+    "back_out"
+   ],
+   [
+    43.9,
+    "carry_pose"
+   ],
+   [
+    52.9,
+    "turn_a"
+   ],
+   [
+    64.9,
+    "leave_a"
+   ],
+   [
+    68.1,
+    "travel"
+   ],
+   [
+    114.8,
+    "look_b"
+   ],
+   [
+    118.0,
+    "tag_lock_b"
+   ],
+   [
+    118.8,
+    "place_dock"
+   ],
+   [
+    130.6,
+    "place_raise"
+   ],
+   [
+    137.9,
+    "place_adv"
+   ],
+   [
+    152.4,
+    "place_low"
+   ],
+   [
+    156.7,
+    "lay_flat"
+   ],
+   [
+    157.0,
+    "release"
+   ],
+   [
+    157.3,
+    "open"
+   ],
+   [
+    158.3,
+    "retract"
+   ],
+   [
+    167.2,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 27.736287117004395
+ },
+ {
+  "idx": 92,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": -0.015550316517531177,
+  "shift_b": [
+   -0.10709343745000949,
+   0.08303038220766557,
+   -3.0179577278710212
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_76_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "contact",
+  "why": "touched b_tote_1_1 (left_wrist_roll_rubber_hand, place_low), tote_1_1 (right_wrist_roll_rubber_hand, lift)",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.7946392786625729,
+  "min_grip_n": 43.05508820902692,
+  "max_arm_tau": 23.876251263039975,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.24617419349796707,
+  "z_at_release": -7.455639445330675e-05,
+  "min_obs_clear": 0.8397177650028445,
+  "min_rack_clear_b": 0.03330539545578837,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 2.561320938754782e-06,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.52,
+  "slot_b": 0.0,
+  "y_pick_err": -0.007201076008594376,
+  "max_in_b": 0.3422007113893744,
+  "err_b": [
+   0.013357125890072652,
+   0.04908904931725244,
+   -0.0001077554202164599
+  ],
+  "err_aim": [
+   0.013357125890072652,
+   -0.0023228847952579956
+  ],
+  "gaps_b": [
+   0.11908904931725234,
+   0.11710764776939625
+  ],
+  "tag_err_a": [
+   0.001471865539696305,
+   0.00331218753310368,
+   0.0009239173649311372
+  ],
+  "tag_err_b": [
+   0.008197594823931335,
+   0.6258499529544453,
+   0.0018586208136616156
+  ],
+  "slip": [
+   -0.004522035656875274,
+   0.0001503675158140399,
+   -0.0023476212316605287,
+   -2.6632317175355618
+  ],
+  "truth_b_occupied": [
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    114.3,
+    "look_b"
+   ],
+   [
+    117.4,
+    "tag_lock_b"
+   ],
+   [
+    118.2,
+    "place_dock"
+   ],
+   [
+    129.7,
+    "place_raise"
+   ],
+   [
+    137.0,
+    "place_adv"
+   ],
+   [
+    151.1,
+    "place_low"
+   ],
+   [
+    155.5,
+    "lay_flat"
+   ],
+   [
+    155.8,
+    "release"
+   ],
+   [
+    156.1,
+    "open"
+   ],
+   [
+    157.1,
+    "retract"
+   ],
+   [
+    166.5,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [
+   [
+    "lift",
+    "right_wrist_roll_rubber_hand",
+    "tote_1_1",
+    16,
+    33.3,
+    39.0
+   ],
+   [
+    "place_low",
+    "left_wrist_roll_rubber_hand",
+    "b_tote_1_1",
+    6,
+    153.0,
+    5.6
+   ]
+  ],
+  "wall_s": 25.66419768333435
+ },
+ {
+  "idx": 93,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.024638293627853115,
+  "shift_b": [
+   0.04688071179824704,
+   -0.13915118685159114,
+   -4.945701658712995
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_77_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.8874205063339827,
+  "min_grip_n": 44.46160144239168,
+  "max_arm_tau": 23.1141791770341,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.20742171602212175,
+  "z_at_release": 0.0015680203286857486,
+  "min_obs_clear": 0.8198012484050107,
+  "min_rack_clear_b": 0.03162247187469969,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006363959523233413,
+  "slam_lat_ms": 0.0,
+  "t_total": 168.08,
+  "slot_b": 1.0,
+  "y_pick_err": -0.009207151765898647,
+  "max_in_b": 0.3406153786240039,
+  "err_b": [
+   0.004785524180855982,
+   0.005104082934244303,
+   -8.97161682685832e-05
+  ],
+  "err_aim": [
+   0.004785524180855982,
+   0.005104082934244303
+  ],
+  "gaps_b": [
+   0.20830712779703847,
+   0.7853650027733992
+  ],
+  "tag_err_a": [
+   0.0014501471362107705,
+   0.06848749170237277,
+   0.0005104709990769729
+  ],
+  "tag_err_b": [
+   0.023135087349058656,
+   1.509958451764531,
+   0.002596636545487585
+  ],
+  "slip": [
+   -0.004719172358731854,
+   8.732471566192892e-05,
+   -0.0009529993236910938,
+   -1.839216258488098
+  ],
+  "truth_b_occupied": [
+   0,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.4,
+    "lift"
+   ],
+   [
+    35.7,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    114.2,
+    "look_b"
+   ],
+   [
+    117.4,
+    "tag_lock_b"
+   ],
+   [
+    118.2,
+    "place_dock"
+   ],
+   [
+    130.4,
+    "place_raise"
+   ],
+   [
+    137.7,
+    "place_adv"
+   ],
+   [
+    152.8,
+    "place_low"
+   ],
+   [
+    157.2,
+    "lay_flat"
+   ],
+   [
+    157.5,
+    "release"
+   ],
+   [
+    157.9,
+    "open"
+   ],
+   [
+    158.9,
+    "retract"
+   ],
+   [
+    168.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 23.043542861938477
+ },
+ {
+  "idx": 94,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.00635551065886366,
+  "shift_b": [
+   0.09044454325782458,
+   -0.07843415381178345,
+   3.494088429230729
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_78_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5177356308135197,
+  "min_grip_n": 40.51779078388933,
+  "max_arm_tau": 23.98042635924849,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.16303638914202007,
+  "z_at_release": -0.0001882100571852785,
+  "min_obs_clear": 0.7237452604774597,
+  "min_rack_clear_b": 0.014293651291847564,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006637603571772263,
+  "slam_lat_ms": 0.0,
+  "t_total": 165.0,
+  "slot_b": 1.0,
+  "y_pick_err": -0.01061817412706384,
+  "max_in_b": 0.34398052584306343,
+  "err_b": [
+   0.0011913251413651071,
+   0.008566759269160562,
+   -8.999807113996283e-05
+  ],
+  "err_aim": [
+   0.0011913251413651071,
+   0.008566759269160562
+  ],
+  "gaps_b": [
+   0.6785667592691604,
+   1.2614332407308393
+  ],
+  "tag_err_a": [
+   0.001990284872570081,
+   0.02441212555854254,
+   0.0019919887978600004
+  ],
+  "tag_err_b": [
+   0.03595118259773417,
+   1.5374677532426895,
+   0.0028295669799313083
+  ],
+  "slip": [
+   -0.006163330743306073,
+   -2.2542815991998487e-05,
+   -0.02024494540101262,
+   -3.472044190511406
+  ],
+  "truth_b_occupied": [],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    63.9,
+    "leave_a"
+   ],
+   [
+    67.3,
+    "travel"
+   ],
+   [
+    111.0,
+    "look_b"
+   ],
+   [
+    114.1,
+    "tag_lock_b"
+   ],
+   [
+    114.9,
+    "place_dock"
+   ],
+   [
+    127.1,
+    "place_raise"
+   ],
+   [
+    134.4,
+    "place_adv"
+   ],
+   [
+    148.8,
+    "place_low"
+   ],
+   [
+    153.0,
+    "lay_flat"
+   ],
+   [
+    153.1,
+    "release"
+   ],
+   [
+    153.5,
+    "open"
+   ],
+   [
+    154.5,
+    "retract"
+   ],
+   [
+    165.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 27.5274977684021
+ },
+ {
+  "idx": 95,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.026566083590804375,
+  "shift_b": [
+   0.09028915609250285,
+   0.1283386290516841,
+   2.7210839910438054
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_79_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.8590895175187971,
+  "min_grip_n": 41.024097223676385,
+  "max_arm_tau": 25.463491159014218,
+  "tau_sat_s": 0.04,
+  "load_at_release": 0.2482423568656817,
+  "z_at_release": 0.006319018428803891,
+  "min_obs_clear": 0.830731853116864,
+  "min_rack_clear_b": 0.03681514888325044,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 8.537736462515939e-07,
+  "slam_lat_ms": 0.0,
+  "t_total": 168.46,
+  "slot_b": 2.0,
+  "y_pick_err": -0.012301137181938537,
+  "max_in_b": 0.3557518947975095,
+  "err_b": [
+   0.013445938145403624,
+   -0.014585893649491588,
+   -0.00010775542021568274
+  ],
+  "err_aim": [
+   0.013445938145403624,
+   -0.014585893649491588
+  ],
+  "gaps_b": [
+   0.19947326789252517,
+   0.6845858936494915
+  ],
+  "tag_err_a": [
+   0.0014041033476686732,
+   0.02322571417271748,
+   0.0008891414023136646
+  ],
+  "tag_err_b": [
+   0.007617493547813809,
+   0.10117083875581946,
+   0.0019679197272505222
+  ],
+  "slip": [
+   0.0008476514711527068,
+   -0.00034322816887129065,
+   -0.003040165996395377,
+   -5.253588055295469
+  ],
+  "truth_b_occupied": [
+   0,
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.3,
+    "pick_raise"
+   ],
+   [
+    13.1,
+    "pick_adv"
+   ],
+   [
+    23.1,
+    "pick_ins"
+   ],
+   [
+    27.5,
+    "pick_cls"
+   ],
+   [
+    30.4,
+    "touch"
+   ],
+   [
+    30.6,
+    "grasp"
+   ],
+   [
+    31.0,
+    "lift"
+   ],
+   [
+    35.3,
+    "back_out"
+   ],
+   [
+    43.6,
+    "carry_pose"
+   ],
+   [
+    52.6,
+    "turn_a"
+   ],
+   [
+    64.8,
+    "leave_a"
+   ],
+   [
+    67.9,
+    "travel"
+   ],
+   [
+    115.8,
+    "look_b"
+   ],
+   [
+    118.9,
+    "tag_lock_b"
+   ],
+   [
+    119.7,
+    "place_dock"
+   ],
+   [
+    131.9,
+    "place_raise"
+   ],
+   [
+    139.2,
+    "place_adv"
+   ],
+   [
+    152.7,
+    "place_low"
+   ],
+   [
+    157.2,
+    "lay_flat"
+   ],
+   [
+    157.4,
+    "release"
+   ],
+   [
+    157.7,
+    "open"
+   ],
+   [
+    158.7,
+    "retract"
+   ],
+   [
+    168.5,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 25.697946310043335
+ },
+ {
+  "idx": 96,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.020278813119322982,
+  "shift_b": [
+   -0.13795461013588006,
+   -0.08946536678428338,
+   -3.750763206943569
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_56_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5609744108267631,
+  "min_grip_n": 42.25521277809556,
+  "max_arm_tau": 24.81636767944731,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.10829078546037456,
+  "z_at_release": 0.005526382598739055,
+  "min_obs_clear": 0.8323929185249881,
+  "min_rack_clear_b": 0.021203639064035107,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0012039531386068042,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.96,
+  "slot_b": 1.0,
+  "y_pick_err": -0.013982859546267157,
+  "max_in_b": 0.3359717218726742,
+  "err_b": [
+   -0.008529157636275597,
+   -0.011423710733439285,
+   -0.00010784123719898009
+  ],
+  "err_aim": [
+   -0.008529157636275597,
+   -0.011423710733439285
+  ],
+  "gaps_b": [
+   0.2269690710075346,
+   1.2814237107334392
+  ],
+  "tag_err_a": [
+   0.0015504094552306043,
+   0.08194190910340068,
+   0.0011158646954561036
+  ],
+  "tag_err_b": [
+   0.030614016188250468,
+   1.8772534052336458,
+   0.0010085782784577946
+  ],
+  "slip": [
+   -0.007304619344489269,
+   0.0003661809593232603,
+   -0.010969236061379324,
+   -2.026378373969141
+  ],
+  "truth_b_occupied": [
+   0
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.2,
+    "travel"
+   ],
+   [
+    114.2,
+    "look_b"
+   ],
+   [
+    117.4,
+    "tag_lock_b"
+   ],
+   [
+    118.2,
+    "place_dock"
+   ],
+   [
+    129.3,
+    "place_raise"
+   ],
+   [
+    136.6,
+    "place_adv"
+   ],
+   [
+    152.0,
+    "place_low"
+   ],
+   [
+    155.9,
+    "lay_flat"
+   ],
+   [
+    156.5,
+    "release"
+   ],
+   [
+    156.9,
+    "open"
+   ],
+   [
+    157.9,
+    "retract"
+   ],
+   [
+    167.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 28.71615481376648
+ },
+ {
+  "idx": 97,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.00027185941157919016,
+  "shift_b": [
+   0.07355643849865334,
+   0.03900355337291961,
+   3.5113109976193506
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_57_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5411774060836967,
+  "min_grip_n": 43.27330024330475,
+  "max_arm_tau": 23.453300710288794,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.19981858774308764,
+  "z_at_release": -0.00022560882195665766,
+  "min_obs_clear": 0.8294249080298497,
+  "min_rack_clear_b": 0.025898403768918388,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006495198821454907,
+  "slam_lat_ms": 0.0,
+  "t_total": 168.36,
+  "slot_b": 0.0,
+  "y_pick_err": -0.010783390526275527,
+  "max_in_b": 0.3381527436560907,
+  "err_b": [
+   0.0049688799069412815,
+   0.08246695343942023,
+   -8.992166429133697e-05
+  ],
+  "err_aim": [
+   0.0049688799069412815,
+   -0.005547340981817084
+  ],
+  "gaps_b": [
+   0.15246695343942013,
+   0.15829611490168866
+  ],
+  "tag_err_a": [
+   0.0013840837276336514,
+   0.037523636457667195,
+   0.0019948338395362475
+  ],
+  "tag_err_b": [
+   0.020573546824437162,
+   0.23502030528611445,
+   0.002822883657582209
+  ],
+  "slip": [
+   -0.004215913734477289,
+   0.00036966135488006525,
+   -0.01418738001360388,
+   -5.750220943501257
+  ],
+  "truth_b_occupied": [
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.2,
+    "travel"
+   ],
+   [
+    114.1,
+    "look_b"
+   ],
+   [
+    117.2,
+    "tag_lock_b"
+   ],
+   [
+    118.0,
+    "place_dock"
+   ],
+   [
+    130.8,
+    "place_raise"
+   ],
+   [
+    138.1,
+    "place_adv"
+   ],
+   [
+    153.3,
+    "place_low"
+   ],
+   [
+    157.4,
+    "lay_flat"
+   ],
+   [
+    157.7,
+    "release"
+   ],
+   [
+    158.0,
+    "open"
+   ],
+   [
+    159.0,
+    "retract"
+   ],
+   [
+    168.4,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 22.83181118965149
+ },
+ {
+  "idx": 98,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.014077265516109695,
+  "shift_b": [
+   -0.09208755273932877,
+   -0.06877237460465992,
+   2.0990469728130385
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_58_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6749045458863876,
+  "min_grip_n": 43.464511892847554,
+  "max_arm_tau": 24.588954393077092,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.23634866195085313,
+  "z_at_release": 0.0016370107299896741,
+  "min_obs_clear": 0.7382824084409876,
+  "min_rack_clear_b": 0.023149233620314624,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006017760909511764,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.12,
+  "slot_b": 0.0,
+  "y_pick_err": -0.012613291606691335,
+  "max_in_b": 0.3347748736526261,
+  "err_b": [
+   -0.0031310747251509508,
+   0.06653615266690804,
+   -8.928348992565116e-05
+  ],
+  "err_aim": [
+   -0.0031310747251509508,
+   0.011574785547322608
+  ],
+  "gaps_b": [
+   0.13653615266690794,
+   0.11598324533756127
+  ],
+  "tag_err_a": [
+   0.002105780931750667,
+   0.04056854961751167,
+   0.001844753872987548
+  ],
+  "tag_err_b": [
+   0.012359457004971007,
+   0.6413750936368302,
+   0.002042784455032476
+  ],
+  "slip": [
+   -0.004641032426628,
+   -0.00015477463207467834,
+   -0.007590972945521575,
+   -0.24239340751818095
+  ],
+  "truth_b_occupied": [
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    112.2,
+    "look_b"
+   ],
+   [
+    115.4,
+    "tag_lock_b"
+   ],
+   [
+    116.2,
+    "place_dock"
+   ],
+   [
+    128.4,
+    "place_raise"
+   ],
+   [
+    135.7,
+    "place_adv"
+   ],
+   [
+    151.4,
+    "place_low"
+   ],
+   [
+    155.6,
+    "lay_flat"
+   ],
+   [
+    156.0,
+    "release"
+   ],
+   [
+    156.3,
+    "open"
+   ],
+   [
+    157.3,
+    "retract"
+   ],
+   [
+    167.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 27.061320304870605
+ },
+ {
+  "idx": 99,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.028812287093920905,
+  "shift_b": [
+   0.03346308179312088,
+   -0.13364990550261133,
+   1.1630896992753286
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_59_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.7309817357435917,
+  "min_grip_n": 42.86899407079054,
+  "max_arm_tau": 23.905840740800937,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.22681178667835683,
+  "z_at_release": 0.005654016011679697,
+  "min_obs_clear": 0.7223745876681968,
+  "min_rack_clear_b": 0.02775246591546232,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.005421061367254572,
+  "slam_lat_ms": 0.0,
+  "t_total": 165.56,
+  "slot_b": 2.0,
+  "y_pick_err": -0.013089098528994203,
+  "max_in_b": 0.36098778796489045,
+  "err_b": [
+   -0.007718224836842591,
+   0.0027291631155736407,
+   -8.878182694604941e-05
+  ],
+  "err_aim": [
+   -0.007718224836842591,
+   0.0027291631155736407
+  ],
+  "gaps_b": [
+   0.17992851732629944,
+   0.6672708368844262
+  ],
+  "tag_err_a": [
+   0.0016545910397356607,
+   0.006246177497536042,
+   0.0018071410598197168
+  ],
+  "tag_err_b": [
+   0.013819273407266495,
+   0.4725528898590855,
+   0.0019867645313159654
+  ],
+  "slip": [
+   -0.00433107927793454,
+   -0.0002441763558358277,
+   -0.003943426720765523,
+   1.380870038169721
+  ],
+  "truth_b_occupied": [
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    112.3,
+    "look_b"
+   ],
+   [
+    115.4,
+    "tag_lock_b"
+   ],
+   [
+    116.2,
+    "place_dock"
+   ],
+   [
+    127.9,
+    "place_raise"
+   ],
+   [
+    135.2,
+    "place_adv"
+   ],
+   [
+    149.8,
+    "place_low"
+   ],
+   [
+    153.9,
+    "lay_flat"
+   ],
+   [
+    154.3,
+    "release"
+   ],
+   [
+    154.7,
+    "open"
+   ],
+   [
+    155.7,
+    "retract"
+   ],
+   [
+    165.6,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 25.197300910949707
+ },
+ {
+  "idx": 100,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.02304874268200903,
+  "shift_b": [
+   0.06287348553018621,
+   -0.09806164607324902,
+   -4.082789941758019
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_60_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6196148430924224,
+  "min_grip_n": 41.58109412229,
+  "max_arm_tau": 24.96844002021049,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.1941591112168174,
+  "z_at_release": -0.0004914773525086513,
+  "min_obs_clear": 0.7234240927310632,
+  "min_rack_clear_b": 0.01713097140888331,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 2.2588727439225506e-06,
+  "slam_lat_ms": 0.0,
+  "t_total": 164.04,
+  "slot_b": 1.0,
+  "y_pick_err": -0.013271643675475064,
+  "max_in_b": 0.35163049476776115,
+  "err_b": [
+   0.024623867661227927,
+   -0.01149927511912141,
+   -0.00010775542021657092
+  ],
+  "err_aim": [
+   0.024623867661227927,
+   -0.01149927511912141
+  ],
+  "gaps_b": [
+   0.6585007248808785,
+   0.1895631924686249
+  ],
+  "tag_err_a": [
+   0.0020552580185981607,
+   0.022026123577342495,
+   0.0017710563217953057
+  ],
+  "tag_err_b": [
+   0.022262707687147994,
+   0.9062474400161673,
+   0.0026464783164639183
+  ],
+  "slip": [
+   0.002150967673056553,
+   2.8114320333683077e-05,
+   -0.009722608835075301,
+   2.3662111312405454
+  ],
+  "truth_b_occupied": [
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.2,
+    "carry_pose"
+   ],
+   [
+    53.2,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    111.3,
+    "look_b"
+   ],
+   [
+    114.4,
+    "tag_lock_b"
+   ],
+   [
+    115.2,
+    "place_dock"
+   ],
+   [
+    127.3,
+    "place_raise"
+   ],
+   [
+    134.6,
+    "place_adv"
+   ],
+   [
+    148.5,
+    "place_low"
+   ],
+   [
+    152.3,
+    "lay_flat"
+   ],
+   [
+    153.1,
+    "release"
+   ],
+   [
+    153.4,
+    "open"
+   ],
+   [
+    154.4,
+    "retract"
+   ],
+   [
+    164.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 27.087032318115234
+ },
+ {
+  "idx": 101,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.018988006267180862,
+  "shift_b": [
+   0.14400815386625773,
+   -0.012431807262453048,
+   2.8408094834140796
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_61_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5432682430756587,
+  "min_grip_n": 41.93173716089339,
+  "max_arm_tau": 26.116870703588937,
+  "tau_sat_s": 0.06,
+  "load_at_release": 0.241109635001586,
+  "z_at_release": 0.0009586481666520319,
+  "min_obs_clear": 0.7178865655951603,
+  "min_rack_clear_b": 0.01122619233033284,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.002002625776763582,
+  "slam_lat_ms": 0.0,
+  "t_total": 162.26,
+  "slot_b": 2.0,
+  "y_pick_err": -0.01409003858065827,
+  "max_in_b": 0.3345216911690669,
+  "err_b": [
+   -0.013766652732106532,
+   -0.007116256976839652,
+   -0.0001079845947649094
+  ],
+  "err_aim": [
+   -0.013766652732106532,
+   -0.007116256976839652
+  ],
+  "gaps_b": [
+   0.23982180585445173,
+   0.2167628858105614
+  ],
+  "tag_err_a": [
+   0.0020401605608790087,
+   0.014143096631759595,
+   0.002138763022432988
+  ],
+  "tag_err_b": [
+   0.002248295704331297,
+   0.10134293750541985,
+   0.001786545099701331
+  ],
+  "slip": [
+   -0.0037952791141486744,
+   5.975590146287071e-05,
+   -0.015930887630900326,
+   -1.9913403739065902
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.2,
+    "carry_pose"
+   ],
+   [
+    53.2,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.6,
+    "travel"
+   ],
+   [
+    111.3,
+    "look_b"
+   ],
+   [
+    114.4,
+    "tag_lock_b"
+   ],
+   [
+    115.2,
+    "place_dock"
+   ],
+   [
+    126.9,
+    "place_raise"
+   ],
+   [
+    134.2,
+    "place_adv"
+   ],
+   [
+    148.0,
+    "place_low"
+   ],
+   [
+    152.2,
+    "lay_flat"
+   ],
+   [
+    152.4,
+    "release"
+   ],
+   [
+    152.8,
+    "open"
+   ],
+   [
+    153.8,
+    "retract"
+   ],
+   [
+    162.3,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 28.36523985862732
+ },
+ {
+  "idx": 102,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.004344788997518244,
+  "shift_b": [
+   -0.10646092360048509,
+   0.13380733606742853,
+   -1.9865736748528207
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_62_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": false,
+  "outcome": "contact",
+  "why": "touched tote_1_0 (right_wrist_roll_rubber_hand, lift)",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5581680431978473,
+  "min_grip_n": 41.360252523878856,
+  "max_arm_tau": 23.274885086667787,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.2021220637295416,
+  "z_at_release": 4.7147615138354304e-05,
+  "min_obs_clear": 0.8242688169382124,
+  "min_rack_clear_b": 0.013302564668955852,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0070093413015983996,
+  "slam_lat_ms": 0.0,
+  "t_total": 168.14000000000001,
+  "slot_b": 1.0,
+  "y_pick_err": -0.007886747806445105,
+  "max_in_b": 0.33451939309434736,
+  "err_b": [
+   0.010981575112677278,
+   0.007534082328976788,
+   -9.1453691522414e-05
+  ],
+  "err_aim": [
+   0.010981575112677278,
+   0.007534082328976788
+  ],
+  "gaps_b": [
+   0.2540225692874013,
+   0.8339741140355077
+  ],
+  "tag_err_a": [
+   0.0017339685932131086,
+   0.08204954063679687,
+   0.0007629401558281179
+  ],
+  "tag_err_b": [
+   0.02306626981470767,
+   0.05411468972646722,
+   0.001827561861079574
+  ],
+  "slip": [
+   -0.0020809424454647572,
+   0.000396404563267857,
+   -0.010531608515375783,
+   3.4519290276536494
+  ],
+  "truth_b_occupied": [
+   0,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.4,
+    "lift"
+   ],
+   [
+    35.7,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    63.8,
+    "leave_a"
+   ],
+   [
+    67.3,
+    "travel"
+   ],
+   [
+    114.8,
+    "look_b"
+   ],
+   [
+    118.0,
+    "tag_lock_b"
+   ],
+   [
+    118.8,
+    "place_dock"
+   ],
+   [
+    130.0,
+    "place_raise"
+   ],
+   [
+    137.3,
+    "place_adv"
+   ],
+   [
+    153.3,
+    "place_low"
+   ],
+   [
+    157.2,
+    "lay_flat"
+   ],
+   [
+    157.9,
+    "release"
+   ],
+   [
+    158.3,
+    "open"
+   ],
+   [
+    159.3,
+    "retract"
+   ],
+   [
+    168.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [
+   [
+    "lift",
+    "right_wrist_roll_rubber_hand",
+    "tote_1_0",
+    16,
+    33.3,
+    59.7
+   ]
+  ],
+  "wall_s": 29.18459439277649
+ },
+ {
+  "idx": 103,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.004681032948452533,
+  "shift_b": [
+   0.05993278337671984,
+   0.04476994657359268,
+   4.405944096955185
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_63_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.8797420378289627,
+  "min_grip_n": 44.80464677580132,
+  "max_arm_tau": 23.255650052493454,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.20881221749292406,
+  "z_at_release": 0.0001356817850326486,
+  "min_obs_clear": 0.8332202651650727,
+  "min_rack_clear_b": 0.03232053389184231,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006787549516356226,
+  "slam_lat_ms": 0.0,
+  "t_total": 169.20000000000002,
+  "slot_b": 1.0,
+  "y_pick_err": -0.010493543231069158,
+  "max_in_b": 0.34092525164976795,
+  "err_b": [
+   0.006108249743890459,
+   -0.005068077755761402,
+   -9.059412422851576e-05
+  ],
+  "err_aim": [
+   0.006108249743890459,
+   -0.005068077755761402
+  ],
+  "gaps_b": [
+   0.6649319222442385,
+   1.2750680777557613
+  ],
+  "tag_err_a": [
+   0.0018930901770128799,
+   0.0010750840752672267,
+   0.0009987114171701172
+  ],
+  "tag_err_b": [
+   0.0067313933781846585,
+   0.12490205175860307,
+   0.002055294014640885
+  ],
+  "slip": [
+   -0.003363364191384407,
+   1.762757545089623e-05,
+   -0.0013025354876295002,
+   -2.977289029432384
+  ],
+  "truth_b_occupied": [],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    63.9,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    114.4,
+    "look_b"
+   ],
+   [
+    117.5,
+    "tag_lock_b"
+   ],
+   [
+    118.3,
+    "place_dock"
+   ],
+   [
+    130.5,
+    "place_raise"
+   ],
+   [
+    137.8,
+    "place_adv"
+   ],
+   [
+    153.4,
+    "place_low"
+   ],
+   [
+    157.9,
+    "lay_flat"
+   ],
+   [
+    158.2,
+    "release"
+   ],
+   [
+    158.5,
+    "open"
+   ],
+   [
+    159.5,
+    "retract"
+   ],
+   [
+    169.2,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 24.9636652469635
+ },
+ {
+  "idx": 104,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.0005011643068165254,
+  "shift_b": [
+   -0.028789682777770206,
+   -0.007749381155214563,
+   -3.807824738022554
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_64_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.7635026001096447,
+  "min_grip_n": 39.9778146961551,
+  "max_arm_tau": 23.37495271949627,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.22780562554824435,
+  "z_at_release": 0.004687709797832285,
+  "min_obs_clear": 0.7237744481563329,
+  "min_rack_clear_b": 0.025002483903449946,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006382388079444623,
+  "slam_lat_ms": 0.0,
+  "t_total": 165.04,
+  "slot_b": 2.0,
+  "y_pick_err": -0.012942191645248458,
+  "max_in_b": 0.34622169915202317,
+  "err_b": [
+   -0.006502046455689969,
+   -0.015593551720959442,
+   -9.039438048530357e-05
+  ],
+  "err_aim": [
+   -0.006502046455689969,
+   -0.015593551720959442
+  ],
+  "gaps_b": [
+   0.21801828345336743,
+   0.6855935517209595
+  ],
+  "tag_err_a": [
+   0.0009826842935326948,
+   0.06816736838710949,
+   0.0014605239841788409
+  ],
+  "tag_err_b": [
+   0.01410027353465777,
+   0.09346133705003613,
+   0.0027494879502548697
+  ],
+  "slip": [
+   -0.0045271442951044525,
+   -0.00020665698343932894,
+   -0.0051819746919475876,
+   1.7085495368227266
+  ],
+  "truth_b_occupied": [
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    112.3,
+    "look_b"
+   ],
+   [
+    115.3,
+    "tag_lock_b"
+   ],
+   [
+    116.1,
+    "place_dock"
+   ],
+   [
+    127.8,
+    "place_raise"
+   ],
+   [
+    135.1,
+    "place_adv"
+   ],
+   [
+    149.1,
+    "place_low"
+   ],
+   [
+    153.2,
+    "lay_flat"
+   ],
+   [
+    153.7,
+    "release"
+   ],
+   [
+    154.1,
+    "open"
+   ],
+   [
+    155.1,
+    "retract"
+   ],
+   [
+    165.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 26.236837148666382
+ },
+ {
+  "idx": 105,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.021954323407634077,
+  "shift_b": [
+   -0.06657733626562279,
+   -0.05858861887175061,
+   -0.7209678631865
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_65_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "mu": 0.8728539060394582,
+  "min_grip_n": 43.30340017796905,
+  "max_arm_tau": 24.30947200926426,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.26845199369231715,
+  "z_at_release": -0.0005507963486244272,
+  "min_obs_clear": 0.8158651674169421,
+  "min_rack_clear_b": 0.03380219883159674,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 0.0,
+  "t_total": 163.8,
+  "slot_b": 3.0,
+  "y_pick_err": -0.012162637267402465,
+  "max_in_b": 0.392251628967235,
+  "err_b": [
+   0.03251316732842924,
+   -0.04077356654389408,
+   -0.00010775542021668194
+  ],
+  "err_aim": [
+   0.03251316732842924,
+   0.018048807827962254
+  ],
+  "gaps_b": [
+   0.15812211755842015,
+   0.11077356654389398
+  ],
+  "tag_err_a": [
+   0.0014363895780903678,
+   0.11095762612741551,
+   0.0008089261859078878
+  ],
+  "tag_err_b": [
+   0.010463216787298859,
+   0.6022108913757402,
+   0.0021582715527022067
+  ],
+  "slip": [
+   -0.00685473730904842,
+   -7.536690127740196e-05,
+   -0.0005375280719988355,
+   -1.892425137021469
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    114.1,
+    "look_b"
+   ],
+   [
+    117.3,
+    "tag_lock_b"
+   ],
+   [
+    118.1,
+    "place_dock"
+   ],
+   [
+    128.2,
+    "place_raise"
+   ],
+   [
+    135.5,
+    "place_adv"
+   ],
+   [
+    146.1,
+    "place_low"
+   ],
+   [
+    150.0,
+    "lay_flat"
+   ],
+   [
+    150.7,
+    "release"
+   ],
+   [
+    151.1,
+    "open"
+   ],
+   [
+    152.1,
+    "retract"
+   ],
+   [
+    163.8,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 24.489461660385132
+ },
+ {
+  "idx": 106,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.008077747045095778,
+  "shift_b": [
+   -0.026456731024328925,
+   -0.027365067171390867,
+   -2.8237147330303802
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_66_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6849289868281402,
+  "min_grip_n": 40.27794429509073,
+  "max_arm_tau": 23.762780162997153,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.23096959685122714,
+  "z_at_release": 0.004710410780656038,
+  "min_obs_clear": 0.8386429130576412,
+  "min_rack_clear_b": 0.025139554725624458,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006755714440881662,
+  "slam_lat_ms": 0.0,
+  "t_total": 165.98,
+  "slot_b": 2.0,
+  "y_pick_err": -0.012906967737602637,
+  "max_in_b": 0.3341257777793171,
+  "err_b": [
+   0.0073122771488272065,
+   0.007715734598015056,
+   -9.054840852207313e-05
+  ],
+  "err_aim": [
+   0.0073122771488272065,
+   0.007715734598015056
+  ],
+  "gaps_b": [
+   0.22972139695723787,
+   0.16062169505056295
+  ],
+  "tag_err_a": [
+   0.0015989005116673108,
+   0.059702809514944055,
+   0.0013588919967973956
+  ],
+  "tag_err_b": [
+   0.00787198522890046,
+   0.029670316699601386,
+   0.002223256238092608
+  ],
+  "slip": [
+   -0.008048833525886196,
+   0.0003951219607401112,
+   -0.005095155262858025,
+   -0.10572724623477046
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    114.4,
+    "look_b"
+   ],
+   [
+    117.7,
+    "tag_lock_b"
+   ],
+   [
+    118.5,
+    "place_dock"
+   ],
+   [
+    128.1,
+    "place_raise"
+   ],
+   [
+    135.4,
+    "place_adv"
+   ],
+   [
+    150.7,
+    "place_low"
+   ],
+   [
+    154.9,
+    "lay_flat"
+   ],
+   [
+    155.1,
+    "release"
+   ],
+   [
+    155.5,
+    "open"
+   ],
+   [
+    156.5,
+    "retract"
+   ],
+   [
+    166.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 26.723023653030396
+ },
+ {
+  "idx": 107,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.005298374904540493,
+  "shift_b": [
+   -0.05488772660482863,
+   -0.13918204971679088,
+   -0.8159995584313959
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_67_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6413859275734175,
+  "min_grip_n": 42.14221229854669,
+  "max_arm_tau": 24.24976497671217,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.2439819332379059,
+  "z_at_release": 0.008843701611012889,
+  "min_obs_clear": 0.8229581335099232,
+  "min_rack_clear_b": 0.012234040413389602,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0062018993910618984,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.06,
+  "slot_b": 1.0,
+  "y_pick_err": -0.014824077986450301,
+  "max_in_b": 0.3866941586616997,
+  "err_b": [
+   -0.0026698311533750463,
+   -0.0002763930092078981,
+   -8.949519023115915e-05
+  ],
+  "err_aim": [
+   -0.0026698311533750463,
+   -0.0002763930092078981
+  ],
+  "gaps_b": [
+   0.22185216281833464,
+   0.1802832710450598
+  ],
+  "tag_err_a": [
+   0.0009724524540181832,
+   0.046931104500074663,
+   0.000988581865324245
+  ],
+  "tag_err_b": [
+   0.009284247005623766,
+   0.12406769883200153,
+   0.002675604862338865
+  ],
+  "slip": [
+   -0.004845944477967637,
+   -0.00011366916993395525,
+   -0.006391100179157123,
+   6.914426796689035
+  ],
+  "truth_b_occupied": [
+   0,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    111.5,
+    "look_b"
+   ],
+   [
+    114.6,
+    "tag_lock_b"
+   ],
+   [
+    115.4,
+    "place_dock"
+   ],
+   [
+    127.3,
+    "place_raise"
+   ],
+   [
+    134.6,
+    "place_adv"
+   ],
+   [
+    150.4,
+    "place_low"
+   ],
+   [
+    154.0,
+    "lay_flat"
+   ],
+   [
+    154.6,
+    "release"
+   ],
+   [
+    155.0,
+    "open"
+   ],
+   [
+    156.0,
+    "retract"
+   ],
+   [
+    167.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 26.731925010681152
+ },
+ {
+  "idx": 108,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.01646442790774734,
+  "shift_b": [
+   0.021737379936634715,
+   0.01973157012957627,
+   2.020021811103714
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_68_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6832874590496332,
+  "min_grip_n": 0.0,
+  "max_arm_tau": 22.786576884682034,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.19366609984564404,
+  "z_at_release": -0.00037149853960638524,
+  "min_obs_clear": 0.809133911977508,
+  "min_rack_clear_b": 0.024620107911220823,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.007023390123234589,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.26,
+  "slot_b": 1.0,
+  "y_pick_err": -0.010363380935307476,
+  "max_in_b": 0.3333920841079011,
+  "err_b": [
+   0.009601969435211744,
+   0.007128497264184797,
+   -9.148615577381225e-05
+  ],
+  "err_aim": [
+   0.009601969435211744,
+   0.007128497264184797
+  ],
+  "gaps_b": [
+   0.6771284972641847,
+   1.262871502735815
+  ],
+  "tag_err_a": [
+   0.00195497093805586,
+   0.024055981577775484,
+   0.002008071800370659
+  ],
+  "tag_err_b": [
+   0.011898512884387863,
+   0.7744287074737343,
+   0.002832631068062752
+  ],
+  "slip": [
+   -0.0022887176599615993,
+   0.00016704120341896883,
+   -0.005208129762361228,
+   0.3944479281253229
+  ],
+  "truth_b_occupied": [],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    63.9,
+    "leave_a"
+   ],
+   [
+    67.3,
+    "travel"
+   ],
+   [
+    114.0,
+    "look_b"
+   ],
+   [
+    117.3,
+    "tag_lock_b"
+   ],
+   [
+    118.1,
+    "place_dock"
+   ],
+   [
+    130.3,
+    "place_raise"
+   ],
+   [
+    137.6,
+    "place_adv"
+   ],
+   [
+    152.4,
+    "place_low"
+   ],
+   [
+    156.8,
+    "lay_flat"
+   ],
+   [
+    157.0,
+    "release"
+   ],
+   [
+    157.4,
+    "open"
+   ],
+   [
+    158.4,
+    "retract"
+   ],
+   [
+    167.3,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 24.755873918533325
+ },
+ {
+  "idx": 109,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": 0.008876908932072602,
+  "shift_b": [
+   0.04572991695630946,
+   -0.05513575445278707,
+   2.874322219859539
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_69_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.5916964477262371,
+  "min_grip_n": 41.2434129338902,
+  "max_arm_tau": 23.74357675098743,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.2266447531128329,
+  "z_at_release": -1.1536644261012086e-05,
+  "min_obs_clear": 0.8264231776947478,
+  "min_rack_clear_b": 0.022317058972265325,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006268984785718309,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.22,
+  "slot_b": 2.0,
+  "y_pick_err": -0.010375262961472509,
+  "max_in_b": 0.33802424179608687,
+  "err_b": [
+   0.0027413695344650213,
+   -0.00197314438020868,
+   -8.954113982273526e-05
+  ],
+  "err_aim": [
+   0.0027413695344650213,
+   -0.00197314438020868
+  ],
+  "gaps_b": [
+   0.17796577571769728,
+   0.24870399643231345
+  ],
+  "tag_err_a": [
+   0.0004704936560753336,
+   0.01874403833707721,
+   0.0008137993182628644
+  ],
+  "tag_err_b": [
+   0.005747434087272908,
+   0.04199325806872114,
+   0.0027559653222237745
+  ],
+  "slip": [
+   -0.003653929663694431,
+   0.00046097624370279176,
+   -0.00555001129405355,
+   0.9683096285078356
+  ],
+  "truth_b_occupied": [
+   1,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    114.7,
+    "look_b"
+   ],
+   [
+    117.9,
+    "tag_lock_b"
+   ],
+   [
+    118.7,
+    "place_dock"
+   ],
+   [
+    130.5,
+    "place_raise"
+   ],
+   [
+    137.8,
+    "place_adv"
+   ],
+   [
+    151.3,
+    "place_low"
+   ],
+   [
+    155.8,
+    "lay_flat"
+   ],
+   [
+    155.9,
+    "release"
+   ],
+   [
+    156.3,
+    "open"
+   ],
+   [
+    157.3,
+    "retract"
+   ],
+   [
+    167.2,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 26.558656930923462
+ },
+ {
+  "idx": 110,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.004114908289206593,
+  "shift_b": [
+   0.03780374428231714,
+   -0.041802799664923715,
+   0.12739244606758238
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_70_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "full_reported",
+  "why": "",
+  "tries": 1,
+  "strict": null,
+  "mu": 0.6828216973462511,
+  "min_grip_n": 43.18368340994672,
+  "max_arm_tau": 22.637726259754817,
+  "tau_sat_s": 0.0,
+  "min_obs_clear": 0.8153768780571538,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "t_total": 118.72,
+  "tag_err_a": [
+   0.001996960044754705,
+   0.022179596322058872,
+   0.0023753595115960646
+  ],
+  "tag_err_b": [
+   0.0034134240374899495,
+   0.11069979633889349,
+   0.0007397873010783762
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.3,
+    "pick_raise"
+   ],
+   [
+    13.1,
+    "pick_adv"
+   ],
+   [
+    23.1,
+    "pick_ins"
+   ],
+   [
+    27.5,
+    "pick_cls"
+   ],
+   [
+    30.4,
+    "touch"
+   ],
+   [
+    30.6,
+    "grasp"
+   ],
+   [
+    31.0,
+    "lift"
+   ],
+   [
+    35.3,
+    "back_out"
+   ],
+   [
+    43.6,
+    "carry_pose"
+   ],
+   [
+    52.6,
+    "turn_a"
+   ],
+   [
+    63.5,
+    "leave_a"
+   ],
+   [
+    67.0,
+    "travel"
+   ],
+   [
+    114.7,
+    "look_b"
+   ],
+   [
+    117.9,
+    "tag_lock_b"
+   ],
+   [
+    118.7,
+    "abort_b"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 16.975408792495728
+ },
+ {
+  "idx": 111,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.01420234130893322,
+  "shift_b": [
+   0.1159208660171123,
+   0.1263171591885575,
+   0.03632925183099189
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_71_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.7683047431416605,
+  "min_grip_n": 41.11859548688972,
+  "max_arm_tau": 23.07249979047309,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.02634296963362545,
+  "z_at_release": 0.016627319539614605,
+  "min_obs_clear": 0.829519198270883,
+  "min_rack_clear_b": 0.022911062895468626,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.005267204890843956,
+  "slam_lat_ms": 0.0,
+  "t_total": 164.84,
+  "slot_b": 1.0,
+  "y_pick_err": -0.010227062328073189,
+  "max_in_b": 0.3925932358978563,
+  "err_b": [
+   -0.015816794668781387,
+   0.0012772243758965574,
+   -8.913698744572596e-05
+  ],
+  "err_aim": [
+   -0.015816794668781387,
+   0.0012772243758965574
+  ],
+  "gaps_b": [
+   0.16008265336922461,
+   0.18186829464230553
+  ],
+  "tag_err_a": [
+   0.0015636510340650274,
+   0.06573470643251439,
+   0.0012667457645813007
+  ],
+  "tag_err_b": [
+   0.01756257391995306,
+   0.0835631718302678,
+   0.0018453056992061567
+  ],
+  "slip": [
+   -0.005247418400649207,
+   -0.00014550457942716477,
+   -0.001892907512726573,
+   3.7915719905492464
+  ],
+  "truth_b_occupied": [
+   0,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    111.4,
+    "look_b"
+   ],
+   [
+    114.5,
+    "tag_lock_b"
+   ],
+   [
+    115.3,
+    "place_dock"
+   ],
+   [
+    127.3,
+    "place_raise"
+   ],
+   [
+    134.6,
+    "place_adv"
+   ],
+   [
+    149.0,
+    "place_low"
+   ],
+   [
+    153.0,
+    "lay_flat"
+   ],
+   [
+    153.6,
+    "release"
+   ],
+   [
+    153.9,
+    "open"
+   ],
+   [
+    154.9,
+    "retract"
+   ],
+   [
+    164.8,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 23.922681093215942
+ },
+ {
+  "idx": 112,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": 0.01799222464583019,
+  "shift_b": [
+   -0.055664792476739625,
+   0.10121470870352059,
+   -0.058583534825765504
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_72_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "mu": 0.5337369122017958,
+  "min_grip_n": 40.92408231183696,
+  "max_arm_tau": 23.06829953952622,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.2040595939289419,
+  "z_at_release": -0.0001095491365693535,
+  "min_obs_clear": 0.8354331708953374,
+  "min_rack_clear_b": 0.018495098109102437,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 0.0,
+  "t_total": 166.9,
+  "slot_b": 0.0,
+  "y_pick_err": -0.011758084617766396,
+  "max_in_b": 0.33649757352051785,
+  "err_b": [
+   0.030459241976683038,
+   0.07310342315932605,
+   -0.00010775542021657092
+  ],
+  "err_aim": [
+   0.030459241976683038,
+   -0.0007532174052612417
+  ],
+  "gaps_b": [
+   0.14310342315932595,
+   0.13493141018515176
+  ],
+  "tag_err_a": [
+   0.002039763246042805,
+   0.0362368822855375,
+   0.0016589562509782274
+  ],
+  "tag_err_b": [
+   0.01271826290665353,
+   0.03483899851292264,
+   0.0016645015927500006
+  ],
+  "slip": [
+   -0.004528807058592806,
+   0.0005102364864997846,
+   -0.009338951301621158,
+   1.913236054780066
+  ],
+  "truth_b_occupied": [
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.6,
+    "pick_raise"
+   ],
+   [
+    13.4,
+    "pick_adv"
+   ],
+   [
+    23.4,
+    "pick_ins"
+   ],
+   [
+    27.8,
+    "pick_cls"
+   ],
+   [
+    30.9,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    114.4,
+    "look_b"
+   ],
+   [
+    117.7,
+    "tag_lock_b"
+   ],
+   [
+    118.5,
+    "place_dock"
+   ],
+   [
+    130.4,
+    "place_raise"
+   ],
+   [
+    137.7,
+    "place_adv"
+   ],
+   [
+    151.5,
+    "place_low"
+   ],
+   [
+    155.6,
+    "lay_flat"
+   ],
+   [
+    155.9,
+    "release"
+   ],
+   [
+    156.2,
+    "open"
+   ],
+   [
+    157.2,
+    "retract"
+   ],
+   [
+    166.9,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 25.418928384780884
+ },
+ {
+  "idx": 113,
+  "scene": "multiroom",
+  "slot_a": 2,
+  "dy": -0.023048596539883896,
+  "shift_b": [
+   -0.12838225587811689,
+   0.10259796331183893,
+   -4.444320830931221
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_73_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6635315532694891,
+  "min_grip_n": 43.32628651615619,
+  "max_arm_tau": 22.651452652229825,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.27413630796099925,
+  "z_at_release": 0.0009955198222486583,
+  "min_obs_clear": 0.836904077358406,
+  "min_rack_clear_b": 0.02952307310114033,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 2.699869328381916e-06,
+  "slam_lat_ms": 0.0,
+  "t_total": 169.9,
+  "slot_b": 1.0,
+  "y_pick_err": -0.005316669441900068,
+  "max_in_b": 0.34797721593151376,
+  "err_b": [
+   0.02206589319633312,
+   0.007306529139462614,
+   -0.00010775542021579376
+  ],
+  "err_aim": [
+   0.02206589319633312,
+   0.007306529139462614
+  ],
+  "gaps_b": [
+   0.6773065291394627,
+   0.21107895388549763
+  ],
+  "tag_err_a": [
+   0.001875978268310012,
+   0.013427604675314016,
+   0.0016689329436220257
+  ],
+  "tag_err_b": [
+   0.01648298128896528,
+   0.018547921122200998,
+   0.0022766349445560996
+  ],
+  "slip": [
+   0.0003805898930057765,
+   3.90932753818211e-05,
+   -0.0010920673845330828,
+   -0.15229367883927974
+  ],
+  "truth_b_occupied": [
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.5,
+    "touch"
+   ],
+   [
+    30.7,
+    "grasp"
+   ],
+   [
+    31.1,
+    "lift"
+   ],
+   [
+    35.4,
+    "back_out"
+   ],
+   [
+    43.7,
+    "carry_pose"
+   ],
+   [
+    52.7,
+    "turn_a"
+   ],
+   [
+    64.8,
+    "leave_a"
+   ],
+   [
+    68.0,
+    "travel"
+   ],
+   [
+    115.0,
+    "look_b"
+   ],
+   [
+    118.1,
+    "tag_lock_b"
+   ],
+   [
+    118.9,
+    "place_dock"
+   ],
+   [
+    130.3,
+    "place_raise"
+   ],
+   [
+    137.6,
+    "place_adv"
+   ],
+   [
+    153.8,
+    "place_low"
+   ],
+   [
+    158.2,
+    "lay_flat"
+   ],
+   [
+    158.4,
+    "release"
+   ],
+   [
+    158.7,
+    "open"
+   ],
+   [
+    159.7,
+    "retract"
+   ],
+   [
+    169.9,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 18.477275609970093
+ },
+ {
+  "idx": 114,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.00995219756990725,
+  "shift_b": [
+   -0.09810166644252186,
+   -0.05583198905940323,
+   2.426925667250856
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_74_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.8175721580417861,
+  "min_grip_n": 40.97674797743451,
+  "max_arm_tau": 24.932231747668105,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.19458805237093635,
+  "z_at_release": 0.011974899131532935,
+  "min_obs_clear": 0.7154769236537157,
+  "min_rack_clear_b": 0.024763719072831702,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.004660608325129788,
+  "slam_lat_ms": 0.0,
+  "t_total": 161.9,
+  "slot_b": 3.0,
+  "y_pick_err": -0.013107904906146217,
+  "max_in_b": 0.3353477977684238,
+  "err_b": [
+   -0.02860963026276353,
+   -0.054996237294635875,
+   -0.0001088705318702532
+  ],
+  "err_aim": [
+   -0.02860963026276353,
+   0.00801802217352432
+  ],
+  "gaps_b": [
+   0.14209455416185973,
+   0.12499623729463577
+  ],
+  "tag_err_a": [
+   0.0008256083585511161,
+   0.021574065131031016,
+   0.0003459445596158961
+  ],
+  "tag_err_b": [
+   0.007035587452379903,
+   0.3710779534221409,
+   0.002564633585223297
+  ],
+  "slip": [
+   -0.006693016193865376,
+   -0.00019478316547426056,
+   -0.0013863113584406182,
+   1.6859258560237234
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.1,
+    "grasp"
+   ],
+   [
+    31.5,
+    "lift"
+   ],
+   [
+    35.8,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.5,
+    "travel"
+   ],
+   [
+    111.4,
+    "look_b"
+   ],
+   [
+    114.6,
+    "tag_lock_b"
+   ],
+   [
+    115.4,
+    "place_dock"
+   ],
+   [
+    125.1,
+    "place_raise"
+   ],
+   [
+    132.4,
+    "place_adv"
+   ],
+   [
+    146.8,
+    "place_low"
+   ],
+   [
+    150.8,
+    "lay_flat"
+   ],
+   [
+    151.3,
+    "release"
+   ],
+   [
+    151.6,
+    "open"
+   ],
+   [
+    152.6,
+    "retract"
+   ],
+   [
+    161.9,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 17.197988271713257
+ },
+ {
+  "idx": 115,
+  "scene": "multiroom",
+  "slot_a": 1,
+  "dy": -0.029119029386395753,
+  "shift_b": [
+   0.09815202735620593,
+   0.10696440707236746,
+   -1.2773842680845182
+  ],
+  "opts": {
+   "use_slam": false,
+   "use_nav2": false,
+   "localize": false,
+   "blocked": false,
+   "dynamic": false,
+   "loc_err": "/home/kt/humanoid/slam_ws/sim/results/arms_ride_multiroom_trials/trial_75_loc_err.npy"
+  },
+  "actor_seed": null,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "mu": 0.6824962331390048,
+  "min_grip_n": 43.385469541212615,
+  "max_arm_tau": 23.347871450371265,
+  "tau_sat_s": 0.0,
+  "load_at_release": 0.20254496909692066,
+  "z_at_release": -8.102875718218883e-05,
+  "min_obs_clear": 0.736968382864919,
+  "min_rack_clear_b": 0.027668497122312008,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 0.0,
+  "tilt": 0.006565265926366962,
+  "slam_lat_ms": 0.0,
+  "t_total": 167.04,
+  "slot_b": 2.0,
+  "y_pick_err": -0.008642126967390806,
+  "max_in_b": 0.3411272127987621,
+  "err_b": [
+   0.0048035021363552755,
+   -0.004294606502517617,
+   -9.003810631857956e-05
+  ],
+  "err_aim": [
+   0.0048035021363552755,
+   -0.004294606502517617
+  ],
+  "gaps_b": [
+   0.17375994355115454,
+   0.6742946065025175
+  ],
+  "tag_err_a": [
+   0.0014333913025161708,
+   0.12029814771900513,
+   0.0012587557005695471
+  ],
+  "tag_err_b": [
+   0.00692386547788774,
+   0.494915026294958,
+   0.0024640731318690268
+  ],
+  "slip": [
+   -0.0024148177982527925,
+   -0.00012491241927115924,
+   -0.00515344323980929,
+   -1.105168271938711
+  ],
+  "truth_b_occupied": [
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "look_a"
+   ],
+   [
+    3.3,
+    "tag_lock_a"
+   ],
+   [
+    4.1,
+    "pick_dock"
+   ],
+   [
+    9.4,
+    "pick_raise"
+   ],
+   [
+    13.2,
+    "pick_adv"
+   ],
+   [
+    23.2,
+    "pick_ins"
+   ],
+   [
+    27.6,
+    "pick_cls"
+   ],
+   [
+    30.8,
+    "touch"
+   ],
+   [
+    31.0,
+    "grasp"
+   ],
+   [
+    31.4,
+    "lift"
+   ],
+   [
+    35.7,
+    "back_out"
+   ],
+   [
+    44.1,
+    "carry_pose"
+   ],
+   [
+    53.1,
+    "turn_a"
+   ],
+   [
+    64.0,
+    "leave_a"
+   ],
+   [
+    67.4,
+    "travel"
+   ],
+   [
+    111.4,
+    "look_b"
+   ],
+   [
+    114.6,
+    "tag_lock_b"
+   ],
+   [
+    115.4,
+    "place_dock"
+   ],
+   [
+    127.7,
+    "place_raise"
+   ],
+   [
+    135.0,
+    "place_adv"
+   ],
+   [
+    151.2,
+    "place_low"
+   ],
+   [
+    155.5,
+    "lay_flat"
+   ],
+   [
+    155.9,
+    "release"
+   ],
+   [
+    156.2,
+    "open"
+   ],
+   [
+    157.2,
+    "retract"
+   ],
+   [
+    167.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 18.4921875
+ }
+]

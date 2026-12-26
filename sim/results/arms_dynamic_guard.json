@@ -1,0 +1,4198 @@
+[
+ {
+  "idx": 0,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": -0.00366729361487686,
+  "shift_b": [
+   0.10757937597341474,
+   0.059210408717809165,
+   -4.058226521123505
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1000,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": -0.6242541862377545,
+  "z_at_release": 0.015770067362081974,
+  "min_obs_clear": 0.9702218306446366,
+  "min_dyn_clear": 0.8427898800730662,
+  "min_rack_clear_b": 0.02674438650670563,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 12.899999999999814,
+  "nav2_replans": 80.0,
+  "tilt": 1.4787793334710982e-06,
+  "slam_lat_ms": 10.14942549954867,
+  "t_total": 280.52,
+  "slot_b": 0.0,
+  "y_pick_err": -0.0029414100307128543,
+  "err_b": [
+   0.04055931763019116,
+   0.0032964810738025374,
+   -0.00018412351751617706
+  ],
+  "tag_err_a": [
+   0.0031748129395452727,
+   0.10203970547518544,
+   0.0
+  ],
+  "tag_err_b": [
+   0.002705773949274644,
+   0.016087053475273484,
+   0.00018900184349313065
+  ],
+  "truth_b_occupied": [
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.1,
+    "pick_raise"
+   ],
+   [
+    16.9,
+    "pick_adv"
+   ],
+   [
+    26.9,
+    "pick_ins"
+   ],
+   [
+    35.9,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.1,
+    "carry_pose"
+   ],
+   [
+    65.1,
+    "turn_a"
+   ],
+   [
+    76.0,
+    "leave_a"
+   ],
+   [
+    78.2,
+    "travel_f1"
+   ],
+   [
+    113.4,
+    "elev_open1"
+   ],
+   [
+    117.1,
+    "elev_enter"
+   ],
+   [
+    141.3,
+    "elev_turn"
+   ],
+   [
+    155.0,
+    "elev_close1"
+   ],
+   [
+    157.0,
+    "elev_ride"
+   ],
+   [
+    167.0,
+    "elev_open2"
+   ],
+   [
+    169.0,
+    "loc3d_f2"
+   ],
+   [
+    169.0,
+    "slam_f2"
+   ],
+   [
+    170.5,
+    "slam_f2_ok"
+   ],
+   [
+    170.5,
+    "elev_exit"
+   ],
+   [
+    192.1,
+    "nav2_f2"
+   ],
+   [
+    192.1,
+    "travel_f2"
+   ],
+   [
+    231.9,
+    "look_b"
+   ],
+   [
+    235.4,
+    "tag_lock_b"
+   ],
+   [
+    236.2,
+    "place_dock"
+   ],
+   [
+    247.6,
+    "place_raise"
+   ],
+   [
+    254.9,
+    "place_adv"
+   ],
+   [
+    264.8,
+    "place_low"
+   ],
+   [
+    265.3,
+    "lay_flat"
+   ],
+   [
+    268.9,
+    "release"
+   ],
+   [
+    268.9,
+    "open"
+   ],
+   [
+    269.9,
+    "retract"
+   ],
+   [
+    280.5,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 218.57640194892883
+ },
+ {
+  "idx": 1,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": 0.028537341098205354,
+  "shift_b": [
+   0.07834191059710588,
+   0.08581929158308613,
+   -3.7188636732445413
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1001,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": 0.663216527265967,
+  "z_at_release": 0.0166004188363722,
+  "min_obs_clear": 0.9710230283261517,
+  "min_dyn_clear": 0.8137981545193337,
+  "min_rack_clear_b": 0.017287534746651012,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 18.799999999999688,
+  "nav2_replans": 92.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 9.886847998131998,
+  "t_total": 302.18,
+  "slot_b": 3.0,
+  "y_pick_err": -0.005026047182302429,
+  "err_b": [
+   0.0334149000156877,
+   -0.01151238954484668,
+   -0.00018412351751528888
+  ],
+  "tag_err_a": [
+   0.003113437601379636,
+   0.10609448399281092,
+   0.0
+  ],
+  "tag_err_b": [
+   0.013992290187666973,
+   0.2490074260515606,
+   0.002112513956502582
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.3,
+    "pick_raise"
+   ],
+   [
+    17.1,
+    "pick_adv"
+   ],
+   [
+    27.1,
+    "pick_ins"
+   ],
+   [
+    36.1,
+    "pick_cls"
+   ],
+   [
+    43.8,
+    "grasp"
+   ],
+   [
+    43.8,
+    "lift"
+   ],
+   [
+    48.1,
+    "back_out"
+   ],
+   [
+    56.4,
+    "carry_pose"
+   ],
+   [
+    65.4,
+    "turn_a"
+   ],
+   [
+    79.8,
+    "leave_a"
+   ],
+   [
+    82.0,
+    "travel_f1"
+   ],
+   [
+    121.9,
+    "elev_open1"
+   ],
+   [
+    125.6,
+    "elev_enter"
+   ],
+   [
+    149.8,
+    "elev_turn"
+   ],
+   [
+    163.8,
+    "elev_close1"
+   ],
+   [
+    165.8,
+    "elev_ride"
+   ],
+   [
+    175.8,
+    "elev_open2"
+   ],
+   [
+    177.8,
+    "loc3d_f2"
+   ],
+   [
+    177.8,
+    "slam_f2"
+   ],
+   [
+    179.3,
+    "slam_f2_ok"
+   ],
+   [
+    179.3,
+    "elev_exit"
+   ],
+   [
+    200.9,
+    "nav2_f2"
+   ],
+   [
+    200.9,
+    "travel_f2"
+   ],
+   [
+    247.4,
+    "look_b"
+   ],
+   [
+    253.2,
+    "tag_lock_b"
+   ],
+   [
+    254.0,
+    "place_dock"
+   ],
+   [
+    265.2,
+    "place_raise"
+   ],
+   [
+    272.5,
+    "place_adv"
+   ],
+   [
+    286.3,
+    "place_low"
+   ],
+   [
+    286.9,
+    "lay_flat"
+   ],
+   [
+    290.5,
+    "release"
+   ],
+   [
+    290.5,
+    "open"
+   ],
+   [
+    291.5,
+    "retract"
+   ],
+   [
+    302.2,
+    "done"
+   ]
+  ],
+  "rack_touch": [
+   [
+    "place_adv",
+    "carry_tote",
+    "b_rack_post_2",
+    4,
+    279.4,
+    15.9
+   ]
+  ],
+  "hits": [],
+  "wall_s": 239.5541214942932
+ },
+ {
+  "idx": 2,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": -0.007752118546045125,
+  "shift_b": [
+   0.12802949665458055,
+   0.04315953602419936,
+   3.227616132708299
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1002,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -0.152917147772092,
+  "z_at_release": 0.021947509423925204,
+  "min_obs_clear": 0.9673754282624573,
+  "min_dyn_clear": 0.855361712128041,
+  "min_rack_clear_b": 0.02687085130308553,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 3.000000000000002,
+  "nav2_replans": 68.0,
+  "tilt": 0.008995827996334855,
+  "slam_lat_ms": 9.967252997739706,
+  "t_total": 269.46,
+  "slot_b": 2.0,
+  "y_pick_err": -0.0066795771268649,
+  "err_b": [
+   -0.017921617188108585,
+   -0.0008128313628463779,
+   -0.00015415265389684407
+  ],
+  "tag_err_a": [
+   0.003538235658312793,
+   0.11390571638675122,
+   0.0
+  ],
+  "tag_err_b": [
+   0.018206229548423592,
+   0.23624941342354833,
+   0.0041788978435430835
+  ],
+  "truth_b_occupied": [
+   1,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    76.1,
+    "leave_a"
+   ],
+   [
+    78.3,
+    "travel_f1"
+   ],
+   [
+    110.2,
+    "elev_open1"
+   ],
+   [
+    113.9,
+    "elev_enter"
+   ],
+   [
+    138.1,
+    "elev_turn"
+   ],
+   [
+    151.8,
+    "elev_close1"
+   ],
+   [
+    153.8,
+    "elev_ride"
+   ],
+   [
+    163.8,
+    "elev_open2"
+   ],
+   [
+    165.8,
+    "loc3d_f2"
+   ],
+   [
+    165.8,
+    "slam_f2"
+   ],
+   [
+    167.3,
+    "slam_f2_ok"
+   ],
+   [
+    167.3,
+    "elev_exit"
+   ],
+   [
+    188.9,
+    "nav2_f2"
+   ],
+   [
+    188.9,
+    "travel_f2"
+   ],
+   [
+    220.8,
+    "look_b"
+   ],
+   [
+    224.6,
+    "tag_lock_b"
+   ],
+   [
+    225.4,
+    "place_dock"
+   ],
+   [
+    237.1,
+    "place_raise"
+   ],
+   [
+    244.4,
+    "place_adv"
+   ],
+   [
+    254.3,
+    "place_low"
+   ],
+   [
+    254.8,
+    "lay_flat"
+   ],
+   [
+    258.4,
+    "release"
+   ],
+   [
+    258.4,
+    "open"
+   ],
+   [
+    259.4,
+    "retract"
+   ],
+   [
+    269.5,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 206.73614883422852
+ },
+ {
+  "idx": 3,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": -0.0033951480703601315,
+  "shift_b": [
+   -0.08182838346456693,
+   0.01637543610475045,
+   -4.3618274389582465
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1003,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -0.14544854212431668,
+  "z_at_release": 0.015412100570601162,
+  "min_obs_clear": 0.959061836895036,
+  "min_dyn_clear": 0.8673887224938814,
+  "min_rack_clear_b": 0.024341405395518656,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 3.6000000000000028,
+  "nav2_replans": 67.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 9.823343993048184,
+  "t_total": 268.22,
+  "slot_b": 1.0,
+  "y_pick_err": -0.005213971238125503,
+  "err_b": [
+   0.025564166969291313,
+   0.008616037179696112,
+   -0.00018412351751617706
+  ],
+  "tag_err_a": [
+   0.004006386315095896,
+   0.008396379614460717,
+   0.0
+  ],
+  "tag_err_b": [
+   0.009123137268597719,
+   0.09523326748510609,
+   0.0034810371797231454
+  ],
+  "truth_b_occupied": [
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.1,
+    "pick_raise"
+   ],
+   [
+    16.9,
+    "pick_adv"
+   ],
+   [
+    26.9,
+    "pick_ins"
+   ],
+   [
+    35.9,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.1,
+    "carry_pose"
+   ],
+   [
+    65.1,
+    "turn_a"
+   ],
+   [
+    76.0,
+    "leave_a"
+   ],
+   [
+    78.2,
+    "travel_f1"
+   ],
+   [
+    107.2,
+    "elev_open1"
+   ],
+   [
+    110.9,
+    "elev_enter"
+   ],
+   [
+    135.1,
+    "elev_turn"
+   ],
+   [
+    148.7,
+    "elev_close1"
+   ],
+   [
+    150.7,
+    "elev_ride"
+   ],
+   [
+    160.7,
+    "elev_open2"
+   ],
+   [
+    162.7,
+    "loc3d_f2"
+   ],
+   [
+    162.7,
+    "slam_f2"
+   ],
+   [
+    164.2,
+    "slam_f2_ok"
+   ],
+   [
+    164.2,
+    "elev_exit"
+   ],
+   [
+    185.8,
+    "nav2_f2"
+   ],
+   [
+    185.8,
+    "travel_f2"
+   ],
+   [
+    219.7,
+    "look_b"
+   ],
+   [
+    223.4,
+    "tag_lock_b"
+   ],
+   [
+    224.2,
+    "place_dock"
+   ],
+   [
+    235.3,
+    "place_raise"
+   ],
+   [
+    242.6,
+    "place_adv"
+   ],
+   [
+    252.9,
+    "place_low"
+   ],
+   [
+    253.3,
+    "lay_flat"
+   ],
+   [
+    256.9,
+    "release"
+   ],
+   [
+    256.9,
+    "open"
+   ],
+   [
+    257.9,
+    "retract"
+   ],
+   [
+    268.2,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 207.25455045700073
+ },
+ {
+  "idx": 4,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": 0.007899863947323893,
+  "shift_b": [
+   0.07742632202561214,
+   -0.043642209561039494,
+   4.706980243949033
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1004,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -1.3901553713819754,
+  "z_at_release": 0.018266893348534374,
+  "min_obs_clear": 0.9747277850460068,
+  "min_dyn_clear": 0.6230360634218384,
+  "min_rack_clear_b": 0.026717580692591447,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 10.499999999999865,
+  "nav2_replans": 75.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 9.904729995469097,
+  "t_total": 275.92,
+  "slot_b": 3.0,
+  "y_pick_err": -0.006786432540593634,
+  "err_b": [
+   0.02791469926128809,
+   0.0028140591580458896,
+   -0.00018412351751706524
+  ],
+  "tag_err_a": [
+   0.004067717401879481,
+   0.11231731535565526,
+   0.0
+  ],
+  "tag_err_b": [
+   0.012136532682831781,
+   0.035525234820695584,
+   0.004139863063345572
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.1,
+    "pick_raise"
+   ],
+   [
+    16.9,
+    "pick_adv"
+   ],
+   [
+    26.9,
+    "pick_ins"
+   ],
+   [
+    35.9,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.1,
+    "carry_pose"
+   ],
+   [
+    65.1,
+    "turn_a"
+   ],
+   [
+    75.6,
+    "leave_a"
+   ],
+   [
+    77.8,
+    "travel_f1"
+   ],
+   [
+    117.6,
+    "elev_open1"
+   ],
+   [
+    121.2,
+    "elev_enter"
+   ],
+   [
+    145.4,
+    "elev_turn"
+   ],
+   [
+    159.0,
+    "elev_close1"
+   ],
+   [
+    161.0,
+    "elev_ride"
+   ],
+   [
+    171.0,
+    "elev_open2"
+   ],
+   [
+    173.0,
+    "loc3d_f2"
+   ],
+   [
+    173.0,
+    "slam_f2"
+   ],
+   [
+    174.5,
+    "slam_f2_ok"
+   ],
+   [
+    174.5,
+    "elev_exit"
+   ],
+   [
+    196.1,
+    "nav2_f2"
+   ],
+   [
+    196.1,
+    "travel_f2"
+   ],
+   [
+    226.3,
+    "look_b"
+   ],
+   [
+    230.0,
+    "tag_lock_b"
+   ],
+   [
+    230.8,
+    "place_dock"
+   ],
+   [
+    242.1,
+    "place_raise"
+   ],
+   [
+    249.4,
+    "place_adv"
+   ],
+   [
+    260.7,
+    "place_low"
+   ],
+   [
+    261.2,
+    "lay_flat"
+   ],
+   [
+    264.8,
+    "release"
+   ],
+   [
+    264.8,
+    "open"
+   ],
+   [
+    265.8,
+    "retract"
+   ],
+   [
+    275.9,
+    "done"
+   ]
+  ],
+  "rack_touch": [
+   [
+    "retract",
+    "left_wrist_roll_rubber_hand",
+    "b_rack_post_2",
+    1,
+    268.9,
+    7.6
+   ]
+  ],
+  "hits": [],
+  "wall_s": 215.19027948379517
+ },
+ {
+  "idx": 5,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": 0.02358726727933186,
+  "shift_b": [
+   0.08351504912212857,
+   -0.09160838764440973,
+   -0.3327899627296578
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1005,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -0.10723133283815799,
+  "z_at_release": 0.002614561991188147,
+  "min_obs_clear": 0.9524658350374396,
+  "min_dyn_clear": 0.7269672976505086,
+  "min_rack_clear_b": 0.01756490438179803,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 11.499999999999844,
+  "nav2_replans": 84.0,
+  "tilt": 0.011198313583036471,
+  "slam_lat_ms": 9.908426502079237,
+  "t_total": 288.54,
+  "slot_b": 2.0,
+  "y_pick_err": -0.0051567229433988615,
+  "err_b": [
+   0.015403486439175218,
+   -0.001351860655506243,
+   -0.00015592713869239105
+  ],
+  "tag_err_a": [
+   0.0051059259713719255,
+   0.14462564020912863,
+   0.0
+  ],
+  "tag_err_b": [
+   0.0088485317538085,
+   0.27685677763245836,
+   0.0017005745234097702
+  ],
+  "truth_b_occupied": [
+   0,
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.3,
+    "pick_raise"
+   ],
+   [
+    17.1,
+    "pick_adv"
+   ],
+   [
+    27.1,
+    "pick_ins"
+   ],
+   [
+    36.1,
+    "pick_cls"
+   ],
+   [
+    43.8,
+    "grasp"
+   ],
+   [
+    43.8,
+    "lift"
+   ],
+   [
+    48.1,
+    "back_out"
+   ],
+   [
+    56.5,
+    "carry_pose"
+   ],
+   [
+    65.5,
+    "turn_a"
+   ],
+   [
+    79.8,
+    "leave_a"
+   ],
+   [
+    81.9,
+    "travel_f1"
+   ],
+   [
+    124.5,
+    "elev_open1"
+   ],
+   [
+    128.2,
+    "elev_enter"
+   ],
+   [
+    152.4,
+    "elev_turn"
+   ],
+   [
+    162.8,
+    "elev_close1"
+   ],
+   [
+    164.8,
+    "elev_ride"
+   ],
+   [
+    174.8,
+    "elev_open2"
+   ],
+   [
+    176.8,
+    "loc3d_f2"
+   ],
+   [
+    176.8,
+    "slam_f2"
+   ],
+   [
+    178.3,
+    "slam_f2_ok"
+   ],
+   [
+    178.3,
+    "elev_exit"
+   ],
+   [
+    199.9,
+    "nav2_f2"
+   ],
+   [
+    199.9,
+    "travel_f2"
+   ],
+   [
+    235.4,
+    "look_b"
+   ],
+   [
+    241.2,
+    "tag_lock_b"
+   ],
+   [
+    242.0,
+    "place_dock"
+   ],
+   [
+    254.0,
+    "place_raise"
+   ],
+   [
+    261.3,
+    "place_adv"
+   ],
+   [
+    272.3,
+    "place_low"
+   ],
+   [
+    272.8,
+    "lay_flat"
+   ],
+   [
+    276.4,
+    "release"
+   ],
+   [
+    276.4,
+    "open"
+   ],
+   [
+    277.4,
+    "retract"
+   ],
+   [
+    288.5,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 226.67580008506775
+ },
+ {
+  "idx": 6,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": -0.020742630475947127,
+  "shift_b": [
+   0.05491468597273638,
+   0.07342864677234515,
+   4.675097324342101
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1006,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -4.772779740465464,
+  "z_at_release": 0.01374370161759142,
+  "min_obs_clear": 0.975283009333378,
+  "min_dyn_clear": 0.7727822786135903,
+  "min_rack_clear_b": 0.029624104245502103,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 8.999999999999897,
+  "nav2_replans": 77.0,
+  "tilt": 2.4148365394514667e-06,
+  "slam_lat_ms": 10.218031500698999,
+  "t_total": 277.72,
+  "slot_b": 1.0,
+  "y_pick_err": -0.003136361394745879,
+  "err_b": [
+   0.013834720282710933,
+   -0.00673279594700632,
+   -0.00018412351751706524
+  ],
+  "tag_err_a": [
+   0.002238984133221325,
+   0.037455967857227136,
+   0.0
+  ],
+  "tag_err_b": [
+   0.012178553368787527,
+   0.12131626864998384,
+   0.0014466447260144122
+  ],
+  "truth_b_occupied": [
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.2,
+    "pick_raise"
+   ],
+   [
+    17.0,
+    "pick_adv"
+   ],
+   [
+    27.0,
+    "pick_ins"
+   ],
+   [
+    36.0,
+    "pick_cls"
+   ],
+   [
+    43.5,
+    "grasp"
+   ],
+   [
+    43.5,
+    "lift"
+   ],
+   [
+    47.8,
+    "back_out"
+   ],
+   [
+    56.2,
+    "carry_pose"
+   ],
+   [
+    65.2,
+    "turn_a"
+   ],
+   [
+    76.0,
+    "leave_a"
+   ],
+   [
+    78.2,
+    "travel_f1"
+   ],
+   [
+    121.3,
+    "elev_open1"
+   ],
+   [
+    125.0,
+    "elev_enter"
+   ],
+   [
+    149.2,
+    "elev_turn"
+   ],
+   [
+    163.0,
+    "elev_close1"
+   ],
+   [
+    165.0,
+    "elev_ride"
+   ],
+   [
+    175.0,
+    "elev_open2"
+   ],
+   [
+    177.0,
+    "loc3d_f2"
+   ],
+   [
+    177.0,
+    "slam_f2"
+   ],
+   [
+    178.5,
+    "slam_f2_ok"
+   ],
+   [
+    178.5,
+    "elev_exit"
+   ],
+   [
+    200.1,
+    "nav2_f2"
+   ],
+   [
+    200.1,
+    "travel_f2"
+   ],
+   [
+    228.2,
+    "look_b"
+   ],
+   [
+    231.8,
+    "tag_lock_b"
+   ],
+   [
+    232.6,
+    "place_dock"
+   ],
+   [
+    244.0,
+    "place_raise"
+   ],
+   [
+    251.3,
+    "place_adv"
+   ],
+   [
+    261.5,
+    "place_low"
+   ],
+   [
+    262.1,
+    "lay_flat"
+   ],
+   [
+    265.7,
+    "release"
+   ],
+   [
+    265.7,
+    "open"
+   ],
+   [
+    266.7,
+    "retract"
+   ],
+   [
+    277.7,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 216.4436423778534
+ },
+ {
+  "idx": 7,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": -0.010450478511710885,
+  "shift_b": [
+   -0.03886208818953933,
+   -0.009133256617257612,
+   -3.1052864091571433
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1007,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -0.28900852325202625,
+  "z_at_release": 0.005224955444969481,
+  "min_obs_clear": 0.9714459261249372,
+  "min_dyn_clear": 0.845886842633627,
+  "min_rack_clear_b": 0.028993417274473465,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 15.679999999999755,
+  "nav2_replans": 92.0,
+  "tilt": 2.561320938754782e-06,
+  "slam_lat_ms": 10.142473001906183,
+  "t_total": 290.1,
+  "slot_b": 1.0,
+  "y_pick_err": -0.004664604661108296,
+  "err_b": [
+   0.023025035870487987,
+   -0.01251330132422368,
+   -0.00018412351751795342
+  ],
+  "tag_err_a": [
+   0.002460166374573556,
+   0.06044626995253423,
+   0.0
+  ],
+  "tag_err_b": [
+   0.0043148565465541775,
+   0.018411527844779223,
+   0.0039646101491044305
+  ],
+  "truth_b_occupied": [
+   0,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.2,
+    "pick_raise"
+   ],
+   [
+    17.0,
+    "pick_adv"
+   ],
+   [
+    27.0,
+    "pick_ins"
+   ],
+   [
+    36.0,
+    "pick_cls"
+   ],
+   [
+    43.5,
+    "grasp"
+   ],
+   [
+    43.5,
+    "lift"
+   ],
+   [
+    47.8,
+    "back_out"
+   ],
+   [
+    56.2,
+    "carry_pose"
+   ],
+   [
+    65.2,
+    "turn_a"
+   ],
+   [
+    76.0,
+    "leave_a"
+   ],
+   [
+    78.2,
+    "travel_f1"
+   ],
+   [
+    126.1,
+    "elev_open1"
+   ],
+   [
+    129.7,
+    "elev_enter"
+   ],
+   [
+    153.9,
+    "elev_turn"
+   ],
+   [
+    167.2,
+    "elev_close1"
+   ],
+   [
+    169.2,
+    "elev_ride"
+   ],
+   [
+    179.2,
+    "elev_open2"
+   ],
+   [
+    181.2,
+    "loc3d_f2"
+   ],
+   [
+    181.2,
+    "slam_f2"
+   ],
+   [
+    182.7,
+    "slam_f2_ok"
+   ],
+   [
+    182.7,
+    "elev_exit"
+   ],
+   [
+    204.3,
+    "nav2_f2"
+   ],
+   [
+    204.3,
+    "travel_f2"
+   ],
+   [
+    241.4,
+    "look_b"
+   ],
+   [
+    245.1,
+    "tag_lock_b"
+   ],
+   [
+    245.9,
+    "place_dock"
+   ],
+   [
+    257.0,
+    "place_raise"
+   ],
+   [
+    264.3,
+    "place_adv"
+   ],
+   [
+    274.2,
+    "place_low"
+   ],
+   [
+    274.8,
+    "lay_flat"
+   ],
+   [
+    278.4,
+    "release"
+   ],
+   [
+    278.4,
+    "open"
+   ],
+   [
+    279.4,
+    "retract"
+   ],
+   [
+    290.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 230.12891912460327
+ },
+ {
+  "idx": 8,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": -0.0014577044264439745,
+  "shift_b": [
+   -0.08192719528473476,
+   0.050944198404753116,
+   -0.6284808112766926
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1008,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": -1.0044166943195987,
+  "z_at_release": 0.021945135186217435,
+  "min_obs_clear": 0.9919749677760069,
+  "min_dyn_clear": 0.7869690106709273,
+  "min_rack_clear_b": 0.025061150770144813,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 8.799999999999901,
+  "nav2_replans": 75.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 10.26348249433795,
+  "t_total": 277.46,
+  "slot_b": 1.0,
+  "y_pick_err": 0.0015009764790736568,
+  "err_b": [
+   0.032596988778264224,
+   0.014838260225562394,
+   -0.00018412351751617706
+  ],
+  "tag_err_a": [
+   0.006581082671988713,
+   0.031990681244512716,
+   0.0
+  ],
+  "tag_err_b": [
+   0.008823727387401444,
+   0.0688883797607232,
+   0.0021097485681806916
+  ],
+  "truth_b_occupied": [
+   0,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.1,
+    "pick_raise"
+   ],
+   [
+    16.9,
+    "pick_adv"
+   ],
+   [
+    26.9,
+    "pick_ins"
+   ],
+   [
+    35.9,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.1,
+    "carry_pose"
+   ],
+   [
+    65.1,
+    "turn_a"
+   ],
+   [
+    76.0,
+    "leave_a"
+   ],
+   [
+    78.2,
+    "travel_f1"
+   ],
+   [
+    121.2,
+    "elev_open1"
+   ],
+   [
+    124.8,
+    "elev_enter"
+   ],
+   [
+    149.0,
+    "elev_turn"
+   ],
+   [
+    162.4,
+    "elev_close1"
+   ],
+   [
+    164.4,
+    "elev_ride"
+   ],
+   [
+    174.4,
+    "elev_open2"
+   ],
+   [
+    176.4,
+    "loc3d_f2"
+   ],
+   [
+    176.4,
+    "slam_f2"
+   ],
+   [
+    177.9,
+    "slam_f2_ok"
+   ],
+   [
+    177.9,
+    "elev_exit"
+   ],
+   [
+    199.5,
+    "nav2_f2"
+   ],
+   [
+    199.5,
+    "travel_f2"
+   ],
+   [
+    226.3,
+    "look_b"
+   ],
+   [
+    230.0,
+    "tag_lock_b"
+   ],
+   [
+    230.8,
+    "place_dock"
+   ],
+   [
+    242.0,
+    "place_raise"
+   ],
+   [
+    249.3,
+    "place_adv"
+   ],
+   [
+    260.4,
+    "place_low"
+   ],
+   [
+    261.1,
+    "lay_flat"
+   ],
+   [
+    264.7,
+    "release"
+   ],
+   [
+    264.7,
+    "open"
+   ],
+   [
+    265.7,
+    "retract"
+   ],
+   [
+    277.5,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 216.23635292053223
+ },
+ {
+  "idx": 9,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": 0.019960691763470248,
+  "shift_b": [
+   0.060079530600674724,
+   -0.05629000758538767,
+   3.3225980139520104
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1009,
+  "ok": true,
+  "outcome": "full_reported",
+  "why": "",
+  "tries": 1,
+  "strict": null,
+  "min_obs_clear": 0.9655936284918374,
+  "min_dyn_clear": 0.7415914417232679,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 4.699999999999988,
+  "nav2_replans": 69.0,
+  "t_total": 231.16,
+  "tag_err_a": [
+   0.0013226239002477706,
+   0.016383838479271686,
+   0.0
+  ],
+  "tag_err_b": [
+   0.0029935912476278226,
+   0.0018048633425953124,
+   0.004963583061416976
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    78.9,
+    "leave_a"
+   ],
+   [
+    81.0,
+    "travel_f1"
+   ],
+   [
+    111.0,
+    "elev_open1"
+   ],
+   [
+    114.8,
+    "elev_enter"
+   ],
+   [
+    139.0,
+    "elev_turn"
+   ],
+   [
+    152.6,
+    "elev_close1"
+   ],
+   [
+    154.6,
+    "elev_ride"
+   ],
+   [
+    164.6,
+    "elev_open2"
+   ],
+   [
+    166.6,
+    "loc3d_f2"
+   ],
+   [
+    166.6,
+    "slam_f2"
+   ],
+   [
+    171.1,
+    "slam_f2_ok"
+   ],
+   [
+    171.1,
+    "elev_exit"
+   ],
+   [
+    192.7,
+    "nav2_f2"
+   ],
+   [
+    192.7,
+    "travel_f2"
+   ],
+   [
+    226.8,
+    "look_b"
+   ],
+   [
+    230.4,
+    "tag_lock_b"
+   ],
+   [
+    231.2,
+    "abort_b"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 199.4793050289154
+ },
+ {
+  "idx": 10,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": -0.006751297258189532,
+  "shift_b": [
+   -0.06350156882092677,
+   0.05474865119249264,
+   -3.602475163906902
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1010,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -1.019468529457493,
+  "z_at_release": 0.0030141200363322795,
+  "min_obs_clear": 0.9831711530356201,
+  "min_dyn_clear": 0.8227463525493834,
+  "min_rack_clear_b": 0.029209201311804378,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 3.3800000000000026,
+  "nav2_replans": 68.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 10.095250996528193,
+  "t_total": 268.96,
+  "slot_b": 1.0,
+  "y_pick_err": -0.003602709827681738,
+  "err_b": [
+   0.02350795586401988,
+   -0.024071441512955316,
+   -0.00018412351751795342
+  ],
+  "tag_err_a": [
+   0.0013841658937931093,
+   0.04566274628165499,
+   0.0
+  ],
+  "tag_err_b": [
+   0.010720112319967069,
+   0.023695548421597084,
+   0.0010487885603769342
+  ],
+  "truth_b_occupied": [
+   0,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.2,
+    "pick_raise"
+   ],
+   [
+    17.0,
+    "pick_adv"
+   ],
+   [
+    27.0,
+    "pick_ins"
+   ],
+   [
+    36.0,
+    "pick_cls"
+   ],
+   [
+    43.5,
+    "grasp"
+   ],
+   [
+    43.5,
+    "lift"
+   ],
+   [
+    47.8,
+    "back_out"
+   ],
+   [
+    56.2,
+    "carry_pose"
+   ],
+   [
+    65.2,
+    "turn_a"
+   ],
+   [
+    76.0,
+    "leave_a"
+   ],
+   [
+    78.2,
+    "travel_f1"
+   ],
+   [
+    108.9,
+    "elev_open1"
+   ],
+   [
+    112.5,
+    "elev_enter"
+   ],
+   [
+    136.7,
+    "elev_turn"
+   ],
+   [
+    150.3,
+    "elev_close1"
+   ],
+   [
+    152.3,
+    "elev_ride"
+   ],
+   [
+    162.3,
+    "elev_open2"
+   ],
+   [
+    164.3,
+    "loc3d_f2"
+   ],
+   [
+    164.3,
+    "slam_f2"
+   ],
+   [
+    165.8,
+    "slam_f2_ok"
+   ],
+   [
+    165.8,
+    "elev_exit"
+   ],
+   [
+    187.4,
+    "nav2_f2"
+   ],
+   [
+    187.4,
+    "travel_f2"
+   ],
+   [
+    220.2,
+    "look_b"
+   ],
+   [
+    223.8,
+    "tag_lock_b"
+   ],
+   [
+    224.6,
+    "place_dock"
+   ],
+   [
+    235.5,
+    "place_raise"
+   ],
+   [
+    242.8,
+    "place_adv"
+   ],
+   [
+    253.2,
+    "place_low"
+   ],
+   [
+    254.0,
+    "lay_flat"
+   ],
+   [
+    257.6,
+    "release"
+   ],
+   [
+    257.6,
+    "open"
+   ],
+   [
+    258.6,
+    "retract"
+   ],
+   [
+    269.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 206.40148735046387
+ },
+ {
+  "idx": 11,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": -0.018005507851493498,
+  "shift_b": [
+   -0.14779131907469834,
+   0.08607731325064152,
+   1.6485085659203218
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1011,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": -1.3218069284424065,
+  "z_at_release": 0.025594287827845896,
+  "min_obs_clear": 0.9926220341616894,
+  "min_dyn_clear": 0.7766597307145415,
+  "min_rack_clear_b": 0.026447851402532585,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 6.499999999999949,
+  "nav2_replans": 74.0,
+  "tilt": 2.699869328381916e-06,
+  "slam_lat_ms": 9.998035005992278,
+  "t_total": 272.98,
+  "slot_b": 2.0,
+  "y_pick_err": -0.0025349697166320295,
+  "err_b": [
+   0.03009383654225939,
+   -0.02858893897666026,
+   -0.00018412351751795342
+  ],
+  "tag_err_a": [
+   0.003957581050839249,
+   0.11569596499544813,
+   0.0
+  ],
+  "tag_err_b": [
+   0.008706798778235816,
+   0.09063662532910051,
+   0.0006627578248021848
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    76.1,
+    "leave_a"
+   ],
+   [
+    78.3,
+    "travel_f1"
+   ],
+   [
+    118.6,
+    "elev_open1"
+   ],
+   [
+    122.4,
+    "elev_enter"
+   ],
+   [
+    146.6,
+    "elev_turn"
+   ],
+   [
+    160.0,
+    "elev_close1"
+   ],
+   [
+    162.0,
+    "elev_ride"
+   ],
+   [
+    172.0,
+    "elev_open2"
+   ],
+   [
+    174.0,
+    "loc3d_f2"
+   ],
+   [
+    174.0,
+    "slam_f2"
+   ],
+   [
+    175.5,
+    "slam_f2_ok"
+   ],
+   [
+    175.5,
+    "elev_exit"
+   ],
+   [
+    197.1,
+    "nav2_f2"
+   ],
+   [
+    197.1,
+    "travel_f2"
+   ],
+   [
+    224.2,
+    "look_b"
+   ],
+   [
+    227.6,
+    "tag_lock_b"
+   ],
+   [
+    228.4,
+    "place_dock"
+   ],
+   [
+    239.4,
+    "place_raise"
+   ],
+   [
+    246.7,
+    "place_adv"
+   ],
+   [
+    257.3,
+    "place_low"
+   ],
+   [
+    258.0,
+    "lay_flat"
+   ],
+   [
+    261.6,
+    "release"
+   ],
+   [
+    261.6,
+    "open"
+   ],
+   [
+    262.6,
+    "retract"
+   ],
+   [
+    273.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 211.16850781440735
+ },
+ {
+  "idx": 12,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": 0.016843741861318075,
+  "shift_b": [
+   -0.012325267338498008,
+   0.020622358785868128,
+   -3.6020300187234255
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1012,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -0.1862527221410887,
+  "z_at_release": 0.016620216422196243,
+  "min_obs_clear": 1.0002507800498448,
+  "min_dyn_clear": 0.6805056924929089,
+  "min_rack_clear_b": 0.023355497596787345,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 1.5000000000000009,
+  "nav2_replans": 64.0,
+  "tilt": 8.537736462515939e-07,
+  "slam_lat_ms": 10.154375995625742,
+  "t_total": 265.44,
+  "slot_b": 1.0,
+  "y_pick_err": -0.003365930120079186,
+  "err_b": [
+   0.0247151711704382,
+   -0.005521844008835264,
+   -0.00018412351751617706
+  ],
+  "tag_err_a": [
+   0.007391271159292487,
+   0.25527269874172304,
+   0.0
+  ],
+  "tag_err_b": [
+   0.015025125308188093,
+   0.3452317826269294,
+   0.002317078629088698
+  ],
+  "truth_b_occupied": [
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    76.1,
+    "leave_a"
+   ],
+   [
+    78.4,
+    "travel_f1"
+   ],
+   [
+    108.2,
+    "elev_open1"
+   ],
+   [
+    112.0,
+    "elev_enter"
+   ],
+   [
+    136.2,
+    "elev_turn"
+   ],
+   [
+    149.6,
+    "elev_close1"
+   ],
+   [
+    151.6,
+    "elev_ride"
+   ],
+   [
+    161.6,
+    "elev_open2"
+   ],
+   [
+    163.6,
+    "loc3d_f2"
+   ],
+   [
+    163.6,
+    "slam_f2"
+   ],
+   [
+    165.1,
+    "slam_f2_ok"
+   ],
+   [
+    165.1,
+    "elev_exit"
+   ],
+   [
+    186.7,
+    "nav2_f2"
+   ],
+   [
+    186.7,
+    "travel_f2"
+   ],
+   [
+    216.7,
+    "look_b"
+   ],
+   [
+    220.4,
+    "tag_lock_b"
+   ],
+   [
+    221.2,
+    "place_dock"
+   ],
+   [
+    232.4,
+    "place_raise"
+   ],
+   [
+    239.7,
+    "place_adv"
+   ],
+   [
+    249.6,
+    "place_low"
+   ],
+   [
+    250.0,
+    "lay_flat"
+   ],
+   [
+    253.6,
+    "release"
+   ],
+   [
+    253.6,
+    "open"
+   ],
+   [
+    254.6,
+    "retract"
+   ],
+   [
+    265.4,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 204.2926766872406
+ },
+ {
+  "idx": 13,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": -0.023128195587841592,
+  "shift_b": [
+   0.050520888537141484,
+   -0.008671138157060249,
+   0.6523610648118883
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1013,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": true,
+  "load_at_release": -0.9623859258968602,
+  "z_at_release": 0.013731107156734979,
+  "min_obs_clear": 0.9983246379756626,
+  "min_dyn_clear": 0.7793437836656176,
+  "min_rack_clear_b": 0.026449976501145223,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 4.999999999999981,
+  "nav2_replans": 69.0,
+  "tilt": 2.831646840510158e-06,
+  "slam_lat_ms": 9.85795500309905,
+  "t_total": 273.08,
+  "slot_b": 1.0,
+  "y_pick_err": -0.005117064790861048,
+  "err_b": [
+   0.025982710651248908,
+   -0.01096101636910185,
+   -0.00018412351751795342
+  ],
+  "tag_err_a": [
+   0.0033697177319625253,
+   0.04740232829301605,
+   0.0
+  ],
+  "tag_err_b": [
+   0.014905557470074498,
+   0.05364948693744923,
+   0.001207338123939472
+  ],
+  "truth_b_occupied": [
+   0,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    78.9,
+    "leave_a"
+   ],
+   [
+    81.0,
+    "travel_f1"
+   ],
+   [
+    114.6,
+    "elev_open1"
+   ],
+   [
+    118.4,
+    "elev_enter"
+   ],
+   [
+    142.6,
+    "elev_turn"
+   ],
+   [
+    156.0,
+    "elev_close1"
+   ],
+   [
+    158.0,
+    "elev_ride"
+   ],
+   [
+    168.0,
+    "elev_open2"
+   ],
+   [
+    170.0,
+    "loc3d_f2"
+   ],
+   [
+    170.0,
+    "slam_f2"
+   ],
+   [
+    171.5,
+    "slam_f2_ok"
+   ],
+   [
+    171.5,
+    "elev_exit"
+   ],
+   [
+    193.1,
+    "nav2_f2"
+   ],
+   [
+    193.1,
+    "travel_f2"
+   ],
+   [
+    223.3,
+    "look_b"
+   ],
+   [
+    227.0,
+    "tag_lock_b"
+   ],
+   [
+    227.8,
+    "place_dock"
+   ],
+   [
+    239.1,
+    "place_raise"
+   ],
+   [
+    246.4,
+    "place_adv"
+   ],
+   [
+    257.0,
+    "place_low"
+   ],
+   [
+    258.0,
+    "lay_flat"
+   ],
+   [
+    261.6,
+    "release"
+   ],
+   [
+    261.6,
+    "open"
+   ],
+   [
+    262.6,
+    "retract"
+   ],
+   [
+    273.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 209.64699625968933
+ },
+ {
+  "idx": 14,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": 0.00808309920003545,
+  "shift_b": [
+   0.016073820197398753,
+   0.01776214822362407,
+   -1.960499019373878
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1014,
+  "ok": true,
+  "outcome": "full_reported",
+  "why": "",
+  "tries": 1,
+  "strict": null,
+  "min_obs_clear": 0.9965161539824019,
+  "min_dyn_clear": 1.0449556477929318,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 8.999999999999897,
+  "nav2_replans": 78.0,
+  "t_total": 233.76,
+  "tag_err_a": [
+   0.0016408530710444662,
+   0.024411334895574167,
+   0.0
+  ],
+  "tag_err_b": [
+   0.01021202600420916,
+   0.07522636395237181,
+   0.008158787522395627
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    76.1,
+    "leave_a"
+   ],
+   [
+    78.4,
+    "travel_f1"
+   ],
+   [
+    119.9,
+    "elev_open1"
+   ],
+   [
+    123.6,
+    "elev_enter"
+   ],
+   [
+    147.8,
+    "elev_turn"
+   ],
+   [
+    161.4,
+    "elev_close1"
+   ],
+   [
+    163.4,
+    "elev_ride"
+   ],
+   [
+    173.4,
+    "elev_open2"
+   ],
+   [
+    175.4,
+    "loc3d_f2"
+   ],
+   [
+    175.4,
+    "slam_f2"
+   ],
+   [
+    177.0,
+    "slam_f2_ok"
+   ],
+   [
+    177.0,
+    "elev_exit"
+   ],
+   [
+    198.6,
+    "nav2_f2"
+   ],
+   [
+    198.6,
+    "travel_f2"
+   ],
+   [
+    229.4,
+    "look_b"
+   ],
+   [
+    233.0,
+    "tag_lock_b"
+   ],
+   [
+    233.8,
+    "abort_b"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 191.39300203323364
+ },
+ {
+  "idx": 15,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": -0.028150929925923635,
+  "shift_b": [
+   -0.01898478323029129,
+   -0.08562459815414124,
+   -0.9147135627536382
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1015,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": -0.3516990100802075,
+  "z_at_release": 0.009002624201853493,
+  "min_obs_clear": 0.9898051435949624,
+  "min_dyn_clear": 0.8286476426086999,
+  "min_rack_clear_b": 0.026230426247398242,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 0.0,
+  "nav2_replans": 61.0,
+  "tilt": 1.2074182697257333e-06,
+  "slam_lat_ms": 9.77544750639936,
+  "t_total": 265.3,
+  "slot_b": 3.0,
+  "y_pick_err": -0.004664536715678735,
+  "err_b": [
+   0.03426646815173773,
+   -0.043387610667337206,
+   -0.00018412351751706524
+  ],
+  "tag_err_a": [
+   0.0030342254431395582,
+   0.025873232704993226,
+   0.0
+  ],
+  "tag_err_b": [
+   0.0071640996360717805,
+   0.3679242319976859,
+   0.004662277915759461
+  ],
+  "truth_b_occupied": [
+   0,
+   1,
+   2
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    12.9,
+    "pick_raise"
+   ],
+   [
+    16.7,
+    "pick_adv"
+   ],
+   [
+    26.7,
+    "pick_ins"
+   ],
+   [
+    35.7,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    76.1,
+    "leave_a"
+   ],
+   [
+    78.3,
+    "travel_f1"
+   ],
+   [
+    107.9,
+    "elev_open1"
+   ],
+   [
+    111.6,
+    "elev_enter"
+   ],
+   [
+    135.8,
+    "elev_turn"
+   ],
+   [
+    149.4,
+    "elev_close1"
+   ],
+   [
+    151.4,
+    "elev_ride"
+   ],
+   [
+    161.4,
+    "elev_open2"
+   ],
+   [
+    163.4,
+    "loc3d_f2"
+   ],
+   [
+    163.4,
+    "slam_f2"
+   ],
+   [
+    164.9,
+    "slam_f2_ok"
+   ],
+   [
+    164.9,
+    "elev_exit"
+   ],
+   [
+    186.5,
+    "nav2_f2"
+   ],
+   [
+    186.5,
+    "travel_f2"
+   ],
+   [
+    213.1,
+    "look_b"
+   ],
+   [
+    216.7,
+    "tag_lock_b"
+   ],
+   [
+    217.5,
+    "place_dock"
+   ],
+   [
+    229.7,
+    "place_raise"
+   ],
+   [
+    237.0,
+    "place_adv"
+   ],
+   [
+    249.6,
+    "place_low"
+   ],
+   [
+    250.6,
+    "lay_flat"
+   ],
+   [
+    254.2,
+    "release"
+   ],
+   [
+    254.2,
+    "open"
+   ],
+   [
+    255.2,
+    "retract"
+   ],
+   [
+    265.3,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 200.19121527671814
+ },
+ {
+  "idx": 16,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": -0.015963630848079554,
+  "shift_b": [
+   -0.1325091774932802,
+   -0.06558483239340103,
+   -2.064062422333164
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1016,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": -1.6081143010963719,
+  "z_at_release": 0.02639734447991149,
+  "min_obs_clear": 0.9775497588605186,
+  "min_dyn_clear": 0.7194485517208722,
+  "min_rack_clear_b": 0.02637085916616133,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 20.09999999999966,
+  "nav2_replans": 95.0,
+  "tilt": 8.537736462515939e-07,
+  "slam_lat_ms": 9.468396005104296,
+  "t_total": 301.68,
+  "slot_b": 2.0,
+  "y_pick_err": -0.005038208636798602,
+  "err_b": [
+   0.04192155694777977,
+   -0.023231499477439133,
+   -0.00018412351751795342
+  ],
+  "tag_err_a": [
+   0.0058648241252416584,
+   0.13117434138758777,
+   0.0
+  ],
+  "tag_err_b": [
+   0.008025028146936555,
+   0.12646109478288897,
+   0.0016193710077310186
+  ],
+  "truth_b_occupied": [
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    78.8,
+    "leave_a"
+   ],
+   [
+    80.9,
+    "travel_f1"
+   ],
+   [
+    136.2,
+    "elev_open1"
+   ],
+   [
+    142.6,
+    "elev_enter"
+   ],
+   [
+    166.8,
+    "elev_turn"
+   ],
+   [
+    180.8,
+    "elev_close1"
+   ],
+   [
+    182.8,
+    "elev_ride"
+   ],
+   [
+    192.8,
+    "elev_open2"
+   ],
+   [
+    194.8,
+    "loc3d_f2"
+   ],
+   [
+    194.8,
+    "slam_f2"
+   ],
+   [
+    196.3,
+    "slam_f2_ok"
+   ],
+   [
+    196.3,
+    "elev_exit"
+   ],
+   [
+    217.9,
+    "nav2_f2"
+   ],
+   [
+    217.9,
+    "travel_f2"
+   ],
+   [
+    252.7,
+    "look_b"
+   ],
+   [
+    256.3,
+    "tag_lock_b"
+   ],
+   [
+    257.1,
+    "place_dock"
+   ],
+   [
+    268.1,
+    "place_raise"
+   ],
+   [
+    275.4,
+    "place_adv"
+   ],
+   [
+    285.5,
+    "place_low"
+   ],
+   [
+    286.0,
+    "lay_flat"
+   ],
+   [
+    289.6,
+    "release"
+   ],
+   [
+    289.6,
+    "open"
+   ],
+   [
+    290.6,
+    "retract"
+   ],
+   [
+    301.7,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 237.10644578933716
+ },
+ {
+  "idx": 17,
+  "scene": "multistory",
+  "slot_a": 2,
+  "dy": 0.009714990883613703,
+  "shift_b": [
+   0.01710964570238349,
+   0.08516946273192405,
+   1.6431354032738756
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1017,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": -0.09626209181898442,
+  "z_at_release": 0.02562225820738906,
+  "min_obs_clear": 0.9596949152569748,
+  "min_dyn_clear": 0.8186758163014212,
+  "min_rack_clear_b": 0.016992087361538566,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 10.29999999999987,
+  "nav2_replans": 81.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 9.378389993798919,
+  "t_total": 288.62,
+  "slot_b": 1.0,
+  "y_pick_err": -0.006564199576252594,
+  "err_b": [
+   0.05604007494093399,
+   0.017496391749897144,
+   -0.00018412351751795342
+  ],
+  "tag_err_a": [
+   0.00045641069523966995,
+   0.039199835865607636,
+   0.0
+  ],
+  "tag_err_b": [
+   0.0012135030844664908,
+   0.04519503856349252,
+   0.008242463781585663
+  ],
+  "truth_b_occupied": [
+   0,
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.2,
+    "pick_raise"
+   ],
+   [
+    17.0,
+    "pick_adv"
+   ],
+   [
+    27.0,
+    "pick_ins"
+   ],
+   [
+    36.0,
+    "pick_cls"
+   ],
+   [
+    43.8,
+    "grasp"
+   ],
+   [
+    43.8,
+    "lift"
+   ],
+   [
+    48.1,
+    "back_out"
+   ],
+   [
+    56.4,
+    "carry_pose"
+   ],
+   [
+    65.4,
+    "turn_a"
+   ],
+   [
+    79.8,
+    "leave_a"
+   ],
+   [
+    81.9,
+    "travel_f1"
+   ],
+   [
+    132.3,
+    "elev_open1"
+   ],
+   [
+    136.0,
+    "elev_enter"
+   ],
+   [
+    160.2,
+    "elev_turn"
+   ],
+   [
+    174.2,
+    "elev_close1"
+   ],
+   [
+    176.2,
+    "elev_ride"
+   ],
+   [
+    186.2,
+    "elev_open2"
+   ],
+   [
+    188.2,
+    "loc3d_f2"
+   ],
+   [
+    188.2,
+    "slam_f2"
+   ],
+   [
+    189.7,
+    "slam_f2_ok"
+   ],
+   [
+    189.7,
+    "elev_exit"
+   ],
+   [
+    211.3,
+    "nav2_f2"
+   ],
+   [
+    211.3,
+    "travel_f2"
+   ],
+   [
+    236.7,
+    "look_b"
+   ],
+   [
+    242.4,
+    "tag_lock_b"
+   ],
+   [
+    243.2,
+    "place_dock"
+   ],
+   [
+    255.0,
+    "place_raise"
+   ],
+   [
+    262.3,
+    "place_adv"
+   ],
+   [
+    272.8,
+    "place_low"
+   ],
+   [
+    273.3,
+    "lay_flat"
+   ],
+   [
+    276.9,
+    "release"
+   ],
+   [
+    276.9,
+    "open"
+   ],
+   [
+    277.9,
+    "retract"
+   ],
+   [
+    288.6,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 222.02848172187805
+ },
+ {
+  "idx": 18,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": 0.018841223079962076,
+  "shift_b": [
+   -0.09990812402768882,
+   -0.14318637805984186,
+   -4.099521392243583
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1018,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 2,
+  "strict": false,
+  "load_at_release": -4.021461857581087,
+  "z_at_release": 0.025630878526071932,
+  "min_obs_clear": 0.9828060214491099,
+  "min_dyn_clear": 0.770954736538584,
+  "min_rack_clear_b": 0.025522421059807066,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 8.299999999999912,
+  "nav2_replans": 59.0,
+  "tilt": 0.0,
+  "slam_lat_ms": 8.074473509623203,
+  "t_total": 277.06,
+  "slot_b": 2.0,
+  "y_pick_err": -0.001239392395537997,
+  "err_b": [
+   0.039401423828880344,
+   -0.006943599737674999,
+   -0.00018412351751617706
+  ],
+  "tag_err_a": [
+   0.0038201966643907344,
+   0.087190194420008,
+   0.0
+  ],
+  "tag_err_b": [
+   0.006681461510372888,
+   0.029482167026382056,
+   0.0015525326053706934
+  ],
+  "truth_b_occupied": [
+   0,
+   1
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    76.1,
+    "leave_a"
+   ],
+   [
+    78.3,
+    "travel_f1"
+   ],
+   [
+    118.6,
+    "elev_open1"
+   ],
+   [
+    122.4,
+    "elev_enter"
+   ],
+   [
+    146.6,
+    "elev_turn"
+   ],
+   [
+    160.0,
+    "elev_close1"
+   ],
+   [
+    162.0,
+    "elev_ride"
+   ],
+   [
+    172.0,
+    "elev_open2"
+   ],
+   [
+    174.0,
+    "loc3d_f2"
+   ],
+   [
+    174.0,
+    "slam_f2"
+   ],
+   [
+    175.5,
+    "slam_f2_ok"
+   ],
+   [
+    175.5,
+    "elev_exit"
+   ],
+   [
+    197.1,
+    "nav2_f2"
+   ],
+   [
+    197.1,
+    "travel_f2"
+   ],
+   [
+    226.3,
+    "look_b"
+   ],
+   [
+    230.0,
+    "tag_lock_b"
+   ],
+   [
+    230.8,
+    "place_dock"
+   ],
+   [
+    242.0,
+    "place_raise"
+   ],
+   [
+    249.3,
+    "place_adv"
+   ],
+   [
+    260.6,
+    "place_low"
+   ],
+   [
+    261.2,
+    "lay_flat"
+   ],
+   [
+    264.8,
+    "release"
+   ],
+   [
+    264.8,
+    "open"
+   ],
+   [
+    265.8,
+    "retract"
+   ],
+   [
+    277.1,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 217.3534688949585
+ },
+ {
+  "idx": 19,
+  "scene": "multistory",
+  "slot_a": 1,
+  "dy": 0.013341561035787014,
+  "shift_b": [
+   -0.01143683092458378,
+   -0.10161846628991947,
+   0.010447751033635377
+  ],
+  "opts": {
+   "use_slam": true,
+   "use_nav2": true,
+   "localize": true,
+   "blocked": false,
+   "dynamic": true
+  },
+  "actor_seed": 1019,
+  "ok": true,
+  "outcome": "placed",
+  "why": "",
+  "tries": 1,
+  "strict": false,
+  "load_at_release": -0.47617159327504494,
+  "z_at_release": 0.023633061435811342,
+  "min_obs_clear": 0.9835613452707812,
+  "min_dyn_clear": 0.8458464648322617,
+  "min_rack_clear_b": 0.026344703411409043,
+  "dyn_hits": 0.0,
+  "dyn_yield_s": 6.199999999999956,
+  "nav2_replans": 62.0,
+  "tilt": 2.091309789151873e-06,
+  "slam_lat_ms": 8.076035010162741,
+  "t_total": 277.98,
+  "slot_b": 1.0,
+  "y_pick_err": 0.0002576432982536181,
+  "err_b": [
+   0.033644757418726856,
+   0.0033895658604776724,
+   -0.00018412351751795342
+  ],
+  "tag_err_a": [
+   0.004378016736939466,
+   0.07473506010061712,
+   0.0
+  ],
+  "tag_err_b": [
+   0.0075045803559247014,
+   0.06675727147257765,
+   0.004796228529562185
+  ],
+  "truth_b_occupied": [
+   2,
+   3
+  ],
+  "events": [
+   [
+    0.0,
+    "stand"
+   ],
+   [
+    3.5,
+    "look_a"
+   ],
+   [
+    6.7,
+    "reanchor_a"
+   ],
+   [
+    7.5,
+    "pick_dock"
+   ],
+   [
+    13.0,
+    "pick_raise"
+   ],
+   [
+    16.8,
+    "pick_adv"
+   ],
+   [
+    26.8,
+    "pick_ins"
+   ],
+   [
+    35.8,
+    "pick_cls"
+   ],
+   [
+    43.4,
+    "grasp"
+   ],
+   [
+    43.4,
+    "lift"
+   ],
+   [
+    47.7,
+    "back_out"
+   ],
+   [
+    56.0,
+    "carry_pose"
+   ],
+   [
+    65.0,
+    "turn_a"
+   ],
+   [
+    76.1,
+    "leave_a"
+   ],
+   [
+    78.4,
+    "travel_f1"
+   ],
+   [
+    111.0,
+    "elev_open1"
+   ],
+   [
+    114.7,
+    "elev_enter"
+   ],
+   [
+    138.9,
+    "elev_turn"
+   ],
+   [
+    152.6,
+    "elev_close1"
+   ],
+   [
+    154.6,
+    "elev_ride"
+   ],
+   [
+    164.6,
+    "elev_open2"
+   ],
+   [
+    166.6,
+    "loc3d_f2"
+   ],
+   [
+    166.6,
+    "slam_f2"
+   ],
+   [
+    168.1,
+    "slam_f2_ok"
+   ],
+   [
+    168.1,
+    "elev_exit"
+   ],
+   [
+    189.7,
+    "nav2_f2"
+   ],
+   [
+    189.7,
+    "travel_f2"
+   ],
+   [
+    229.4,
+    "look_b"
+   ],
+   [
+    233.0,
+    "tag_lock_b"
+   ],
+   [
+    233.8,
+    "place_dock"
+   ],
+   [
+    245.1,
+    "place_raise"
+   ],
+   [
+    252.4,
+    "place_adv"
+   ],
+   [
+    262.3,
+    "place_low"
+   ],
+   [
+    262.8,
+    "lay_flat"
+   ],
+   [
+    266.4,
+    "release"
+   ],
+   [
+    266.4,
+    "open"
+   ],
+   [
+    267.4,
+    "retract"
+   ],
+   [
+    278.0,
+    "done"
+   ]
+  ],
+  "rack_touch": [],
+  "hits": [],
+  "wall_s": 177.67818760871887
+ }
+]
