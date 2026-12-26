@@ -1,16 +1,16 @@
-# Bàn thử "tay trái chạm thùng bên cạnh ở ô 0 kệ B" (2026-12-25)
-Không ROS, phát lại sai số định vị đã ghi của các lô có SLAM. Mọi khoảng cách tay–vật là khoảng cách THẬT của mô phỏng (`mj_geomDistance`); robot không biết chúng.
-- `cyc.py SIMDIR OUT SO_TIEN_TRINH [TEN=GIA_TRI ...] -- idx...`: TRỌN lấy – chở – đặt (~65 s / 22 lượt, 11 tiến trình). `cy.py RUN[+RUN2] ...` in bảng ô sát cột, `inn.py` ô giữa, `margin.py TEN=RUN+RUN` khe nhỏ nhất của cả lượt, `depth.py` thân vào sâu bao nhiêu.
-- `twist.py SIMDIR SO_TIEN_TRINH -- idx...`: độ vênh của hai bàn tay theo từng pha, so với góc xoay của thùng ở kệ B. `yawhist.py`: thùng bắt đầu xoay ở pha nào. `slope.py SIMDIR SO_TIEN_TRINH -- idx...`: thùng xoay bao nhiêu cho mỗi độ vênh ghi sai (mã cũ: −0,66; r = −0,93).
-- `shot.py SIMDIR ANH.png IDX`: ảnh nhìn từ trên lúc tay trái gần vật bên cạnh nhất (`before_after_1110.png`). `full_slot0.py [CŨ MỚI]`: so các lô nhiệm vụ trọn vẹn, trên cùng kịch bản và riêng các kịch bản mới.
-- `pr.sh NAME SIMDIR TUNE|UNSEEN [TEN=GIA_TRI ...]`: chỉ phần kệ B, thùng đặt sẵn NGAY NGẮN trong tay (~60 s / 44 lượt); `ps.py`, `yerr.py`, `ret.py` in bảng. Bàn này KHÔNG thấy được lỗi gốc, vì lỗi sinh ra ở kệ A.
-- `TEN=GIA_TRI` ghi đè hằng số của `arms_mission.py`. `sets.sh`: các bộ kịch bản.
+# Bench for "left hand touches the neighbouring tote at slot 0 of Rack B" (fixed 2026-12-25)
+No ROS; it replays the localization errors recorded in the batches that ran with SLAM. Every hand-to-object distance is the TRUE distance in the simulator (`mj_geomDistance`); the robot does not know them.
+- `cyc.py SIMDIR OUT N_WORKERS [NAME=VALUE ...] -- idx...`: the WHOLE pick, carry and place cycle (~65 s for 22 runs, 11 workers). `cy.py RUN[+RUN2] ...` prints the table for the slots next to a post, `inn.py` for the inner slots, `margin.py NAME=RUN+RUN` the smallest gap of a whole run, `depth.py` how deep the body goes in.
+- `twist.py SIMDIR N_WORKERS -- idx...`: twist between the two hands in each phase, against the rotation of the tote at Rack B. `yawhist.py`: the phase in which the tote starts to turn. `slope.py SIMDIR N_WORKERS -- idx...`: how much the tote turns per degree of wrongly recorded twist (old code: -0.66; r = -0.93).
+- `shot.py SIMDIR IMAGE.png IDX`: picture from above when the left hand is closest to the object beside it (`before_after_1110.png`). `full_slot0.py [OLD NEW]`: compares batches of full missions, on the same scenarios and on the new ones separately.
+- `pr.sh NAME SIMDIR TUNE|UNSEEN [NAME=VALUE ...]`: the Rack B part only, starting with the tote held perfectly STRAIGHT (~60 s for 44 runs); `ps.py`, `yerr.py`, `ret.py` print the tables. This bench can NOT show the root cause, because the error arises at Rack A.
+- `NAME=VALUE` overrides a constant of `arms_mission.py`. `sets.sh`: the sets of scenarios.
 
-`runs/` (mỗi file `.json` = một lô; `*_trials/c_IDX.npy` 25 Hz: t, pha (0 raise … 6 retract), tay trái–thùng, tay trái–cột, tay phải–thùng, tay phải–cột [mm], góc thùng, góc thân, góc tưởng − góc thật [độ], thân x y, thùng x y z):
-- Trọn chu trình, ô sát cột: `_U` 22 kịch bản chưa dùng, `_T` 22 đã dùng lúc chỉnh, `f*` 44 chưa từng dùng cho việc gì. `cO_*`, `fO` mã cũ · **`dR_*`, `fR` bản chọn (mã cũ + `note_seat`)** · `dA_*`, `mUT`, `fA` + tay khử lắc, nhịp gốc · `dN_*`, `fN` + tay khử lắc, nhịp bước ×1,25.
-- Ô giữa, 22 kịch bản: `cO_I` cũ, `rI` bản chọn, `mI` khử lắc nhịp gốc, `V6_I` nhịp ×1,25. `rF`, `mF`: mã chính so với bản sao đã thử (giống hệt).
-- `off_centre/`: thùng nhìn lệch 2–2,5 cm hoặc đặt lệch 2–3 cm ở kệ A (`tw2.py`), cũ và mới.
-- Từ kệ B: `P0`/`U0` mã cũ (TUNE/UNSEEN) · `A1`/`UA`, `A6`, `B12` khử lắc, nhịp gốc · `V6`/`W6` nhịp ×1,25.
+`runs/` (not in the git repository; each `.json` is one batch; `*_trials/c_IDX.npy` at 25 Hz: t, phase (0 raise … 6 retract), left hand to tote, left hand to post, right hand to tote, right hand to post [mm], tote angle, body angle, believed minus true angle [deg], body x y, tote x y z):
+- Whole cycle, slots next to a post: `_U` 22 scenarios not used before, `_T` 22 used while tuning, `f*` 44 never used for anything. `cO_*`, `fO` old code · **`dR_*`, `fR` the version chosen (old code + `note_seat`)** · `dA_*`, `mUT`, `fA` + hands cancelling the sway, original step rate · `dN_*`, `fN` + hands cancelling the sway, step rate x1.25.
+- Inner slots, 22 scenarios: `cO_I` old, `rI` chosen, `mI` sway cancelled at the original step rate, `V6_I` step rate x1.25. `rF`, `mF`: the main code against the copy that was tested (identical).
+- `off_centre/`: tote seen 2–2.5 cm off, or standing 2–3 cm off at Rack A (`tw2.py`), old and new.
+- From Rack B only: `P0`/`U0` old code (TUNE/UNSEEN) · `A1`/`UA`, `A6`, `B12` sway cancelled, original step rate · `V6`/`W6` step rate x1.25.
 
-`experiment_firm_hold/`: tay khử hết lắc ngang lúc đi vào và lúc hạ, nhường theo lực khi ván đã đỡ. Khe rộng hơn, nhưng thùng trượt xoay trong tay 17° (thay vì 8°) và thân vào sâu tới 41 cm (thay vì 36): KHÔNG dùng.
-`experiment_step_rate/`: như trên + nhịp bước ×1,25 + báo tốc độ khớp cho động cơ (cần cả `dock_env.py` trong đó). Khe rộng nhất, nhưng policy khi đó chạy với nhịp nó chưa từng được huấn luyện: KHÔNG dùng.
+`experiment_firm_hold/`: the hands cancel all sideways sway on the way in and while lowering, and yield to force once the board carries the tote. Wider gaps, but the tote turns 17° in the hands (instead of 8°) and the body goes in as deep as 41 cm (instead of 36): NOT used.
+`experiment_step_rate/`: the same + step rate x1.25 + joint velocities fed to the motors (also needs the `dock_env.py` in that folder). Widest gaps, but the policy then runs at a rate it was never trained for: NOT used.
