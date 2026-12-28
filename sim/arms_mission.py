@@ -747,7 +747,9 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
 
         env.step(cmd, on_substep=_sub if (feed is not None or extra_substep is not None) else None)
         if nav2 is not None:
-            nav2.publish_state(env.t, est_pose(), env.body_velocity)
+            # Nav2 limits its turn rate around the one in /odom.  Told what the hips really do (sd 0.5, up to 1.2 rad/s with every step) it answered with the hips' own sway, up to 1.6 rad/s
+            # with changing sign, and stood turning on the spot for up to 34 s while the robot drifted into a wall (2026-12-28).  So it is told the velocity the robot is walking by.
+            nav2.publish_state(env.t, est_pose(), state.get("nav_twist", (0.0, 0.0, 0.0)))
             if env.tick % 5 == 0:
                 nav2.spin_nav(0.0)
         if dyn_actors or unmapped_blocks:
@@ -1181,6 +1183,7 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
 
                         lim = np.array([0.02, 0.02, 0.04])
                         prev_cmd = prev_cmd + np.clip(raw - prev_cmd, -lim, lim)
+                        state["nav_twist"] = tuple(float(v) for v in prev_cmd - np.array(travel_bias))
                         tick((float(prev_cmd[0]), float(prev_cmd[1]), float(prev_cmd[2])))
                         tx, ty, _ = env.pose
                         clr = min(footprint_distance(fp, tx, ty) for fp in cur_fps)
@@ -1189,6 +1192,7 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
                     else:
                         raise RuntimeError(f"{label} (Nav2) timeout before reaching {target_xy}")
                 finally:
+                    state["nav_twist"] = (0.0, 0.0, 0.0)
                     log["nav2_replans"] += (nav2.plan_count - plans0)
                     nav2.cancel_goal()
                 return

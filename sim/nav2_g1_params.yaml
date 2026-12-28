@@ -79,6 +79,7 @@ controller_server:
       rotate_to_heading_angular_vel: 0.45
       max_angular_accel: 1.5
       simulate_ahead_time: 1.0
+      closed_loop: false                       # ramp the turn rate from the last command, not from /odom: the hips of a walking robot swing by +-1 rad/s
       # Primary controller (Regulated Pure Pursuit) parameters tuned for G1 carrying 3 kg
       desired_linear_vel: 0.36
       lookahead_dist: 0.65

@@ -2,7 +2,7 @@
 
 Workspace của một kỹ sư SLAM/AMR đang học humanoid. Mục tiêu: dựng và đánh giá các bài toán nhà máy thực tế
 trong mô phỏng (MuJoCo + ROS 2 Humble): SLAM 3D (FAST-LIO2 + Livox Mid-360) → điều hướng → dừng chính xác tại
-trạm, rồi cả nhiệm vụ lấy–chở–đặt giữa hai trạm. 3DGS với camera / Isaac Sim là kế hoạch sau. Cập nhật lần cuối: 2026-12-25.
+trạm, rồi cả nhiệm vụ lấy–chở–đặt giữa hai trạm. 3DGS với camera / Isaac Sim là kế hoạch sau. Cập nhật lần cuối: 2026-12-28.
 
 ## Trạng thái
 - **Xong**: G1 đi bộ trong phòng → bag kiểu Livox → FAST-LIO2 → đo ATE và sai số bản đồ → xem trực tiếp (RViz + MuJoCo).
@@ -269,7 +269,7 @@ trạm, rồi cả nhiệm vụ lấy–chở–đặt giữa hai trạm. 3DGS v
   - Hoàn thành theo tiêu chí MỚI **56/66** (54 kịch bản cũ: 47/54): 8 lượt hỏng vì chạm thùng trên kệ (không lượt nào rơi thùng), 2 lượt hỏng trên đường đi (dưới). Theo tiêu chí cũ (không tính thùng trên kệ) là 64/66, 54 kịch bản cũ 54/54 → 52/54.
   - Cách chỗ nhắm ≤ 3 cm cả hai trục 62/63 (x +6 ± 10, y −1 ± 10 mm). Riêng ô giữa, cùng thước đo: 41/41 → 40/41, x +1 ± 13 → +5 ± 12.
   - Thân tiến > 6 cm lúc hạ + trao tải (51 lần đặt ghép đôi) 29 → **10**, > 10 cm 11 → 2; nhưng lần lớn nhất không giảm (16,4 → 16,9), điểm sâu nhất 41,2 → **43,9 cm** (ngực chạm xà ở 45).
-  **Hai lượt hỏng trên đường đi (mã đi đường không đổi trong lần sửa này; lô trước 0/54)**: đa phòng #58 lùi không kịp trước xe đẩy phòng 2 lộ ra từ góc khuất ở cửa (91 N, thùng và gối chạm xe); hai tầng #17: vừa sang tầng 2, Nav2 ra lệnh quay đổi dấu liên tục, robot xoay tại chỗ ~50 s, trôi 1 m rồi thùng chạm `f2_machine_hall_s` (22 N). Nguyên nhân #17 chưa điều tra.
+  **Hai lượt hỏng trên đường đi (mã đi đường không đổi trong lần sửa này; lô trước 0/54)**: đa phòng #58 lùi không kịp trước xe đẩy phòng 2 lộ ra từ góc khuất ở cửa (91 N, thùng và gối chạm xe); hai tầng #17: vừa sang tầng 2, Nav2 ra lệnh quay đổi dấu liên tục, robot xoay tại chỗ ~50 s, trôi 1 m rồi thùng chạm `f2_machine_hall_s` (22 N). Nguyên nhân #17: xem "Nav2 hết quay tại chỗ" (2026-12-28).
 - **Sửa lúc nhấc ở kệ A (2026-12-25; pha `pick_ins`…`lift` trong `arms_mission.py`, `arm_reach.CarryEnv.lift_n`, `shelf_perception.side_room`; bản cũ ở `sim/archive/before_lift_fix_2026-12-25.tar.gz`)**. Triệu chứng: tay quẹt thùng bên cạnh lúc nhấc.
   **Nguyên nhân (đo)**: (1) thùng nằm lâu trên ván trong hai tay cứng thì nhịp lắc của thân dồn lại (±1 → ±6 cm trong 1,7 s), rời ván là thùng văng ngang 14 cm; nhưng nhấc ngay lúc tay còn duỗi 42 cm thì trọng lượng kéo robot vào kệ;
   (2) thùng nhìn lệch 1–2,5 cm thì một tay chạm trước và đẩy CẢ ROBOT đi 10–20 cm, xoay 13–20°;
@@ -337,9 +337,23 @@ trạm, rồi cả nhiệm vụ lấy–chở–đặt giữa hai trạm. 3DGS v
   **Trọn nhiệm vụ (80 lượt, cùng kịch bản với `low_shelf`, FAST-LIO2 + Nav2 + Loc3D + người/xe, 43 phút; `results/reach_door/`; so bằng `low_shelf/compare_full.py low_shelf reach_door`)**:
   - Hoàn thành 79 → **80/80**, sạch 77 → **79** (còn #1297: tay quẹt cột 19 N lúc mở), 0 ngã. #90: khoảng hở tới xe 0,02 (ngã) → **0,98 m**. Khoảng hở người/xe nhỏ nhất cả lô 0,02 → 0,40 m; thời gian nhường trung vị như cũ 13 s, tối đa 31 → 54 s (#29).
   - Thân vào sâu nhất **42,4 → 39,0 cm** (biên tới xà ~0,6 → ~4 cm), quá 36 cm 17 → 2 lượt. Lượt 39,0 (#126) có pose kệ sai 16 mm.
-  - **Kém hơn**: đặt lệch ra ngoài có hệ thống x +0 ± 14 → **−14 ± 14 mm**, tối đa 34 → 40; trong 3 cm 74/77 → 68/78, trong 2 cm 67 → 51. Do thùng chúc 13–15° sau quãng đường thật (bàn thử 9°) nên giới hạn tầm với cắt mất phần bù `tip`. `REACH_CAP` 0,42 trên 30 kịch bản khó: đỡ lệch 10 mm nhưng sâu tới 40,6 cm ⇒ giữ 0,40 vì biên với xà quan trọng hơn.
+  - **Kém hơn** (đã sửa, xem "Thùng không còn bị đặt hụt ra ngoài"): đặt lệch ra ngoài có hệ thống x +0 ± 14 → **−14 ± 14 mm**, tối đa 34 → 40; trong 3 cm 74/77 → 68/78, trong 2 cm 67 → 51. Do thùng chúc 13–15° sau quãng đường thật (bàn thử 9°) nên giới hạn tầm với cắt mất phần bù `tip`. `REACH_CAP` 0,42 trên 30 kịch bản khó: đỡ lệch 10 mm nhưng sâu tới 40,6 cm ⇒ giữ 0,40 vì biên với xà quan trọng hơn.
   **Giới hạn**: một lượt #90 qua được chưa chứng minh 0%; vật lạ hiện ra khi robot đã ở ngay trên đường của nó thì chỉ còn cách băng nhanh; vật thật sự khuất sau tường tới lúc cách < 1 m chưa thử; phải chờ tới 12 s trước vật lạ đứng gần đường.
-- **Tiếp theo (Bước 6)**: thùng đặt lệch ra ngoài 14 mm vì chúc mũi trong tay; né nhiều người/xe cùng lúc, vật khuất hẳn sau tường tới lúc cách < 1 m; ước lượng trọng tâm hàng từ mô-men tay lúc vừa nhấc rồi kẹp lại; Nav2 xoay tại chỗ sau khi sang tầng 2 (#17); `push-in` cho `recess > 0`; kiểm chứng khóa ICP (khóa nhầm im lặng khi sai số bàn giao ≥ 25 cm; cổng độ lớn cho hiệu chỉnh khi căn chỉnh lại); vật thấp sát chân bằng D435; nhiều chặng/nhiều trạm;
+- **Thùng không còn bị đặt hụt ra ngoài (2026-12-28; `GRIP_DX` −7,5 → 0 mm trong `arms_mission.py`, bản cũ là commit `a8e8262`)**. Triệu chứng: đặt lệch ra ngoài −14 mm vì thùng chúc mũi 13–15°.
+  **Nguyên nhân (đo)**: thùng giữa các đầu ngón là con lắc. Rời kệ A nó ngóc +12…+16°, đi khoảng 15 s thì xoay về thế trọng tâm nằm dưới điểm kẹp = atan(lệch / 4 cm); ngoài ra đầu ngón trượt ~1 mm / 12 s đi bộ về phía robot. Kẹp lùi 7,5 mm là số chỉnh cho kệ CAO, tôi không đo lại khi hạ kệ: tới kệ B thùng chúc ~9–10°, quá mức `REACH_CAP` bù được.
+  Bàn thử cũ (đi 46 s) chỉ thấy −2,5°; đi dài gấp ba (`results/level_tote/whole_cycle_long_walk.py`) thì tái hiện đúng cả độ chúc lẫn độ lệch.
+  **Bàn thử, 44 kịch bản CHƯA dùng lúc chỉnh, cũ → mới**: x −18 ± 14 → 0 ± 11 mm, 3 cm 31/42 → 42/42, sâu nhất 37,1 → 36,1 cm. Quét: −2…+4 mm đều tốt, +8 mm thì ngóc mũi và thân vào 44,7 cm.
+  **Trọn nhiệm vụ (80 lượt, cùng kịch bản với `reach_door`, FAST-LIO2 + Nav2 + Loc3D + người/xe, 44 phút; `results/level_tote/`)**: x −14 ± 14 → **−2 ± 11 mm** (hai tầng, đi lâu nhất: −24 → −10), tối đa 40 → 34, 3 cm 68 → **77/78**, 2 cm 51 → 73, thân sâu nhất 39,0 → **36,3 cm**.
+  Hoàn thành 80 → **79/80**, sạch 79 → 78 (#105: tay quẹt cột 4 N lúc mở): #87 thùng chạm tường cạnh cửa 2 vì **Nav2 quay tại chỗ đổi dấu 25 s** (lỗi #17, có từ trước: đợt > 15 s xảy ra 3, 4, 4 / 80 lượt ở ba lô `low_shelf`, `reach_door`, `level_tote`; #87 chạy lại 3/3 qua). Đã sửa, xem "Nav2 hết quay tại chỗ".
+  **Giới hạn**: trọng tâm hàng lệch 1 cm về phía robot: 1/22 lượt hông chạm xà (cũ 0); lệch ra xa: 0/22 hỏng (cũ 4/22: 3 đặt hỏng, 1 hông chạm xà). Độ trượt chậm của ngón là trong mô phỏng, chưa biết trên robot thật.
+- **Nav2 hết quay tại chỗ đổi dấu (2026-12-28; `arms_mission.py` `nav_twist`, `nav2_g1_params.yaml` `closed_loop: false`)**. Triệu chứng (#17, #87): Nav2 ra v = 0, w đổi dấu liên tục tới 34 s, robot trôi rồi quay thùng vào tường.
+  **Nguyên nhân (đo)**: RotationShim và RPP đều giới hạn w quanh tốc độ quay trong `/odom` ± 1,5 rad/s² × 0,05 s. `/odom` khi đó là vận tốc TỨC THỜI của hông (`body_velocity`, sự thật mô phỏng, trước đây chưa khai): hông lắc sd 0,5, đỉnh 1,2 rad/s theo từng bước ⇒ Nav2 gửi lại chính nhịp lắc đó (tới 1,66 rad/s thay vì 0,45).
+  Đối chứng với Nav2 thật + robot động học (`results/nav2_turning/odometry_variants.py`), chỉ đổi điều `/odom` nói: đo tức thời 0,6–12 s quay tại chỗ tùy may rủi; lệnh đang thực hiện 0,6–4,4 s, lặp lại được, |w| ≤ 0,45; chỉ `closed_loop: false` thì chưa đủ (RPP không có tham số này, w vẫn tới 1,4).
+  **Sửa**: `/odom.twist` = vận tốc robot đang được lệnh đi (`prev_cmd` trừ bias), không dùng vận tốc thật nữa. Test với Nav2 thật trong `test_nav2_maps.py`.
+  **Trọn nhiệm vụ (80 lượt, cùng kịch bản với `level_tote`, 42 phút; `results/nav2_turning/`)**: chạm tường/máy 1 → **0**, khoảng hở nhỏ nhất tâm thân–tường 0,39 → **0,58 m**; Nav2 quay lúc bộ né cho đi TB 4,7 → 2,4 s/lượt (tối đa 41 → 12,8); đi tới kệ B 66,5 → 64,5 s; đặt 3 cm 77 → **78/78**. Người/xe gần nhất như cũ (0,42 → 0,41 m).
+  Hoàn thành 79 → **78/80**: #75, #92 mu bàn tay TRÁI quẹt thùng bên cạnh 1,4 / 3,6 N lúc `open` ở ô 0. Mã đặt không đổi; bốn lô từ 26/12 có 2, 1, 1, 2 lượt quẹt như vậy lúc mở/rút tay (trước đều là cột, không bị tính hỏng). CHƯA sửa.
+  Còn lại: đợt v = 0 dài 8–16 s vẫn có vì bộ né `pass_r` dạt sang và gạt lệnh quay của Nav2 (robot vẫn đi ~0,3 m/s).
+- **Tiếp theo (Bước 6)**: tay quẹt vật bên cạnh lúc mở/rút tay ở kệ B (1–2/80 lượt mỗi lô, ≤ 19 N); né nhiều người/xe cùng lúc, vật khuất hẳn sau tường tới lúc cách < 1 m; ước lượng trọng tâm hàng từ mô-men tay lúc vừa nhấc rồi kẹp lại; `push-in` cho `recess > 0`; kiểm chứng khóa ICP (khóa nhầm im lặng khi sai số bàn giao ≥ 25 cm; cổng độ lớn cho hiệu chỉnh khi căn chỉnh lại); vật thấp sát chân bằng D435; nhiều chặng/nhiều trạm;
   sai số ngoại tham số lidar→thân và camera, điều tra hai lỗi FAST-LIO của Bước 3; sau cùng đưa sang Isaac Sim / 3DGS để có ánh sáng & vật liệu photorealistic.
 
 ## Môi trường (đã kiểm tra)
@@ -550,6 +564,8 @@ Script Python phải chạy bằng `venv/bin/python` và đã source ROS (cần 
 74. Bàn thử chỉ kiểm va chạm và vị trí thùng thì báo "24/24 sạch" trong khi thân đang chao 14–20 cm: đo cả CHUYỂN ĐỘNG CỦA THÂN sau khi thả, không chỉ kết quả.
 75. Bộ bám đường chiếu lên "điểm gần nhất từ chỗ đã đi trở đi" phải kẹp trong đoạn đang đi: robot lùi một bước là nó nhảy tới góc kế tiếp.
 76. Trước khi gọi một va chạm là "vật khuất", phát lại vị trí vật trong bản ghi và kiểm tầm nhìn: xe ở #90 đứng lù lù trước mặt 6 s.
+77. Bàn thử đi ngắn hơn nhiệm vụ thật thì giấu mọi lỗi tích dần theo thời gian (thùng xoay, ngón trượt). So trạng thái ở cuối TỪNG pha giữa bàn thử và nhiệm vụ thật trước khi tin bàn thử.
+78. Vận tốc trong `/odom` của robot hai chân không được là vận tốc tức thời của hông: bộ điều khiển Nav2 nào giới hạn gia tốc quanh số đo sẽ chép lại nhịp bước. Báo vận tốc đang lệnh, hoặc trung bình trọn chu kỳ bước.
 27. Đừng giả định chiều nghiêng thân: `asin(-R[2,0])` dương nghĩa là mũi cúi xuống (chúi trước); kiểm bằng hướng nhìn của camera.
 
 ## Cách làm việc với người dùng

@@ -64,3 +64,51 @@ def test_spin_nav_reads_everything_that_waits():
     b.executor = OneAtATime(b)
     assert b.spin_nav(0.0) == "idle"
     assert b.executor.cmd == 0 and b.executor.plan == 0
+
+
+def turn_commands(tmp_path, domain, told):
+    """The real Nav2 turns a robot that faces 90 deg off its path; its hips swing with every step.  `told(command, hips)` -> the turn rate /odom reports.
+    -> (largest |turn rate| it commands, share of commands whose sign differs from the one before)"""
+    import math
+    import time
+    from nav2_bridge import Nav2Bridge
+    b = Nav2Bridge(domain, generate_all(out_dir=tmp_path)["multiroom"], log_dir=tmp_path)
+    x, y, yaw, goal = -6.6, 5.7, 0.0, (-1.5, 8.2)
+    for attempt in range(3):
+        try:
+            b.start(0.0, (x, y, yaw), timeout=30.0)
+            break
+        except RuntimeError:
+            if attempt == 2:
+                raise
+    try:
+        turning, was, w, wall = [], 0.0, 0.0, time.time()
+        for k in range(500):
+            t = 1.0 + 0.02 * k
+            hips = w + 1.0 * math.sin(2 * math.pi * 1.25 * t) + 0.4 * math.sin(2 * math.pi * 3.75 * t)
+            b.publish_state(t, (x, y, yaw), (0.0, 0.0, told(was, hips)))
+            if k == 25:
+                b.send_goal(t, *goal)
+            b.spin_nav(0.0)
+            vx, _, wz = b.cmd_vel
+            was += max(-0.04, min(0.04, wz - was))
+            w += (was - w) * 0.02 / 0.3
+            yaw += 0.02 * w
+            if abs(vx) < 0.02 and abs(wz) > 0.03:
+                turning.append(wz)
+            time.sleep(max(0.0, wall + 0.02 * (k + 1) - time.time()))
+    finally:
+        b.stop()
+    assert len(turning) > 40
+    return max(map(abs, turning)), sum(p * q < 0 for p, q in zip(turning, turning[1:])) / len(turning)
+
+
+def test_nav2_turns_steadily_though_the_hips_swing(tmp_path):
+    """Nav2 limits its turn rate around the one in /odom.  Told what the hips do it sent their own swing back, up to 1.6 rad/s with changing sign, and the robot stood turning on the
+    spot for up to 34 s (2026-12-28).  Told the velocity it walks by, it turns at the 0.45 rad/s it is set to.  Needs a sourced ROS 2; ~30 s."""
+    pytest.importorskip("rclpy")
+    now = turn_commands(tmp_path, 98, lambda command, hips: command)
+    was = turn_commands(tmp_path, 98, lambda command, hips: hips)
+    print("largest rad/s, share of sign changes:", now, was)
+    assert now[0] < 0.47 and now[1] < 0.03
+    assert was[0] > 0.8
