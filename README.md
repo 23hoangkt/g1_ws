@@ -16,7 +16,7 @@ This opens MuJoCo and RViz side by side. The RViz panel "D435 + AprilTags" shows
 ## Tests
 
 ```bash
-venv/bin/python -m pytest sim/
+venv/bin/python -m pytest sim/test_*.py
 ```
 
 ## Requirements (not in this repository)

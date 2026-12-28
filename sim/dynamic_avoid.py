@@ -208,6 +208,11 @@ class GuardParams:
     rest_min: float = 0.8         # s: someone whose turning point is not known yet may stop at any moment and come back after this long ...
     gap_back: float = 0.10        # ... and must still find this much room: until then the robot does not step onto the line (it may watch for `watch_s`)
     watch_s: float = 30.0
+    suspect_s: float = 12.0       # s from the first sight of something that stands, is not on the map and was never seen moving: until then it may set off across the path at any moment (0: never) ...
+    v_start: tuple = (0.4, 0.65, 0.9)      # ... at one of these speeds [m/s] ...
+    suspect_m: float = 4.0        # ... if it stands this close to the path; the robot does not step onto the line from it to the path, one that is there already goes on
+    off_line: float = 0.6         # m: how little the place across its line of travel is trusted while a mover is seen in part
+    start_m: float = 0.18         # m: something that stood and has gone this far, at `v_mover` or more, is a mover at once (without having stood: leg_m)
 
 
 class Track:
@@ -222,6 +227,8 @@ class Track:
         self.c0, self.dir = np.array(c, float), 0.0               # zero of the coordinate along that line, direction it goes (+-1)
         self.stop = None                                          # (time, coordinate) where it came to a stand
         self.ends, self.rest = {}, None                           # learned by watching: where it turns round, and the shortest it stood there [s]
+        self.t_first, self.fear = t, None                         # first sight of it; where it could step onto the path from here (suspect)
+        self.stood = [t, *c, r, 1]                                # since when it stands, mean middle and size there, number of sightings
 
     @property
     def c(self):
@@ -241,7 +248,11 @@ class Track:
         G = np.array([[dt * dt / 2, 0], [0, dt * dt / 2], [dt, 0], [0, dt]])
         self.x, self.C = F @ self.x, F @ self.C @ F.T + G @ G.T * P.acc ** 2
         part = max(0.0, self.r - r)                               # how much of the object is out of view
-        S = self.C[:2, :2] + np.eye(2) * (P.sigma + 0.8 * part) ** 2
+        R = np.eye(2) * (P.sigma + 0.8 * part) ** 2
+        if self.mover and part > 0.05:                            # half a cart: its middle seems to step off its line of travel, which it does not
+            n = np.array([-self.u[1], self.u[0]])
+            R = R + np.outer(n, n) * P.off_line ** 2
+        S = self.C[:2, :2] + R
         K = self.C[:, :2] @ np.linalg.inv(S)
         self.x, self.C = self.x + K @ (np.asarray(c) - self.x[:2]), self.C - K @ self.C[:2, :]
         self.t_seen, self.r = t, max(r, 0.99 * self.r)
@@ -252,11 +263,14 @@ class Track:
         if far > P.leg_m:
             if t - ta < P.leg_m / P.v_mover:
                 sp, w = far / (t - ta), 0.6 if self.mover else 1.0
-                u = d / far * (1.0 if not self.mover or d @ self.u >= 0 else -1.0)
+                now = float(np.hypot(*self.v))
+                u = self.v / now if not self.mover and now > P.v_mover else d / far * (1.0 if not self.mover or d @ self.u >= 0 else -1.0)      # (coming out from behind something, its middle also shifts as more of it shows)
                 self.u = self.u + w * (u - self.u)
                 self.u /= max(float(np.hypot(*self.u)), 1e-6)
                 self.top_speed += w * (sp - self.top_speed) if sp > 0.5 * self.top_speed else 0.0
                 self.mover = True
+            self.leg, self.t_moved = (t, *self.c), t
+        elif not self.mover and self.sets_off(t, r, P):
             self.leg, self.t_moved = (t, *self.c), t
         elif t - ta > 1.0 and far < 0.15:                         # standing: the next leg starts when it does
             self.leg = (t, *a)
@@ -272,6 +286,35 @@ class Track:
                 self.dir, self.stop = new, None
             if t - self.t_moved > P.patience:
                 self.mover, self.stop, self.ends, self.rest = False, None, {}, None
+
+    def sets_off(self, t, r, P):
+        """Something that stood starts to move: seen whole (its middle jumps when a part of it goes out of view), off its place and on its way from there."""
+        t0, cx, cy, r0, n = self.stood
+        d = self.c - np.array([cx, cy])
+        far, sp = float(np.hypot(*d)), float(np.hypot(*self.v))
+        if P.start_m > 0 and t - t0 > 0.8 and far > P.start_m + abs(r - r0) and sp > P.v_mover and self.v @ d > 0.9 * sp * far:
+            self.u, self.top_speed, self.mover, self.c0, self.dir = self.v / sp, sp, True, np.array([cx, cy]), 1.0
+            return True
+        if far < 0.10:
+            k = min(n, 20)
+            self.stood = [t0, cx + (self.c[0] - cx) / (k + 1), cy + (self.c[1] - cy) / (k + 1), r0 + (r - r0) / (k + 1), n + 1]
+        elif far > 0.35:
+            self.stood = [t, *self.c, r, 1]
+        return False
+
+    def suspect(self, t, path, P, fps=()):
+        """The unit vector from something that stands there unexplained to the path ahead, if it could step onto it soon; None if there is nothing to fear."""
+        if self.mover or t - self.t_first > P.suspect_s or len(path) < 2:
+            return None
+        D = path - self.c
+        k = int(np.argmin(np.hypot(*D.T)))
+        far = float(np.hypot(*D[k]))
+        if k in (0, len(path) - 1) or not self.r + P.r_robot < far < P.suspect_m:      # behind the robot, beyond the goal, or in the way: that is for the planner
+            return None
+        for a in np.arange(self.r + 0.1, far - P.r_robot, 0.15):                       # a wall, a rack or a machine in between
+            if min((footprint_distance(f, *(self.c + a * D[k] / far)) for f in fps), default=9.0) < 0.05:
+                return None
+        return D[k] / far
 
     def known_end(self):
         """Moving towards a turning point it was seen at before (or standing): where it goes next is no guess."""
@@ -295,7 +338,7 @@ class Track:
             g = math.copysign(1.0, sp)
             end = self.ends.get(g)
             if end is None or g * (end - q) < -0.3:
-                out = [self.c + self.v * tau[:, None]]
+                out = [on_line(q + sp * tau)]
             else:
                 te = max(g * (end - q), 0.0) / abs(sp)
                 out = [on_line(q + g * abs(sp) * np.minimum(tau, te) - g * v * np.maximum(tau - te - 0.7 * self.rest, 0.0))]
@@ -352,6 +395,7 @@ class MoverGuard:
     def __init__(self, static_footprints, room, params: GuardParams = GuardParams()):
         self.P, self.fps, self.room = params, static_footprints, room
         self.tracks: list[Track] = []
+        self.stood = []                                           # (first sight, place, last sight) of everything that was seen standing in the last 20 s
         self.mode, self.t_mode, self.gap = "go", -9.0, float("inf")
         self.last = None                                          # (t, x, y) of the previous update, for the robot's own speed
         self.vel = np.zeros(2)
@@ -389,8 +433,14 @@ class MoverGuard:
                 continue
             tr.see(t, *seen[i], P)
             used_i.add(i), used_j.add(j)
-        self.tracks += [Track(t, *seen[i]) for i in range(len(seen)) if i not in used_i]
-        self.tracks = [tr for tr in self.tracks if t - tr.t_seen <= (P.memory if tr.mover else 0.5)]
+        for i in range(len(seen)):
+            if i not in used_i:
+                tr = Track(t, *seen[i])
+                tr.t_first = min([a for a, c, _ in self.stood if np.hypot(*(c - tr.c)) < 0.4], default=t)      # it stood there before, out of view for a while
+                self.tracks.append(tr)
+        now = [(tr.t_first, tr.c.copy(), t) for tr in self.tracks if not tr.mover and t - tr.t_first > 1.0 and tr.t_seen == t]
+        self.stood = now + [q for q in self.stood if t - q[2] < 20.0 and not any(np.hypot(*(q[1] - c)) < 0.2 for _, c, _ in now)]
+        self.tracks = [tr for tr in self.tracks if t - tr.t_seen <= (P.memory if tr.mover else 0.5 if t - tr.t_first < 1.0 else 1.5)]
 
     # ---- prediction -------------------------------------------------------------------------------------------------------------
     def rollout(self, mode, pose, path, T):
@@ -457,6 +507,18 @@ class MoverGuard:
         best, self.late = float("inf"), float("inf")
         for tr in self.tracks:
             if not tr.mover:
+                u = tr.fear if mode in ("go", "near", "dash", *self.PASS) else None
+                if u is None:
+                    continue
+                tr.u = u
+                if self.line_gap(tr, X[0], H[0]) < 0.05:                          # on its line already: go on, away from it
+                    continue
+                if mode == "near":
+                    if self.line_gap(tr, X[-1], H[-1]) < P.gap_go:
+                        return -1.0
+                    continue
+                g = min(float(np.min(self.gap_to(tr, tr.c + v * T[:, None] * u, X, H, T))) for v in P.v_start)
+                self.late, best = min(self.late, g), min(best, g)
                 continue
             beside = self.line_gap(tr, X[0], H[0]) >= P.gap_keep                   # not on its line yet
             if mode == "near" and beside and self.line_gap(tr, X[-1], H[-1]) < P.gap_go:
@@ -473,6 +535,28 @@ class MoverGuard:
                 best = min(best, float(g[k]))
         return best
 
+    def across(self, t, pose):
+        """True if the robot is on the line of someone who is coming, and is off it sooner by walking on than by stepping back."""
+        P = self.P
+        p, x = np.array(pose[:2]), self.path
+        if len(x) < 8:
+            return False
+        h = x[7] - x[0]
+        h = h / max(float(np.hypot(*h)), 1e-6)
+        for tr in self.tracks:
+            n = np.array([-tr.u[1], tr.u[0]])
+            n = n if n @ h >= 0 else -n
+            R = P.r_robot + min(max(tr.r, 0.22), 0.45)
+            c = tr.at(t)
+            s, far = float((p - c) @ n), abs(float((p - c) @ tr.u)) - R
+            if not tr.mover or n @ h < 0.6 or not -R - P.nose < s < R or far < 0.05:
+                continue
+            v = float(self.vel @ h)
+            ahead, back = (R - s) / P.v_dash + P.lag * max(0.0, 1.0 - v / P.v_go), (s + P.nose + R) / P.v_back + P.lag * (1.0 + max(v, 0.0) / P.v_back)
+            if ahead < back:
+                return True
+        return False
+
     # ---- decision ---------------------------------------------------------------------------------------------------------------
     def update(self, t, pts_world, pose, path):
         P = self.P
@@ -487,6 +571,8 @@ class MoverGuard:
         self.last = np.array([t, *pose[:2]])
         self.track(t, pts_world, pose)
         self.path = path = np.asarray(path, dtype=float).reshape(-1, 2)
+        for tr in self.tracks:                                                    # (not for ever, whatever the tracker makes of a flickering cluster)
+            tr.fear = tr.suspect(t, path, P, self.fps) if self.waited < P.suspect_s + 3.0 else None
         order = self.MODES
         gaps, late = {}, {}
         for k in order:
@@ -498,6 +584,8 @@ class MoverGuard:
             choice = "dash"
         if choice is None:                                                        # nothing is comfortable: the way out with the most room later on (now is as it is), without dithering
             choice = max((k for k in order if k != "near"), key=lambda k: late[k] + (P.commit if k == self.mode else 0.0))
+        if choice not in ("go", "dash") and self.across(t, pose):                 # over its line already, or nearly: the short way off it is ahead, not back across it
+            choice = "dash"
         if choice != self.mode and (t - self.t_mode >= P.hold_s or gaps[self.mode] < P.gap_keep):
             self.mode, self.t_mode, self.yaw_ref = choice, t, pose[2]
         self.gap, self.gaps = gaps[self.mode], gaps

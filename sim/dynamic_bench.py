@@ -25,7 +25,12 @@ LEGS = {  # floor: (start pose, goal, actor); 3 = the hallway of the multi-room 
     1: ((-4.6, 1.75, math.pi), (-9.7, 5.0), "dyn_worker_1"),
     2: ((-7.9, 6.9, 0.7), (-1.5, 8.2), "dyn_cart_1"),
     3: ((-4.6, 2.0, math.pi), (-4.6, 8.2), "dyn_worker_1"),
+    4: ((-7.2, 5.6, 1.5), (-1.5, 8.2), "dyn_cart_1"),            # through the door into room 2, where the cart crosses 2 m behind it: in view from the door on, standing or not
+    5: ((-7.2, 5.6, 1.5), (-1.5, 8.2), "dyn_cart_1"),            # ... and a cart that goes along the wall just behind that door, out of view until it is there
 }
+DEP = {4: (10.5, 14.0), 5: (8.0, 12.0)}                             # s: when the cart behind the door sets off: while the robot is on its last metre before the cart's line
+LINES = {5: ((-4.9, 5.0), (-4.9, 9.6))}                          # patrols that are not the scene's own
+PATH_4 = [(-7.2, 5.6), (-7.15, 7.0), (-6.8, 7.75), (-6.3, 8.1), (-5.5, 8.22), (-3.8, 8.42), (-2.5, 8.3), (-1.5, 8.2)]      # as recorded in mission #90
 PATH_3 = [(-4.6, 2.0), (-6.2, 1.9), (-6.7, 2.4), (-7.2, 3.1), (-7.25, 5.2), (-7.1, 7.0), (-6.3, 8.1), (-4.6, 8.2)]     # as Nav2 plans it: 0.75 m beside the worker's line
 _env = {}
 
@@ -71,7 +76,7 @@ def trial(job):
     from dynamic_avoid import ReactiveAvoid, actors_for_scene, filter_dynamic_points
     from lidar_model import LidarSim
     from mission_domain import FollowParams, GridMap, PathFollower, plan
-    scene = "multiroom" if job["floor"] == 3 else "multistory"
+    scene = "multiroom" if job["floor"] >= 3 else "multistory"
     if scene not in _env:
         _env[scene] = A.make_env(scene)
     env = _env[scene]
@@ -89,8 +94,10 @@ def trial(job):
     for i in ids.values():
         d.mocap_pos[i] = (0.0, 0.0, -5.0)
     a = act[actor_name]
+    if job["floor"] in LINES:
+        a = dataclasses.replace(a, p0=LINES[job["floor"]][0], p1=LINES[job["floor"]][1])
     if speed is not None:
-        a = dataclasses.replace(a, speed=speed, dwell_s=dwell)
+        a = dataclasses.replace(a, speed=speed, dwell_s=dwell, **(dict(phase0=0.0) if job["floor"] >= 4 else {}))
     period = 2.0 * (math.dist(a.p0, a.p1) / a.speed + a.dwell_s)
     bid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, actor_name)
     ag = {g for g in range(m.ngeom) if m.geom_bodyid[g] == bid and m.geom_contype[g]}
@@ -98,11 +105,13 @@ def trial(job):
     d.mocap_pos[ids[actor_name]] = a.pos_at(t0 * period)
     mujoco.mj_forward(m, d)
     lidar = LidarSim(m, d, seed=int(1000 * t0) + 7)
-    fps = {1: LMS.footprints_f1, 2: LMS.footprints_f2, 3: LMR.footprints}[floor]()
-    room = {1: LMS.ROOM_F1, 2: LMS.ROOM_F2, 3: LMR.ROOM}[floor]
+    fps = {1: LMS.footprints_f1, 2: LMS.footprints_f2}.get(floor, LMR.footprints)()
+    room = {1: LMS.ROOM_F1, 2: LMS.ROOM_F2}.get(floor, LMR.ROOM)
     path = plan(GridMap(room, fps, res=0.1, inflate=0.8), (sx, sy), goal)
     if floor == 3:
         path = np.array(PATH_3)
+    if floor >= 4:
+        path = np.array(PATH_4)
     pf = PathFollower(path, FollowParams(vmax=0.36), dt=POLICY_DT, bias=BIAS)
     walk = Nav2Like(pf, BIAS) if job.get("nav", True) else pf
     g_new = DA.MoverGuard(fps, room) if guard == "new" else None
@@ -124,7 +133,7 @@ def trial(job):
                 elif mode != "yield":
                     hold = None
             elif g_new is not None:
-                mode = g_new.update(env.t, pts, p, path_ahead(pf))
+                mode = g_new.update(env.t, pts, p, DA.path_from_here(pf.path, p))
                 if mode == "hold" and hold is None:
                     hold = FFDock(env, Goal(*p), "pi_avg", Params(**PLACE_PARAMS), dt=POLICY_DT)
                 elif mode != "hold":
@@ -153,7 +162,7 @@ def trial(job):
                 out["sep"] = min(out["sep"], float(sep))
             if k % 10 == 0:
                 out["trace"].append((round(env.t, 2), *[round(float(v), 3) for v in p], round(ap[0], 3), round(ap[1], 3), mode,
-                                     {k_: round(v_, 2) for k_, v_ in g_new.gaps.items()} if g_new is not None else None, [(*[round(float(v), 2) for v in tr.x], tr.mover, round(tr.r, 2)) for tr in g_new.tracks if tr.mover] if g_new is not None else None))
+                                     {k_: round(v_, 2) for k_, v_ in g_new.gaps.items()} if g_new is not None else None, [(*[round(float(v), 2) for v in tr.x], tr.mover, round(tr.r, 2)) for tr in g_new.tracks] if g_new is not None else None))
         if out["hit"] is None:
             for c in d.contact[:d.ncon]:
                 if (c.geom1 in ag) != (c.geom2 in ag):
@@ -188,6 +197,11 @@ def jobs_for(guard, n, vary=False, floors=(1, 2), seed=5, speed=(0.35, 0.9), dwe
             j = dict(floor=f, t0=i / n, guard=guard)
             if vary:
                 j.update(t0=float(rng.uniform()), speed=float(rng.uniform(*speed)), dwell=float(rng.uniform(*dwell)))
+            if f >= 4:                                              # it stands (at either end) and sets off while the robot is on its way through the door
+                v, w = j.get("speed", 0.6), j.get("dwell", 5.0)
+                go = (3.8 if f == 4 else 4.6) / v
+                j["dep"] = float(rng.uniform(*DEP[f]))
+                j.update(speed=v, dwell=w, t0=float((((go + w) * (i % 2) - j["dep"]) / (2.0 * (go + w))) % 1.0))
             J.append(j)
     return J
 
@@ -196,7 +210,7 @@ def report(R, verbose=True):
     for f in sorted({r["floor"] for r in R}):
         Q = [r for r in R if r["floor"] == f]
         T = [r["t"] for r in Q if r["t"]]
-        print(f"floor {f} ({ {1: 'worker', 2: 'cart', 3: 'worker walking along the hallway'}[f]}): ok {sum(r['ok'] for r in Q)}/{len(Q)}  touched {sum(bool(r['hit']) for r in Q)}  fell {sum('fell' in r['why'] for r in Q)}  "
+        print(f"floor {f} ({ {1: 'worker', 2: 'cart', 3: 'worker walking along the hallway', 4: 'cart in view behind the door', 5: 'cart along the wall behind the door'}[f]}): ok {sum(r['ok'] for r in Q)}/{len(Q)}  touched {sum(bool(r['hit']) for r in Q)}  fell {sum('fell' in r['why'] for r in Q)}  "
               f"timeout {sum(r['why'] == 'timeout' for r in Q)}  closest gap median {np.median([r['sep'] for r in Q]):.2f} min {min(r['sep'] for r in Q):.2f} m  leg time median {np.median(T) if T else float('nan'):.0f} s max {max(T, default=0):.0f}")
         for r in Q:
             if verbose and not r["ok"]:

@@ -212,3 +212,41 @@ def test_the_robot_really_walks_at_the_speeds_the_guard_predicts_with():
             X.append(env.pose[0])
         got = (X[-1] - X[-161]) / (160 * POLICY_DT)                                  # the last four gait periods
         assert not env.fell and abs(got - want) < 0.07, (mode, got, want)
+
+
+def test_guard_waits_for_a_stranger_who_may_step_out_and_then_takes_it_for_furniture():
+    """A cart that was never seen moving stands 2 m beside the path; it sets off when the robot is about to cross (mission #90)."""
+    y0 = -2.0
+    for leaves, speed in ((4.0, 0.4), (4.0, 0.9), (6.0, 0.6)):
+        near, x, modes = drive(MoverGuard(FAR_WALL, OPEN), lambda t: (2.0, y0 + speed * max(t - leaves, 0.0)), T=45.0)
+        assert near > 0.33 + 0.25 + 0.15, (leaves, speed, near)
+        assert x > 5.5, "and it goes on once the cart has gone"
+    near, x, modes = drive(MoverGuard(FAR_WALL, OPEN), lambda t: (2.0, y0), T=45.0)
+    assert x > 5.5 and sum(m not in ("go", "dash") for m in modes) < 130, "a crate must not keep it for ever"
+
+
+def test_guard_does_not_wait_for_something_behind_a_wall():
+    g = MoverGuard([("obox", 2.0, -1.0, 2.0, 0.1, 0.0)], OPEN)
+    near, x, modes = drive(g, lambda t: (2.0, -2.0), T=30.0)
+    assert set(modes) == {"go"}
+
+
+def test_guard_does_not_turn_back_across_the_line():
+    """The robot is over the line of a cart that comes at it: ahead is the short way out."""
+    g = MoverGuard(FAR_WALL, OPEN)
+    for k in range(30):
+        g.update(0.1 * k, cart_points(2.0, -4.0 + 0.5 * 0.1 * k), (-1.0, 0.0, 0.0), straight(-1.0, 0))
+    g.vel = np.array([0.4, 0.0])
+    for x, want in ((1.95, True), (1.0, False)):
+        g.path = straight(x, 0.0)
+        assert g.across(3.0, (x, 0.0, 0.0)) == want
+
+
+def test_a_cart_that_sets_off_is_a_mover_within_a_second():
+    g = MoverGuard(FAR_WALL, OPEN)
+    for k in range(60):
+        t = 0.1 * k
+        g.update(t, cart_points(3.0, -3.0 + 0.6 * max(t - 4.0, 0.0)), (0.0, 0.0, 0.0), straight(0, 0))
+        if any(tr.mover for tr in g.tracks):
+            break
+    assert 4.0 < t < 5.1, t

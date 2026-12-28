@@ -271,3 +271,10 @@ def test_the_look_pose_is_1p5_m_from_the_beams(gm):
 def test_abort_at_the_look_ends_the_mission_cleanly(gm):
     mi, seen, poses = run_look_mission(gm, {"A": ("abort", "tote missing"), "B": 0.0})
     assert mi.phase == "abort" and mi.reason == "tote missing" and "abort:tote missing" in seen and "arrived_a" not in seen
+
+
+def test_follower_that_steps_back_does_not_jump_to_the_next_corner():
+    f = PathFollower([(0.0, 0.0), (2.0, 0.0), (2.0, 3.0)], FollowParams(), DT)
+    f.step((1.0, 0.0, 0.0))
+    f.step((0.6, 0.0, 0.0))                       # it stepped out of someone's way
+    assert f.s == pytest.approx(1.0)

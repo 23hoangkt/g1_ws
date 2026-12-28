@@ -89,12 +89,15 @@ LOWER_S = 4.0                                    # s, from above the board onto 
 LEVEL_PART = 0.55                                # first part of LOWER_S: the tote is levelled over its place with its lowest rear corner EDGE_UP above the board, then it goes down
 EDGE_UP, EDGE_DOWN = 0.04, -0.015                # m, height of that corner over the board: held at, and led to at the end of LOWER_S; from there on at the same speed ...
 EDGE_MIN = -0.04                                 # m, ... to here at most (below 0: until the board is felt)
-BACK_OFF = 0.04                                  # m, the body backs off this much meanwhile: at touchdown it is not on its way in
+BACK_OFF = 0.03                                  # m, the body backs off this much meanwhile: at touchdown it is not on its way in
+REACH_CAP = 0.40                                 # m, the hands never carry the tote's centre further in front of the pelvis (its mean over one gait period) than this.  Without it a tote that hangs nose
+                                                 # down was held 3-4 cm further out, the balance command could not hold that, and the body swung in after it: 42-44 cm deep, hips at the beam at 43
+SWING_BRAKE = (1.0, 0.5, 0.03)                   # while the hands stand still in the world: m/s back per m/s forward, m/s back per m deeper than the goal, both beyond this much [m/s, m]
 RIDE_GAIN = (0.04, 0.04, 0.12, 0.12, 0.12, 0.12)          # servo gain of the held tote (x y z, roll pitch yaw) while it hangs in the air and rides with the body
 RIDE_STILL = (0.0, 0.35, 1.0, 1.0, 1.0, 1.0)     # ... and how much of the body's own motion the hands take out meanwhile (arm_pick.servo_held)
 LAND_UP = 0.02                                   # m over the board: from here on the tote stands still in the world instead
-STILL_FF = 0.03                                  # m/s, balance command added while the hands hold the tote still in the world: with 0.03 the body stays, 22 of 22 set-downs within 3 cm (-0.053, right for a tote
-                                                 # held at the chest until 2026-12-26, let it step back and draw the tote out: 14 to 18 of 22)
+STILL_FF = 0.0                                   # m/s, balance command added while the hands hold the tote still in the world (0.03 until the reach was capped; the command it adds to is now
+                                                 # the one of the moment, not the weaker mean of the 0.8 s before)
 TOUCH_LAG, TOUCH_SHARE, TOUCH_UP = 0.1, 0.8, 0.008        # the board is felt: smoothing [s], share of the weight left in the hands, corner at most this high over the board [m]
 OFF_FF = 3.0                                     # the balance command goes over to that of empty hands this much faster than the weight goes from the hands to the board (0: stays at full load until they let go).
                                                  # Low and far out the robot stands still only by walking back at 0.24 m/s against the weight: kept up while the board carried it, the body stepped back 14 cm (up to 23)
@@ -1588,7 +1591,16 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
         # then could not take the weight over, the hands pushed on the tote and the body fell in 6-13 cm.)
         lag = ctrl_b.p.avg_ticks // 2 + int(V_LAG / POLICY_DT)
         up = max(edge_z, EDGE_UP)
-        ffs, landing, share, hang = [], False, 1.0, []
+        ffs, landing, share, hang, depth = [], False, 1.0, [], []
+
+        def brake():
+            """Command back [m/s] against a body that swings in, from its estimated depth over the last two 0.16 s."""
+            depth.append(world_to_station(est_pose(), st_b)[0])
+            w = 8
+            if not landing or len(depth) < 2 * w:
+                return 0.0
+            x1, x0 = float(np.mean(depth[-w:])), float(np.mean(depth[-2 * w:-w]))
+            return SWING_BRAKE[0] * max(0.0, (x1 - x0) / (w * POLICY_DT) - SWING_BRAKE[2]) + SWING_BRAKE[1] * max(0.0, x1 - ctrl_b.goal.x - SWING_BRAKE[2])
 
         def back(k):
             return gx - BACK_OFF * smooth(min(1.0, max(0.0, k / (LEVEL_PART * n))))
@@ -1601,14 +1613,17 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
             hang.append(max(0.0, -pitch))                                # nose down: it will tip flat about its front edge, which brings its middle this much nearer to the robot
             nose = float(np.mean(hang[-ctrl_b.p.avg_ticks:]))
             tip = L.TOTE_HALF[0] * (1.0 - math.cos(nose)) + L.TOTE_HALF[2] * math.sin(nose)
-            p_c = np.array([p0[0] + (p1[0] + tip - p0[0]) * s, p0[1] + (p1[1] - p0[1]) * s, cen[2] + z_top_b + want_z - corner[2]])
+            body = float(np.mean(ctrl_b.avg.buf, axis=0)[0])
+            p_c = np.array([min(p0[0] + (p1[0] + tip - p0[0]) * s, body + REACH_CAP), p0[1] + (p1[1] - p0[1]) * s, cen[2] + z_top_b + want_z - corner[2]])
             if not landing and a > LEVEL_PART and corner[2] - z_top_b < LAND_UP:
                 landing = True
-                if FREEZE:
-                    ctrl_b.ff_fix = np.mean(ffs[-ctrl_b.p.avg_ticks:], axis=0)
+                if FREEZE:                                           # at its value of NOW without the gait's ripple: end of a straight line through the last period (their mean is 0.4 s old, 0.05 m/s too weak while the arms reach out)
+                    F = np.array(ffs[-ctrl_b.p.avg_ticks:])
+                    q = np.arange(len(F)) - (len(F) - 1) / 2
+                    ctrl_b.ff_fix = F.mean(axis=0) + (q @ F) / (q @ q) * q[-1]
             carry_to(p_c, pitch0 + (LAND_PITCH - pitch0) * s, still=landing)
             ctrl_b.goal = Goal(back(k - lag), gy, 0.0)
-            ctrl_b.v_ff = np.array([(back(k + 1) - back(k)) / POLICY_DT / V_GAIN[0] + STILL_FF * landing, 0.0, 0.0])
+            ctrl_b.v_ff = np.array([(back(k + 1) - back(k)) / POLICY_DT / V_GAIN[0] + STILL_FF * landing - brake(), 0.0, 0.0])
             tick_b()
             ffs.append(ctrl_b.ff_now.copy())
             w0.append(load_b())

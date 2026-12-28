@@ -198,6 +198,7 @@ class PathFollower:
             a, b = self.path[i], self.path[i + 1]
             L = self.seg_len[i]
             t = 0.0 if L < 1e-9 else clip(((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / (L * L), 0.0, 1.0)
+            t = t if L < 1e-9 else max(t, min((self.s - self.cum[i]) / L, 1.0))      # stepping back must not make the next corner the closest point
             d = math.hypot(x - (a[0] + t * (b[0] - a[0])), y - (a[1] + t * (b[1] - a[1])))
             s_i = self.cum[i] + t * L
             if s_i >= self.s - 1e-9 and d < best_d:
