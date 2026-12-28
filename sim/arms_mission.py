@@ -116,10 +116,12 @@ LOAD_LAG = 0.3                                   # s, smoothing of the load sens
 POST_FACE = 1.17                                 # m, inner faces of the uprights (y in the rack frame; CAD)
 HAND_OPEN, HAND_OPEN_MIN, HAND_T = 0.045, 0.025, 0.07    # m, how far the hands stay off the tote's sides while they go in: half of what the seen gap to the neighbour leaves
                                                  # beside a hand of HAND_T, within these bounds
-GRIP_DX = -0.0075                                # m, the hands close this much nearer to the robot than the tote's middle.  While it is drawn in over the board the tote slips ~1 cm
-                                                 # back between the fingers; held ahead of its centre of mass it then turned nose up by 8 deg on the way to Rack B, landed on its rear
-                                                 # edge, and the long hand-over drew the body into the beam.  Good from -0.005 to -0.010 (0: chest on the beam in 1 run of 10; -0.014:
-                                                 # 1 run of 10 set down short).  A load 1 cm off the tote's middle uses this margin up
+GRIP_DX = 0.0                                    # m, how far beyond the tote's middle (away from the robot) the hands close on it.  Between the fingertips the tote is a pendulum: it leaves the
+                                                 # shelf 12-16 deg nose up and on the walk turns to where its centre of mass hangs below the grip, atan(offset / 4 cm); besides, the fingertips
+                                                 # creep ~1 mm towards the robot per 12 s of walking (in this simulation).  Closed 7.5 mm nearer to the robot (right for the chest-high shelf, until
+                                                 # 2026-12-28) it reached Rack B 10 deg nose down, too far for REACH_CAP to make up, and was set down 14-18 mm short.  At +8 mm it is nose up,
+                                                 # lands on its rear edge and the body swings in to 44 cm.  A load 1 cm off the tote's middle uses that margin up: towards the robot 1 hip on the
+                                                 # beam in 22 runs, away from it none (with -7.5 mm: none, and 4 of 22 went wrong)
 FEEL_K, FEEL_DEAD = 60.0, 3.0                    # N s/m, N: how the closing hands give way sideways to the one that feels the tote first ...
 FEEL_V, FEEL_MAX = 0.08, 0.035                   # ... m/s, m at most
 OUT_UP = 0.10                                    # m, how far they go up meanwhile: over the tops of the totes beside it.  At 0.03 the body, which sways and turns after it let go, brushed a hand along one in 4 of 84

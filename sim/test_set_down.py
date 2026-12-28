@@ -10,6 +10,7 @@ import pytest
 import arms_mission as am
 from arm_pick import FF_CARRY, PickEnv
 from arm_place import FFDock
+from arm_reach import GRIP_DZ, set_tote_pose
 from dock_domain import Goal, Params
 from dock_env import GAIT_PERIOD, POLICY_DT
 
@@ -52,6 +53,32 @@ def test_the_grip_is_noted_again_before_the_arms_hold_the_tote_as_a_pair():
     now = [yaw_held_over_the_shelf(math.radians(v), again=True) for v in (-7.0, 7.0)]
     print("deg:", was, now)
     assert was[0] - was[1] > 3.5 and abs(now[0] - now[1]) < 0.3 and np.abs(now).max() < 1.0, (was, now)
+
+
+def pitch_after_a_walk(grip_dx, start_deg=12.0, secs=35.0):
+    """The robot walks with the tote gripped `grip_dx` m beyond its middle, which starts nose up as it leaves the shelf.  -> pitch [deg, nose up > 0] over the last gait periods"""
+    env = PickEnv()
+    env.reset(-3.0, 0.0, 0.0, tote_kg=3.0)
+    env.set_mu(0.6)
+    env.d.mocap_pos[env.support_mocap] = (5.0, 5.0, -1.0)
+    a = math.radians(start_deg)
+    grip = env.d.xpos[env.tote_body] + np.array([0.0, 0.0, GRIP_DZ])
+    R = np.array([[math.cos(a), 0.0, -math.sin(a)], [0.0, 1.0, 0.0], [math.sin(a), 0.0, math.cos(a)]])
+    set_tote_pose(env, env.tote_qadr, grip - R @ [grip_dx, 0.0, GRIP_DZ], np.array([math.cos(a / 2), 0.0, -math.sin(a / 2), 0.0]))
+    pitch = []
+    for k in range(int(secs / POLICY_DT)):
+        env.step((0.3, 0.0, 0.3 if k * POLICY_DT > 4.0 else 0.0))                 # in a circle, away from the rack of this scene
+        pitch.append(math.degrees(math.asin(env.d.xmat[env.tote_body].reshape(3, 3)[2, 0])))
+    assert not env.fell and env.hand_gap() > 0.38
+    return float(np.mean(pitch[-160:]))
+
+
+def test_the_tote_hangs_level_after_a_walk():
+    """It turns between the fingertips until its centre of mass hangs below the grip.  Gripped 7.5 mm behind its middle it got to Rack B 10 deg nose down and
+    was set down 14 mm short."""
+    now, was = pitch_after_a_walk(am.GRIP_DX), pitch_after_a_walk(-0.0075)
+    print("deg:", now, was)
+    assert abs(now) < 5.0 and was < now - 5.0, (now, was)
 
 
 @pytest.mark.parametrize("slot,seen_off,dy", [(1, 0.025, 0.0), (2, -0.02, -0.02)])
