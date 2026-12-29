@@ -115,12 +115,13 @@ class PickEnv(CarryEnv):
             out.append(sgn * c[1] - h.thick / 2 - L.TOTE_HALF[1])
         return out
 
-    def servo_pads(self, dx, depth, dz, gain=0.8, step_max=0.02, lam=1e-3, ref=None):
+    def servo_pads(self, dx, depth, dz, gain=0.8, step_max=0.02, lam=1e-3, ref=None, lead=0.0):
         """One closed-loop step: move the arm joint TARGETS so that each hand goes to the side face of a tote at pose `ref` = (position, 3x3
         rotation) (default: the tote's TRUE pose, for the stand-alone tests only), depth < 0 = open, dx / dz along the tote's x / z from the grip point,
         which is GRIP_DZ above the tote's centre.  Damped least squares on the hand Jacobian; the pelvis sways, the tote does not, so the open-loop IK of a
         phase start is not accurate enough for the last centimetres.  While the hands grip, only their middle is steered: their distance belongs to the
-        squeeze (CarryEnv._press).  Returns the largest hand error [m]."""
+        squeeze (CarryEnv._press).  `lead`: share of the joint speeds that keep the hands still in the world which the motors
+        are told as well (their PD damps against THAT speed, not against 0).  Returns the largest hand error [m]."""
         m, d = self.m, self.d
         pos, tq = (d.xpos[self.tote_body], d.xmat[self.tote_body].reshape(3, 3)) if ref is None else ref
         worst = 0.0
@@ -148,12 +149,14 @@ class PickEnv(CarryEnv):
             base[cols] = 0.0
             v = np.r_[jacp @ base, axes @ (jacr @ base)]
             dq = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(len(e)), gain * e - v * POLICY_DT)
+            speed = lead * (J.T @ np.linalg.solve(J @ J.T + lam * np.eye(len(e)), -v))
             dq = np.clip(dq, -step_max, step_max)
             for j, name in enumerate(ARM):
                 k, q = idx[f"{side}_{name}_joint"], d.qpos[m.jnt_qposadr[h.joints[j]]]
                 # the target may run ahead of the joint by WINDUP at most: against something that does not give (the tote on the board) the arm pushes with a
                 # bounded force instead of winding up and shoving the robot away
                 self.hold_target[k] = np.clip(np.clip(self.hold_target[k] + dq[j], q - WINDUP, q + WINDUP), h.lo[j], h.hi[j])
+                self.hold_vel[k] = speed[j]
         return worst
 
     def servo_held(self, p, R, gain=0.12, step_max=0.03, lam=1e-3, yield_v=None, still=(1.0,) * 6):

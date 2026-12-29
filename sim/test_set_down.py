@@ -84,8 +84,9 @@ def test_the_tote_hangs_level_after_a_walk():
 @pytest.mark.parametrize("slot,seen_off,dy", [(1, 0.025, 0.0), (2, -0.02, -0.02)])
 def test_a_tote_that_the_hands_met_unevenly_is_set_down_square_beside_the_upright(monkeypatch, tmp_path, slot, seen_off, dy):
     """Pick, carry and place; the tote is seen `seen_off` m beside its place at Rack A.  Before, the first of these ended with the tote on the floor, the second with a hand on the
-    upright: it came down turned by -3.5 and +4.3 deg."""
-    yaw = []
+    upright: it came down turned by -3.5 and +4.3 deg.  And when the hands let go they stay beside it: until 2026-12-28 they rested on the tote with their weight, fell off it
+    as the squeeze faded and sprang out up to 6 cm, onto the next tote or the upright (2 of 80 missions)."""
+    yaw, out = [], []
 
     class Watch(am.ContactMonitor):
         def __call__(self, env, phase):
@@ -93,6 +94,8 @@ def test_a_tote_that_the_hands_met_unevenly_is_set_down_square_beside_the_uprigh
             if phase == "place_low":
                 tote = env.d.xmat[env.tote_body].reshape(3, 3)
                 yaw.append(math.degrees(math.atan2(tote[1, 0], tote[0, 0])))
+            if phase in ("release", "open"):                                    # each hand's distance from the tote's middle, across the rack
+                out.append((phase, [abs(float(env.d.geom_xpos[h.geom][1] - env.d.xpos[env.tote_body][1])) for h in env.hands]))
 
     see = am.check_pick
     monkeypatch.setattr(am, "check_pick", lambda *a, **k: (lambda r: dataclasses.replace(r, y_center=r.y_center + seen_off))(see(*a, **k)))
@@ -103,3 +106,7 @@ def test_a_tote_that_the_hands_met_unevenly_is_set_down_square_beside_the_uprigh
     assert r["ok"] and not r["hits"] and not r["rack_touch"], r["why"]
     assert min(r["gaps_b"]) < 0.16                                              # it did stand in a narrow gap
     assert abs(np.mean(yaw)) < 1.5, np.mean(yaw)                                # deg, Rack B stands at 0
+    k = [q for q, _ in out].index("open")
+    jump = 1000 * (np.max([v for _, v in out[k:k + 15]], axis=0) - out[k - 1][1])
+    print("mm out in the first 0.3 s after the squeeze:", jump)
+    assert jump.max() < 12.0, jump

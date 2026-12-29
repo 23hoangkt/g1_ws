@@ -125,7 +125,11 @@ GRIP_DX = 0.0                                    # m, how far beyond the tote's 
 FEEL_K, FEEL_DEAD = 60.0, 3.0                    # N s/m, N: how the closing hands give way sideways to the one that feels the tote first ...
 FEEL_V, FEEL_MAX = 0.08, 0.035                   # ... m/s, m at most
 OUT_UP = 0.10                                    # m, how far they go up meanwhile: over the tops of the totes beside it.  At 0.03 the body, which sways and turns after it let go, brushed a hand along one in 4 of 84
-OPEN_GAP = 0.015                                 # m, how far each hand moves off the tote before it leaves
+LET_SHARE = 0.7                                  # over this part of the time in which the squeeze fades the motors take over the weight of the arms.  Led down onto the board the arms end up resting on the
+                                                 # tote; when the grip went they fell 2-6 cm and sprang out up to 5 cm, onto what stands beside it (2 of 80 missions, until 2026-12-28)
+TRACK_OUT = 0.05                                 # m/s: from then on the hands follow the rack as its tags show it (localization alone wanders by up to 1 cm meanwhile); 0: they do not
+OUT_LEAD, OUT_STEP = 1.0, 0.06                   # share of the joints' speed the motors are told (`dq`), and rad per tick at most: the open hands lag less behind the body's sway
+OPEN_GAP = 0.012                                 # m, how far each hand moves off the tote before it leaves
 ARM_TAU_MAX = 25.0                               # Nm, the G1's shoulder / elbow / wrist-roll motors
 SERVO_GAIN = 0.2                                 # share of the hands' error taken out per tick (50 Hz); at 0.5 the arms' own lag makes them swing +-1 cm
 SERVO_STEP = 0.03                                # rad per tick (1.5 rad/s): enough to follow the body's sway; 0.01 let the hands swing +-2 cm against the tote
@@ -1440,7 +1444,7 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
         def follow_rack():
             """Rack B is where the tags say it is NOW, not where they were from 1.5 m away."""
             nonlocal st_b, z_top_b
-            if eye["track"] is not None:
+            if eye["track"] is not None and state["phase"] not in ("place_low", "lay_flat", "release"):
                 st_b, z_top_b = eye["track"].st, eye["track"].z
 
         def tick_dock():
@@ -1556,6 +1560,8 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
                 break
 
         log["tote_views"] = believe_tote()
+        # after the tote stands, the hands leave by what the tags show; until then this one only listens
+        out_trk = RackTracker(st_b, z_top_b, n=ARM_AVG_FRAMES, v=TRACK_OUT, w=math.radians(3.0)) if use_apriltag and TRACK_OUT else None
         trk, eye["track"], tag_note = eye["track"], None, ""             # from here on the hands lead the tote down: nothing may move under them
         if trk is not None:
             target_b_rack[2] = z_top_b + L.TOTE_HALF[2]
@@ -1563,6 +1569,7 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
             tag_err_b2 = (math.hypot(sp_e[0] - sp_t[0], sp_e[1] - sp_t[1]), abs(math.degrees(wrap(sp_e[2] - sp_t[2]))), abs(z_top_b - z_top_b_true))
             log["tag_err_b2"], log["tag_n_b2"] = tag_err_b2, trk.used
             tag_note = f"{trk.used} pictures of {trk.tried} used on the way in, last {trk.age * 0.1:.1f} s ago: err pos={1000*tag_err_b2[0]:.1f}mm yaw={tag_err_b2[1]:.2f}d z={1000*tag_err_b2[2]:.1f}mm"
+        eye["track"] = out_trk
         p_t, R_t = env.held_tote()                                    # truth, for the log only: what the tote slipped in the hands since Rack A
         R_true = d.xmat[env.tote_body].reshape(3, 3)
         log["slip"] = [float(v) for v in R_true.T @ (d.xpos[env.tote_body] - p_t)] + [math.degrees(math.asin(R_true[2, 0]) - math.asin(R_t[2, 0]))]
@@ -1667,24 +1674,35 @@ def run_mission(slot_a=2, dy=0.02, recess_a=0.0, seed=7, verbose=True, on_tick=N
         phase("release")
         state["holding"] = False
         release(env)
+        arm_j = np.array([n_ != "waist_yaw_joint" for n_ in env.hold_names])             # the waist stays straight
+
+        def own_weight():
+            """Joint targets that hold the arms where they are (encoders) and carry their weight (arm model), and push on nothing."""
+            return d.qpos[env.hold_qadr] + d.qfrc_bias[env.hold_vadr] / env.hold_kp
+
+        n_let = max(1, int(LET_SHARE * GRIP_N / GRIP_RATE / POLICY_DT))
         for k in range(int(GRIP_N / GRIP_RATE / POLICY_DT) + 1):     # the squeeze fades out; the hands go on standing still in the world, or they drag the tote with the body
             carry_to(p_c, 0.0, still=True)
+            own = own_weight()
+            env.hold_target = np.where(arm_j, own + max(0.0, 1.0 - (k + 1) / n_let) * (env.hold_target - own), env.hold_target)
             r = min(1.0, (k + 1) * POLICY_DT / FF_EASE_S)
             ctrl_b.ff_fix = (1.0 - r) * hold_b + r * c_open
             stay_back()
             tick_b()
-        # drop the push the arm targets had built up against the shelf: hold where the joints are (encoders), the waist stays straight
-        arm_j = np.array([n_ != "waist_yaw_joint" for n_ in env.hold_names])
-        env.hold_target = np.where(arm_j, d.qpos[env.hold_qadr], env.hold_target)
+        env.hold_target = np.where(arm_j, own_weight(), env.hold_target)       # nothing is left of the push the arm targets had built up against the shelf
         ctrl_b.ff_on = False
         ctrl_b.i[:] = c_open / np.array([ctrl_b.p.ki, ctrl_b.p.ki, ctrl_b.p.kiw])
+        if out_trk is not None and out_trk.age < 10:                  # the tags are in view (a picture in the last second): the rack is where they show it
+            st_b, z_top_b = out_trk.st, out_trk.z
+        else:
+            eye["track"] = None
         mid_b = to_rack((inv(sim_from_est()) @ np.append(env.hands_frame()[1], 1.0))[:3], st_b)         # where the hands let go, in Rack B's frame: the tote stays there
 
         def hands_beside(gap, dz):
             """Hands `gap` off the tote's sides and dz above the grip, as deep in the rack as the pelvis takes them."""
             ref = rack_ref(st_b, mid_b - np.array([0.0, 0.0, GRIP_DZ]))
             dx = float((env.hands_frame()[1] - ref[0]) @ ref[1][:, 0])
-            env.servo_pads(dx, -gap, dz, gain=SERVO_GAIN, step_max=SERVO_STEP, ref=ref)
+            env.servo_pads(dx, -gap, dz, gain=SERVO_GAIN, step_max=OUT_STEP, ref=ref, lead=OUT_LEAD)
             return dx
 
         phase("open")

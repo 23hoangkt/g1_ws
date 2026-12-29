@@ -177,6 +177,7 @@ class CarryEnv(_G1Env):
         self.tote_qadr = int(m.jnt_qposadr[m.body_jntadr[self.tote_body]])
         self.tote_rel = tote_rel
         self.hold_kp = self.hold_kp * kp_scale
+        self.hold_vel = np.zeros(len(self.hold_names))       # wanted joint speeds for the next policy tick (arm_pick.servo_pads)
         pose = solve_pose(m, depth, tote_rel)
         idx = {n: i for i, n in enumerate(self.hold_names)}
         self.held_target = np.zeros(len(idx))
@@ -201,7 +202,8 @@ class CarryEnv(_G1Env):
         position-controlled.  `lift_n` newtons upwards (both hands together) are added as they are: the tote's weight, so that it leaves a shelf without the arms having to sag
         first.  Encoders, arm model and commanded torques only."""
         self.grip += float(np.clip(self.grip_ref - self.grip, -GRIP_RATE * POLICY_DT, GRIP_RATE * POLICY_DT))
-        self.hold_tau[:] = 0.0
+        self.hold_tau[:] = self.hold_kd * self.hold_vel              # what a real G1 motor command does with its `dq` field
+        self.hold_vel[:] = 0.0
         if self.grip <= 0.0:
             return
         Jn, en = [], []
@@ -212,7 +214,7 @@ class CarryEnv(_G1Env):
             j = n @ jac[:, dof]                                        # joint speeds -> speed of the hand along its inward normal
             Jn.append(j)
             en.append(float(j @ (self.d.qpos[self.hold_qadr[idx]] - self.hold_target[idx])))        # how far the hand is ahead of its target, inward
-            self.hold_tau[idx] = j * self.grip + 0.5 * self.lift_n * jac[2, dof]
+            self.hold_tau[idx] += j * self.grip + 0.5 * self.lift_n * jac[2, dof]
         e = 0.5 * (en[0] + en[1])                                      # common to both hands = a change of their distance, not of the tote's place
         for j, idx in zip(Jn, self.hand_idx):
             self.hold_target[idx] += GRIP_FLOAT * e * j / float(j @ j)
